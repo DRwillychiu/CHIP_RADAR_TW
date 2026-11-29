@@ -1,4 +1,4 @@
-# Workflow Health Report — 2026-11-22
+# Workflow Health Report — 2026-11-29
 
 > 自動產生 (weekly cron) 過去 7 天 12 workflows 成功率
 
@@ -17,4 +17,4 @@
 | ✅ 6. TDCC Weekly Holdings (集保大戶週頻) | `tdcc-weekly.yml` | 2 | 2 | 0 | 100.0% |
 | ✅ Weekly LOOP Audit (Phase 3.4 + 3.5) | `weekly-loop-audit.yml` | 1 | 1 | 0 | 100.0% |
 | ✅ 10. Weekly Summary (本週最後交易日 14:30 TW) | `weekly-summary.yml` | 5 | 5 | 0 | 100.0% |
-| ✅ pages-build-deployment | `pages-build-deployment` | 34 | 34 | 0 | 100.0% |
+| ✅ pages-build-deployment | `pages-build-deployment` | 28 | 28 | 0 | 100.0% |
