@@ -1,13 +1,12 @@
 {
-  "fetched_at": "2026-11-27T22:55:30+08:00",
+  "fetched_at": "2026-11-30T21:51:37+08:00",
   "source": "attstock.tw/api/stocks/risk + /api/stocks/disposal",
-  "total_risk_count": 154,
-  "total_disposal_rows": 30,
-  "count_in_disposal": 29,
-  "count_pending_1d": 0,
+  "total_risk_count": 162,
+  "total_disposal_rows": 26,
+  "count_in_disposal": 26,
+  "count_pending_1d": 2,
   "codes_in_disposal": [
     "1569",
-    "2305",
     "3081",
     "3162",
     "3259",
@@ -15,7 +14,6 @@
     "3354",
     "3363",
     "3443",
-    "3491",
     "3532",
     "3593",
     "3653",
@@ -24,48 +22,22 @@
     "4577",
     "4716",
     "4927",
+    "5013",
     "6451",
     "6456",
-    "6538",
     "6697",
     "6715",
-    "7584",
     "7827",
     "7856",
     "8021",
     "8042",
     "8996"
   ],
-  "codes_pending_1d": [],
+  "codes_pending_1d": [
+    "2314",
+    "6225"
+  ],
   "sample": [
-    {
-      "code": "3491",
-      "name": "昇達科",
-      "status": "in_disposal",
-      "start": "2026-11-19",
-      "end": "2026-11-27"
-    },
-    {
-      "code": "6538",
-      "name": "倉和",
-      "status": "in_disposal",
-      "start": "2026-11-23",
-      "end": "2026-11-27"
-    },
-    {
-      "code": "2305",
-      "name": "全友",
-      "status": "in_disposal",
-      "start": "2026-11-23",
-      "end": "2026-11-27"
-    },
-    {
-      "code": "7584",
-      "name": "樂意",
-      "status": "in_disposal",
-      "start": "2026-11-23",
-      "end": "2026-11-27"
-    },
     {
       "code": "3653",
       "name": "健策",
@@ -102,15 +74,15 @@
       "end": "2026-11-30"
     },
     {
-      "code": "6451",
-      "name": "訊芯-KY",
+      "code": "4927",
+      "name": "泰鼎-KY",
       "status": "in_disposal",
       "start": "2026-11-24",
       "end": "2026-11-30"
     },
     {
-      "code": "4927",
-      "name": "泰鼎-KY",
+      "code": "6451",
+      "name": "訊芯-KY",
       "status": "in_disposal",
       "start": "2026-11-24",
       "end": "2026-11-30"
@@ -130,6 +102,13 @@
       "end": "2026-11-30"
     },
     {
+      "code": "6715",
+      "name": "嘉基",
+      "status": "in_disposal",
+      "start": "2026-11-24",
+      "end": "2026-11-30"
+    },
+    {
       "code": "3162",
       "name": "精確",
       "status": "in_disposal",
@@ -139,13 +118,6 @@
     {
       "code": "4526",
       "name": "東台",
-      "status": "in_disposal",
-      "start": "2026-11-24",
-      "end": "2026-11-30"
-    },
-    {
-      "code": "6715",
-      "name": "嘉基",
       "status": "in_disposal",
       "start": "2026-11-24",
       "end": "2026-11-30"
@@ -165,15 +137,15 @@
       "end": "2026-12-01"
     },
     {
-      "code": "6456",
-      "name": "GIS-KY",
+      "code": "3693",
+      "name": "營邦",
       "status": "in_disposal",
       "start": "2026-11-25",
       "end": "2026-12-01"
     },
     {
-      "code": "3693",
-      "name": "營邦",
+      "code": "6456",
+      "name": "GIS-KY",
       "status": "in_disposal",
       "start": "2026-11-25",
       "end": "2026-12-01"
@@ -200,15 +172,15 @@
       "end": "2026-12-02"
     },
     {
-      "code": "4577",
-      "name": "達航科技",
+      "code": "6697",
+      "name": "東捷資訊",
       "status": "in_disposal",
       "start": "2026-11-26",
       "end": "2026-12-02"
     },
     {
-      "code": "6697",
-      "name": "東捷資訊",
+      "code": "4577",
+      "name": "達航科技",
       "status": "in_disposal",
       "start": "2026-11-26",
       "end": "2026-12-02"
@@ -240,6 +212,27 @@
       "status": "in_disposal",
       "start": "2026-11-27",
       "end": "2026-12-03"
+    },
+    {
+      "code": "5013",
+      "name": "強新",
+      "status": "in_disposal",
+      "start": "2026-11-30",
+      "end": "2026-12-04"
+    },
+    {
+      "code": "2314",
+      "name": "台揚",
+      "type": "2分盤",
+      "status": "pending_1d",
+      "days_to_disposal": 1
+    },
+    {
+      "code": "6225",
+      "name": "天瀚",
+      "type": "2分盤",
+      "status": "pending_1d",
+      "days_to_disposal": 1
     }
   ]
 }
