@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T21:42:11.837579+08:00",
+  "updated_at": "2026-11-30T22:54:27.112312+08:00",
   "actions": {
     "1808": [
       {
@@ -253,6 +253,19 @@
         "factor": 0.477745,
         "confidence": "inferred",
         "raw_move_pct": 109.32,
+        "source": "price_series",
+        "bad_data_dates": []
+      }
+    ],
+    "8291": [
+      {
+        "date": "20261130",
+        "type": "detected_gap",
+        "pre_price": 25.5,
+        "post_price": 56.5,
+        "factor": 0.451327,
+        "confidence": "inferred",
+        "raw_move_pct": 121.57,
         "source": "price_series",
         "bad_data_dates": []
       }
@@ -678,6 +691,17 @@
         "factor": 1.23217,
         "confidence": "inferred",
         "raw_move_pct": -18.84,
+        "source": "price_series",
+        "bad_data_dates": []
+      },
+      {
+        "date": "20261130",
+        "type": "detected_gap",
+        "pre_price": 30.2,
+        "post_price": 33.55,
+        "factor": 0.900149,
+        "confidence": "inferred",
+        "raw_move_pct": 11.09,
         "source": "price_series",
         "bad_data_dates": []
       }
@@ -1592,6 +1616,17 @@
         "raw_move_pct": -15.23,
         "source": "price_series",
         "bad_data_dates": []
+      },
+      {
+        "date": "20261130",
+        "type": "detected_gap",
+        "pre_price": 72.1,
+        "post_price": 84.5,
+        "factor": 0.853254,
+        "confidence": "inferred",
+        "raw_move_pct": 17.2,
+        "source": "price_series",
+        "bad_data_dates": []
       }
     ],
     "3150": [
@@ -1731,19 +1766,6 @@
         "factor": 1.142857,
         "confidence": "inferred",
         "raw_move_pct": -12.5,
-        "source": "price_series",
-        "bad_data_dates": []
-      }
-    ],
-    "3416": [
-      {
-        "date": "20260910",
-        "type": "detected_gap",
-        "pre_price": 182.0,
-        "post_price": 161.0,
-        "factor": 1.130435,
-        "confidence": "inferred",
-        "raw_move_pct": -11.54,
         "source": "price_series",
         "bad_data_dates": []
       }
@@ -1944,6 +1966,17 @@
         "factor": 1.819788,
         "confidence": "inferred",
         "raw_move_pct": -45.05,
+        "source": "price_series",
+        "bad_data_dates": []
+      },
+      {
+        "date": "20261130",
+        "type": "detected_gap",
+        "pre_price": 5.66,
+        "post_price": 4.55,
+        "factor": 1.243956,
+        "confidence": "inferred",
+        "raw_move_pct": -19.61,
         "source": "price_series",
         "bad_data_dates": []
       }
@@ -3790,6 +3823,17 @@
         "raw_move_pct": 18.61,
         "source": "price_series",
         "bad_data_dates": []
+      },
+      {
+        "date": "20261130",
+        "type": "detected_gap",
+        "pre_price": 8.77,
+        "post_price": 9.84,
+        "factor": 0.89126,
+        "confidence": "inferred",
+        "raw_move_pct": 12.2,
+        "source": "price_series",
+        "bad_data_dates": []
       }
     ],
     "7803": [
@@ -4000,7 +4044,7 @@
   },
   "stats": {
     "official": 1,
-    "inferred": 315,
+    "inferred": 319,
     "merged_dup": 3
   }
 }
