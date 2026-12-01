@@ -28,10 +28,11 @@ Excel 抓取法依 master 切換:
 
 ## 每日歷史
 
-近 7 個交易日 (共 7 個檔案):
+近 8 個交易日 (共 8 個檔案):
 
 | 日期 | 檔案 | 大小 |
 |------|------|------|
+| 2026-12 | [chip_radar_2026-12.xlsx](./chip_radar_2026-12.xlsx) | 59.7 KB |
 | 2026-11 | [chip_radar_2026-11.xlsx](./chip_radar_2026-11.xlsx) | 856.3 KB |
 | 2026-10 | [chip_radar_2026-10.xlsx](./chip_radar_2026-10.xlsx) | 776.2 KB |
 | 2026-09 | [chip_radar_2026-09.xlsx](./chip_radar_2026-09.xlsx) | 728.0 KB |
@@ -42,4 +43,4 @@ Excel 抓取法依 master 切換:
 
 ---
 
-*Updated: 2026-12-01 04:40*
+*Updated: 2026-12-01 13:52*

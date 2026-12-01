@@ -1,65 +1,65 @@
 {
   "summary": {
     "baseline": {
-      "n": 917,
-      "hits": 384,
-      "hit_rate": 0.4187568157033806,
-      "mean_change": -0.7747764449291172,
-      "median_change": -0.56,
+      "n": 910,
+      "hits": 385,
+      "hit_rate": 0.4230769230769231,
+      "mean_change": -0.7431428571428579,
+      "median_change": -0.54,
       "days": 59,
       "desc": "全部共識股 (對照)"
     },
     "e_anomaly_only": {
-      "n": 904,
-      "hits": 380,
-      "hit_rate": 0.42035398230088494,
-      "mean_change": -0.7547455752212396,
-      "median_change": -0.55,
+      "n": 898,
+      "hits": 381,
+      "hit_rate": 0.4242761692650334,
+      "mean_change": -0.7245434298440986,
+      "median_change": -0.53,
       "days": 59,
       "desc": "共識 ∩ ≥1 master 異常 (vol_spike OR new_stocks)"
     },
     "e_volume_spike_only": {
-      "n": 114,
-      "hits": 63,
-      "hit_rate": 0.5526315789473685,
-      "mean_change": 1.3942105263157898,
-      "median_change": 0.49,
-      "days": 9,
+      "n": 103,
+      "hits": 60,
+      "hit_rate": 0.5825242718446602,
+      "mean_change": 1.6777669902912622,
+      "median_change": 0.76,
+      "days": 8,
       "desc": "共識 ∩ ≥1 master volume_spike"
     },
     "e_new_stocks_only": {
-      "n": 876,
-      "hits": 374,
-      "hit_rate": 0.4269406392694064,
-      "mean_change": -0.7049315068493153,
-      "median_change": -0.48,
-      "days": 57,
+      "n": 881,
+      "hits": 378,
+      "hit_rate": 0.42905788876276957,
+      "mean_change": -0.6807491486946654,
+      "median_change": -0.47,
+      "days": 58,
       "desc": "共識 ∩ ≥1 master new_stocks"
     },
     "e_anomaly_q5_bull": {
-      "n": 358,
-      "hits": 160,
-      "hit_rate": 0.44692737430167595,
-      "mean_change": -0.4621787709497202,
-      "median_change": -0.35,
+      "n": 352,
+      "hits": 161,
+      "hit_rate": 0.45738636363636365,
+      "mean_change": -0.3801420454545453,
+      "median_change": -0.31,
       "days": 26,
       "desc": "共識 ∩ Q5 偏多 ∩ ≥1 master 異常 (3 訊號)"
     },
     "e_vol_spike_q5_bull": {
-      "n": 44,
-      "hits": 28,
-      "hit_rate": 0.6363636363636364,
-      "mean_change": 2.7484090909090915,
-      "median_change": 1.7,
-      "days": 4,
+      "n": 33,
+      "hits": 25,
+      "hit_rate": 0.7575757575757576,
+      "mean_change": 4.084848484848485,
+      "median_change": 4.15,
+      "days": 3,
       "desc": "共識 ∩ Q5 偏多 ∩ ≥1 master volume_spike (嚴格 3 訊號)"
     },
     "q5_bull_only": {
-      "n": 363,
-      "hits": 163,
-      "hit_rate": 0.4490358126721763,
-      "mean_change": -0.45035812672176245,
-      "median_change": -0.35,
+      "n": 356,
+      "hits": 164,
+      "hit_rate": 0.4606741573033708,
+      "mean_change": -0.3631179775280898,
+      "median_change": -0.28,
       "days": 26,
       "desc": "共識 ∩ Q5 偏多 (Phase 3.1 對比)"
     }
@@ -68,16 +68,6 @@
     "e_vol_spike_q5_bull"
   ],
   "per_day": [
-    {
-      "date": "20260901",
-      "next": "20260902",
-      "cons": 12,
-      "next_avail": 12,
-      "q5": "偏多",
-      "vol_spike_masters": 1,
-      "new_stocks_masters": 0,
-      "e_hits": 3
-    },
     {
       "date": "20260902",
       "next": "20260903",
@@ -657,9 +647,19 @@
       "vol_spike_masters": 0,
       "new_stocks_masters": 9,
       "e_hits": 19
+    },
+    {
+      "date": "20261130",
+      "next": "20261201",
+      "cons": 5,
+      "next_avail": 5,
+      "q5": "偏多",
+      "vol_spike_masters": 0,
+      "new_stocks_masters": 5,
+      "e_hits": 4
     }
   ],
-  "updated_at": "2026-12-01T04:43:27.314819",
+  "updated_at": "2026-12-01T13:55:40.402559",
   "window_days": 59,
   "thresholds": {
     "anomaly_sigma": 2.0,

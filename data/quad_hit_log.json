@@ -1,177 +1,6 @@
 {
   "trigger_days": [
     {
-      "date": "20260901",
-      "next_date": "20260902",
-      "q5_direction": "偏多",
-      "q5_confidence": 95,
-      "taifex_change": -1.67,
-      "vol_spike_masters": [
-        "巨人傑"
-      ],
-      "quad_picks": [
-        {
-          "code": "2408",
-          "name": "南亞科",
-          "matched_masters": [
-            "巨人傑"
-          ],
-          "next_change_pct": 0.0,
-          "hit": false,
-          "leader_pct": 0.152,
-          "excess_return": 1.67,
-          "failure_reasons": [
-            "flat close (隔日收 = 今日收, 真實現象)",
-            "TAIEX 整盤跌"
-          ]
-        },
-        {
-          "code": "2344",
-          "name": "華邦電",
-          "matched_masters": [
-            "巨人傑"
-          ],
-          "next_change_pct": 1.7,
-          "hit": true,
-          "leader_pct": 0.159,
-          "excess_return": 3.37,
-          "failure_reasons": []
-        },
-        {
-          "code": "6770",
-          "name": "力積電",
-          "matched_masters": [
-            "巨人傑"
-          ],
-          "next_change_pct": -0.56,
-          "hit": false,
-          "leader_pct": 0.188,
-          "excess_return": 1.11,
-          "failure_reasons": [
-            "TAIEX 整盤跌"
-          ]
-        },
-        {
-          "code": "3450",
-          "name": "聯鈞",
-          "matched_masters": [
-            "巨人傑"
-          ],
-          "next_change_pct": -3.68,
-          "hit": false,
-          "leader_pct": 0.405,
-          "excess_return": -2.01,
-          "failure_reasons": [
-            "TAIEX 整盤跌",
-            "個股弱勢 (跑輸大盤 >2pp)"
-          ]
-        },
-        {
-          "code": "1303",
-          "name": "南亞",
-          "matched_masters": [
-            "巨人傑"
-          ],
-          "next_change_pct": 1.28,
-          "hit": true,
-          "leader_pct": 0.239,
-          "excess_return": 2.95,
-          "failure_reasons": []
-        },
-        {
-          "code": "6446",
-          "name": "藥華藥",
-          "matched_masters": [
-            "巨人傑"
-          ],
-          "next_change_pct": -0.38,
-          "hit": false,
-          "leader_pct": 0.513,
-          "excess_return": 1.29,
-          "failure_reasons": [
-            "TAIEX 整盤跌",
-            "假共識 (領頭獨佔 ≥50%)"
-          ]
-        },
-        {
-          "code": "3006",
-          "name": "晶豪科",
-          "matched_masters": [
-            "巨人傑"
-          ],
-          "next_change_pct": 1.08,
-          "hit": true,
-          "leader_pct": 0.369,
-          "excess_return": 2.75,
-          "failure_reasons": []
-        },
-        {
-          "code": "8299",
-          "name": "群聯",
-          "matched_masters": [
-            "巨人傑"
-          ],
-          "next_change_pct": -2.82,
-          "hit": false,
-          "leader_pct": 0.317,
-          "excess_return": -1.15,
-          "failure_reasons": [
-            "TAIEX 整盤跌"
-          ]
-        },
-        {
-          "code": "8358",
-          "name": "金居",
-          "matched_masters": [
-            "巨人傑"
-          ],
-          "next_change_pct": -4.37,
-          "hit": false,
-          "leader_pct": 0.241,
-          "excess_return": -2.7,
-          "failure_reasons": [
-            "TAIEX 整盤跌",
-            "個股弱勢 (跑輸大盤 >2pp)"
-          ]
-        },
-        {
-          "code": "2368",
-          "name": "金像電",
-          "matched_masters": [
-            "巨人傑"
-          ],
-          "next_change_pct": -4.08,
-          "hit": false,
-          "leader_pct": 0.616,
-          "excess_return": -2.41,
-          "failure_reasons": [
-            "TAIEX 整盤跌",
-            "假共識 (領頭獨佔 ≥50%)",
-            "個股弱勢 (跑輸大盤 >2pp)"
-          ]
-        },
-        {
-          "code": "8046",
-          "name": "南電",
-          "matched_masters": [
-            "巨人傑"
-          ],
-          "next_change_pct": -2.04,
-          "hit": false,
-          "leader_pct": 0.572,
-          "excess_return": -0.37,
-          "failure_reasons": [
-            "TAIEX 整盤跌",
-            "假共識 (領頭獨佔 ≥50%)"
-          ]
-        }
-      ],
-      "n": 11,
-      "hits": 3,
-      "hit_rate": 0.2727,
-      "mean_change": -1.26
-    },
-    {
       "date": "20261002",
       "next_date": "20261005",
       "q5_direction": "偏多",
@@ -651,16 +480,16 @@
     "mean_change": 9.32
   },
   "rolling_all": {
-    "trigger_days": 4,
-    "n": 44,
-    "hits": 28,
-    "hit_rate": 0.6364,
-    "mean_change": 2.75
+    "trigger_days": 3,
+    "n": 33,
+    "hits": 25,
+    "hit_rate": 0.7576,
+    "mean_change": 4.08
   },
   "vs_expected": {
     "expected_hit_rate": 0.789,
-    "actual_hit_rate": 0.6364,
-    "delta_pp": -15.3
+    "actual_hit_rate": 0.7576,
+    "delta_pp": -3.1
   },
-  "updated_at": "2026-12-01T04:44:11.793933"
+  "updated_at": "2026-12-01T13:56:26.382297"
 }
