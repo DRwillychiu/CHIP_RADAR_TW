@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T22:54:39.664091+08:00",
+  "generated_at": "2026-12-01T12:37:42.422780+08:00",
   "trade_date": "20261130",
   "pump_suspicion": [
     {
@@ -396,40 +396,6 @@
     {
       "stock_code": "00887",
       "stock_name": "永豐中國科技50大",
-      "buy_branch_code": "779Z",
-      "buy_master": "張濬安(航海王)",
-      "sell_branch_code": "9666",
-      "sell_master": "民哥",
-      "buy_lot": 100,
-      "sell_lot": 91,
-      "buy_amt_wan": 138,
-      "sell_amt_wan": 125,
-      "lot_match_ratio": 0.91,
-      "same_master": false,
-      "rule": "B_wash",
-      "severity": "medium",
-      "reasoning": "779Z 買 100 張 vs 9666 賣 91 張 (匹配 91%)"
-    },
-    {
-      "stock_code": "00887",
-      "stock_name": "永豐中國科技50大",
-      "buy_branch_code": "779Z",
-      "buy_master": "張濬安(航海王)",
-      "sell_branch_code": "8564",
-      "sell_master": "全村希望資本_村長",
-      "buy_lot": 100,
-      "sell_lot": 90,
-      "buy_amt_wan": 138,
-      "sell_amt_wan": 124,
-      "lot_match_ratio": 0.9,
-      "same_master": false,
-      "rule": "B_wash",
-      "severity": "medium",
-      "reasoning": "779Z 買 100 張 vs 8564 賣 90 張 (匹配 90%)"
-    },
-    {
-      "stock_code": "00887",
-      "stock_name": "永豐中國科技50大",
       "buy_branch_code": "9661",
       "buy_master": "陳族元",
       "sell_branch_code": "9B2E",
@@ -783,6 +749,40 @@
       "rule": "B_wash",
       "severity": "medium",
       "reasoning": "8888 買 320 張 vs 9227 賣 370 張 (匹配 86%)"
+    },
+    {
+      "stock_code": "00887",
+      "stock_name": "永豐中國科技50大",
+      "buy_branch_code": "884E",
+      "buy_master": "A級內部人分點(玉山-城中)",
+      "sell_branch_code": "9B2E",
+      "sell_master": "張濬安(航海王)",
+      "buy_lot": 211,
+      "sell_lot": 190,
+      "buy_amt_wan": 288,
+      "sell_amt_wan": 262,
+      "lot_match_ratio": 0.9,
+      "same_master": false,
+      "rule": "B_wash",
+      "severity": "medium",
+      "reasoning": "884E 買 211 張 vs 9B2E 賣 190 張 (匹配 90%)"
+    },
+    {
+      "stock_code": "00887",
+      "stock_name": "永豐中國科技50大",
+      "buy_branch_code": "884E",
+      "buy_master": "A級內部人分點(玉山-城中)",
+      "sell_branch_code": "9663",
+      "sell_master": "A級內部人分點(富邦-敦南)",
+      "buy_lot": 211,
+      "sell_lot": 160,
+      "buy_amt_wan": 288,
+      "sell_amt_wan": 220,
+      "lot_match_ratio": 0.76,
+      "same_master": false,
+      "rule": "B_wash",
+      "severity": "medium",
+      "reasoning": "884E 買 211 張 vs 9663 賣 160 張 (匹配 76%)"
     }
   ],
   "distribution": [
