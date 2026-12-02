@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-01T23:15:53.615894+08:00",
+  "updated_at": "2026-12-02T20:20:58.129315+08:00",
   "actions": {
+    "2431": [
+      {
+        "date": "20261028",
+        "type": "detected_gap",
+        "pre_price": 10.1,
+        "post_price": 11.4,
+        "factor": 0.885965,
+        "confidence": "inferred",
+        "raw_move_pct": 12.87,
+        "source": "price_series",
+        "bad_data_dates": []
+      },
+      {
+        "date": "20261214",
+        "type": "reduction_or_parvalue",
+        "pre_price": 7.91,
+        "post_price": 10.87,
+        "factor": 0.727691,
+        "confidence": "official",
+        "source": "TWSE_TWTAUU"
+      }
+    ],
     "2067": [
       {
         "date": "20261019",
@@ -1165,19 +1187,6 @@
         "factor": 1.169697,
         "confidence": "inferred",
         "raw_move_pct": -14.51,
-        "source": "price_series",
-        "bad_data_dates": []
-      }
-    ],
-    "2431": [
-      {
-        "date": "20261028",
-        "type": "detected_gap",
-        "pre_price": 10.1,
-        "post_price": 11.4,
-        "factor": 0.885965,
-        "confidence": "inferred",
-        "raw_move_pct": 12.87,
         "source": "price_series",
         "bad_data_dates": []
       }
@@ -4111,8 +4120,8 @@
     ]
   },
   "stats": {
-    "official": 0,
+    "official": 1,
     "inferred": 326,
-    "merged_dup": 0
+    "merged_dup": 2
   }
 }
