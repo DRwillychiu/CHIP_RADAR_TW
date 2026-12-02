@@ -1,11 +1,11 @@
 {
   "date": "20261202",
-  "generated_at": "2026-12-02T12:25:56.866938",
+  "generated_at": "2026-12-02T13:42:28.130920",
   "generator": "signal_engine v3.29 MVP (Phase A backtest based)",
-  "headline": "籌碼偏向中性 (強度+0.08, 非預測訊號) · 3 檔個股關注",
+  "headline": "籌碼偏向偏多 (強度+0.28, 非預測訊號) · 3 檔個股關注",
   "market_direction": {
-    "direction": "中性",
-    "confidence_pct": 58.3,
+    "direction": "偏多",
+    "confidence_pct": 77.9,
     "confidence_is_measured_alpha": false,
     "alpha_verdict": {
       "verdict": "no_measurable_edge",
@@ -36,12 +36,18 @@
       ],
       "doc": "docs/TEMPERATURE_GAUGE_FINAL_VERDICT.md"
     },
-    "net_weight": 0.083,
+    "net_weight": 0.279,
     "contributing": [
       {
         "name": "分點漲停",
         "level": "extreme-bull",
         "weight": 0.083,
+        "sign": "bull"
+      },
+      {
+        "name": "融資熱度",
+        "level": "bull",
+        "weight": 0.196,
         "sign": "bull"
       }
     ],
