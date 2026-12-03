@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T21:41:50.137447+08:00",
+  "generated_at": "2026-12-03T22:55:35.061887+08:00",
   "window_days": 155,
   "trade_date_range": [
     "20260421",
@@ -48,8 +48,8 @@
             "pct": 16.6
           }
         ],
-        "disposal_stocks_count": 16,
-        "disposal_amt_ratio": 0.019,
+        "disposal_stocks_count": 33,
+        "disposal_amt_ratio": 0.059,
         "consecutive_accumulation": {
           "accumulation_stocks": [
             {
@@ -1310,11 +1310,11 @@
           "concentration_pct": 22.2,
           "top_industry": "半導體業",
           "top_industry_pct": 37.1,
-          "disposal_pct": 0.019,
+          "disposal_pct": 0.059,
           "consistency": 0.694
         }
       },
-      "narrative": "民哥 近 155/155 交易日出手 21147 次 (1232 檔), 風格分布: 隔日沖近似 23% / 留倉 69%, 漲停命中 7% (其中 🔒鎖漲停 19%), 前 5 大集中 22%, 長線部位 95% (311 檔), ⚠️ 處置股部位 2% (16 檔), 📦 連續囤貨 172 檔 (最長 27 天 00981A, 13 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/混合進出/風格純粹。",
+      "narrative": "民哥 近 155/155 交易日出手 21147 次 (1232 檔), 風格分布: 隔日沖近似 23% / 留倉 69%, 漲停命中 7% (其中 🔒鎖漲停 19%), 前 5 大集中 22%, 長線部位 95% (311 檔), ⚠️ 處置股部位 6% (33 檔), 📦 連續囤貨 172 檔 (最長 27 天 00981A, 13 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/混合進出/風格純粹。",
       "data_sufficiency": {
         "level": "full",
         "label": "充足",
@@ -1517,11 +1517,11 @@
         }
       ],
       "disposal_holdings": {
-        "trapped_count": 1,
+        "trapped_count": 2,
         "high_count": 1,
         "watch_count": 1,
-        "bought_during_disposal_count": 1,
-        "total_exposure_wan": 13753,
+        "bought_during_disposal_count": 2,
+        "total_exposure_wan": 18137,
         "positions": [
           {
             "stock_code": "3653",
@@ -1539,8 +1539,8 @@
           {
             "stock_code": "2313",
             "stock_name": "華通",
-            "status": "imminent_1",
-            "risk": "high",
+            "status": "active",
+            "risk": "trapped",
             "net_lots": 107,
             "net_amt_wan": 5263,
             "buy_lot": 9997,
@@ -1552,8 +1552,8 @@
           {
             "stock_code": "2367",
             "stock_name": "燿華",
-            "status": "imminent_2",
-            "risk": "watch",
+            "status": "imminent_1",
+            "risk": "high",
             "net_lots": 307,
             "net_amt_wan": 1946,
             "buy_lot": 2311,
@@ -1561,6 +1561,19 @@
             "buy_days": 32,
             "last_buy_date": "20261203",
             "bought_during_disposal": false
+          },
+          {
+            "stock_code": "7795",
+            "stock_name": "長廣",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 127,
+            "net_amt_wan": 4384,
+            "buy_lot": 256,
+            "sell_lot": 129,
+            "buy_days": 19,
+            "last_buy_date": "20261110",
+            "bought_during_disposal": true
           }
         ]
       },
@@ -1604,8 +1617,8 @@
                 "pct": 8.7
               }
             ],
-            "disposal_stocks_count": 13,
-            "disposal_amt_ratio": 0.023,
+            "disposal_stocks_count": 24,
+            "disposal_amt_ratio": 0.05,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -2145,11 +2158,11 @@
               "concentration_pct": 37.3,
               "top_industry": "半導體業",
               "top_industry_pct": 44.8,
-              "disposal_pct": 0.023,
+              "disposal_pct": 0.05,
               "consistency": 0.705
             }
           },
-          "narrative": "民哥 近 155/155 交易日出手 7004 次 (790 檔), 風格分布: 隔日沖近似 22% / 留倉 70%, 漲停命中 5% (其中 🔒鎖漲停 4%), 前 5 大集中 37%, 長線部位 89% (130 檔), ⚠️ 處置股部位 2% (13 檔), 📦 連續囤貨 69 檔 (最長 25 天 00406A, 皆已停止)。 主軸: 📈 長線持有/混合進出/集中投資/風格純粹。",
+          "narrative": "民哥 近 155/155 交易日出手 7004 次 (790 檔), 風格分布: 隔日沖近似 22% / 留倉 70%, 漲停命中 5% (其中 🔒鎖漲停 4%), 前 5 大集中 37%, 長線部位 89% (130 檔), ⚠️ 處置股部位 5% (24 檔), 📦 連續囤貨 69 檔 (最長 25 天 00406A, 皆已停止)。 主軸: 📈 長線持有/混合進出/集中投資/風格純粹。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -2202,8 +2215,8 @@
                 "pct": 20.7
               }
             ],
-            "disposal_stocks_count": 12,
-            "disposal_amt_ratio": 0.016,
+            "disposal_stocks_count": 26,
+            "disposal_amt_ratio": 0.064,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -2734,11 +2747,11 @@
               "concentration_pct": 19.5,
               "top_industry": "半導體業",
               "top_industry_pct": 33.2,
-              "disposal_pct": 0.016,
+              "disposal_pct": 0.064,
               "consistency": 0.622
             }
           },
-          "narrative": "民哥 近 155/155 交易日出手 6983 次 (769 檔), 風格分布: 隔日沖近似 28% / 當沖 10% / 留倉 62%, 漲停命中 9% (其中 🔒鎖漲停 29%), 前 5 大集中 20%, 長線部位 88% (132 檔), ⚠️ 處置股部位 2% (12 檔), 📦 連續囤貨 68 檔 (最長 23 天 00406A, 4 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/混合進出/高頻交易。",
+          "narrative": "民哥 近 155/155 交易日出手 6983 次 (769 檔), 風格分布: 隔日沖近似 28% / 當沖 10% / 留倉 62%, 漲停命中 9% (其中 🔒鎖漲停 29%), 前 5 大集中 20%, 長線部位 88% (132 檔), ⚠️ 處置股部位 6% (26 檔), 📦 連續囤貨 68 檔 (最長 23 天 00406A, 4 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/混合進出/高頻交易。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -2791,8 +2804,8 @@
                 "pct": 15.7
               }
             ],
-            "disposal_stocks_count": 15,
-            "disposal_amt_ratio": 0.025,
+            "disposal_stocks_count": 31,
+            "disposal_amt_ratio": 0.06,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -3190,11 +3203,11 @@
               "concentration_pct": 22.4,
               "top_industry": "半導體業",
               "top_industry_pct": 32.9,
-              "disposal_pct": 0.025,
+              "disposal_pct": 0.06,
               "consistency": 0.753
             }
           },
-          "narrative": "民哥 近 155/155 交易日出手 7160 次 (986 檔), 風格分布: 隔日沖近似 18% / 留倉 75%, 漲停命中 8% (其中 🔒鎖漲停 11%), 前 5 大集中 22%, 長線部位 74% (141 檔), ⚠️ 處置股部位 2% (15 檔), 📦 連續囤貨 49 檔 (最長 26 天 00406A, 1 檔仍 active)。 主軸: 📈 長線持有/混合進出/風格純粹/高頻交易。",
+          "narrative": "民哥 近 155/155 交易日出手 7160 次 (986 檔), 風格分布: 隔日沖近似 18% / 留倉 75%, 漲停命中 8% (其中 🔒鎖漲停 11%), 前 5 大集中 22%, 長線部位 74% (141 檔), ⚠️ 處置股部位 6% (31 檔), 📦 連續囤貨 49 檔 (最長 26 天 00406A, 1 檔仍 active)。 主軸: 📈 長線持有/混合進出/風格純粹/高頻交易。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -3303,8 +3316,8 @@
             "pct": 7.0
           }
         ],
-        "disposal_stocks_count": 17,
-        "disposal_amt_ratio": 0.063,
+        "disposal_stocks_count": 32,
+        "disposal_amt_ratio": 0.143,
         "consecutive_accumulation": {
           "accumulation_stocks": [
             {
@@ -4845,11 +4858,11 @@
           "concentration_pct": 32.2,
           "top_industry": "半導體業",
           "top_industry_pct": 43.2,
-          "disposal_pct": 0.063,
+          "disposal_pct": 0.143,
           "consistency": 0.699
         }
       },
-      "narrative": "林滄海 近 155/155 交易日出手 20358 次 (1102 檔), 風格分布: 隔日沖近似 23% / 留倉 70%, 漲停命中 8% (其中 🔒鎖漲停 23%), 前 5 大集中 32%, 長線部位 96% (296 檔), ⚠️ 處置股部位 6% (17 檔), 📦 連續囤貨 212 檔 (最長 31 天 2454, 22 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/混合進出/風格純粹。",
+      "narrative": "林滄海 近 155/155 交易日出手 20358 次 (1102 檔), 風格分布: 隔日沖近似 23% / 留倉 70%, 漲停命中 8% (其中 🔒鎖漲停 23%), 前 5 大集中 32%, 長線部位 96% (296 檔), ⚠️ 處置股部位 14% (32 檔), 📦 連續囤貨 212 檔 (最長 31 天 2454, 22 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/混合進出/風格純粹。",
       "data_sufficiency": {
         "level": "full",
         "label": "充足",
@@ -5052,30 +5065,17 @@
         }
       ],
       "disposal_holdings": {
-        "trapped_count": 1,
-        "high_count": 1,
-        "watch_count": 3,
-        "bought_during_disposal_count": 2,
-        "total_exposure_wan": 144040,
+        "trapped_count": 2,
+        "high_count": 3,
+        "watch_count": 7,
+        "bought_during_disposal_count": 4,
+        "total_exposure_wan": 237951,
         "positions": [
-          {
-            "stock_code": "4577",
-            "stock_name": "達航科技",
-            "status": "active",
-            "risk": "trapped",
-            "net_lots": 88,
-            "net_amt_wan": 1270,
-            "buy_lot": 150,
-            "sell_lot": 62,
-            "buy_days": 4,
-            "last_buy_date": "20261130",
-            "bought_during_disposal": true
-          },
           {
             "stock_code": "2313",
             "stock_name": "華通",
-            "status": "imminent_1",
-            "risk": "high",
+            "status": "active",
+            "risk": "trapped",
             "net_lots": 2982,
             "net_amt_wan": 71510,
             "buy_lot": 44848,
@@ -5085,10 +5085,23 @@
             "bought_during_disposal": false
           },
           {
+            "stock_code": "9103",
+            "stock_name": "美德醫療-DR",
+            "status": "active",
+            "risk": "trapped",
+            "net_lots": 307,
+            "net_amt_wan": 174,
+            "buy_lot": 428,
+            "sell_lot": 121,
+            "buy_days": 5,
+            "last_buy_date": "20261119",
+            "bought_during_disposal": true
+          },
+          {
             "stock_code": "8996",
             "stock_name": "高力",
-            "status": "imminent_2",
-            "risk": "watch",
+            "status": "imminent_1",
+            "risk": "high",
             "net_lots": 341,
             "net_amt_wan": 54533,
             "buy_lot": 3653,
@@ -5100,8 +5113,8 @@
           {
             "stock_code": "6870",
             "stock_name": "騰雲",
-            "status": "imminent_2",
-            "risk": "watch",
+            "status": "imminent_1",
+            "risk": "high",
             "net_lots": 452,
             "net_amt_wan": 15040,
             "buy_lot": 504,
@@ -5113,14 +5126,105 @@
           {
             "stock_code": "2367",
             "stock_name": "燿華",
-            "status": "imminent_2",
-            "risk": "watch",
+            "status": "imminent_1",
+            "risk": "high",
             "net_lots": 100,
             "net_amt_wan": 1687,
             "buy_lot": 4690,
             "sell_lot": 4590,
             "buy_days": 28,
             "last_buy_date": "20261203",
+            "bought_during_disposal": false
+          },
+          {
+            "stock_code": "3105",
+            "stock_name": "穩懋",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 666,
+            "net_amt_wan": 60063,
+            "buy_lot": 24312,
+            "sell_lot": 23646,
+            "buy_days": 121,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": false
+          },
+          {
+            "stock_code": "6213",
+            "stock_name": "聯茂",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 375,
+            "net_amt_wan": 10097,
+            "buy_lot": 11532,
+            "sell_lot": 11157,
+            "buy_days": 99,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "2464",
+            "stock_name": "盟立",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 514,
+            "net_amt_wan": 7913,
+            "buy_lot": 16781,
+            "sell_lot": 16267,
+            "buy_days": 59,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": false
+          },
+          {
+            "stock_code": "3605",
+            "stock_name": "宏致",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 353,
+            "net_amt_wan": 6996,
+            "buy_lot": 4662,
+            "sell_lot": 4309,
+            "buy_days": 33,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": false
+          },
+          {
+            "stock_code": "7795",
+            "stock_name": "長廣",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 80,
+            "net_amt_wan": 5959,
+            "buy_lot": 241,
+            "sell_lot": 161,
+            "buy_days": 10,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "6152",
+            "stock_name": "百一",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 183,
+            "net_amt_wan": 3471,
+            "buy_lot": 9342,
+            "sell_lot": 9159,
+            "buy_days": 17,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": false
+          },
+          {
+            "stock_code": "3518",
+            "stock_name": "柏騰",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 138,
+            "net_amt_wan": 508,
+            "buy_lot": 138,
+            "sell_lot": 0,
+            "buy_days": 3,
+            "last_buy_date": "20260929",
             "bought_during_disposal": false
           }
         ]
@@ -5166,8 +5270,8 @@
                 "pct": 15.8
               }
             ],
-            "disposal_stocks_count": 14,
-            "disposal_amt_ratio": 0.018,
+            "disposal_stocks_count": 22,
+            "disposal_amt_ratio": 0.044,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -5808,11 +5912,11 @@
               "concentration_pct": 32.1,
               "top_industry": "半導體業",
               "top_industry_pct": 38.4,
-              "disposal_pct": 0.018,
+              "disposal_pct": 0.044,
               "consistency": 0.589
             }
           },
-          "narrative": "林滄海 近 155/155 交易日出手 7349 次 (734 檔), 風格分布: 隔日沖近似 32% / 留倉 59%, 漲停命中 4% (其中 🔒鎖漲停 3%), 前 5 大集中 32%, 長線部位 93% (141 檔), ⚠️ 處置股部位 2% (14 檔), 📦 連續囤貨 84 檔 (最長 26 天 00406A, 4 檔仍 active)。 主軸: 📈 長線持有/混合進出/高頻交易/持續進場。",
+          "narrative": "林滄海 近 155/155 交易日出手 7349 次 (734 檔), 風格分布: 隔日沖近似 32% / 留倉 59%, 漲停命中 4% (其中 🔒鎖漲停 3%), 前 5 大集中 32%, 長線部位 93% (141 檔), ⚠️ 處置股部位 4% (22 檔), 📦 連續囤貨 84 檔 (最長 26 天 00406A, 4 檔仍 active)。 主軸: 📈 長線持有/混合進出/高頻交易/持續進場。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -5866,8 +5970,8 @@
                 "pct": 6.4
               }
             ],
-            "disposal_stocks_count": 14,
-            "disposal_amt_ratio": 0.039,
+            "disposal_stocks_count": 28,
+            "disposal_amt_ratio": 0.056,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -6405,11 +6509,11 @@
               "concentration_pct": 27.3,
               "top_industry": "半導體業",
               "top_industry_pct": 42.4,
-              "disposal_pct": 0.039,
+              "disposal_pct": 0.056,
               "consistency": 0.763
             }
           },
-          "narrative": "林滄海 近 155/155 交易日出手 6610 次 (746 檔), 風格分布: 隔日沖近似 18% / 留倉 76%, 漲停命中 7% (其中 🔒鎖漲停 6%), 前 5 大集中 27%, 長線部位 89% (135 檔), ⚠️ 處置股部位 4% (14 檔), 📦 連續囤貨 69 檔 (最長 13 天 2409, 3 檔仍 active)。 主軸: 📈 長線持有/混合進出/風格純粹/高頻交易。",
+          "narrative": "林滄海 近 155/155 交易日出手 6610 次 (746 檔), 風格分布: 隔日沖近似 18% / 留倉 76%, 漲停命中 7% (其中 🔒鎖漲停 6%), 前 5 大集中 27%, 長線部位 89% (135 檔), ⚠️ 處置股部位 6% (28 檔), 📦 連續囤貨 69 檔 (最長 13 天 2409, 3 檔仍 active)。 主軸: 📈 長線持有/混合進出/風格純粹/高頻交易。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -6463,8 +6567,8 @@
                 "pct": 3.8
               }
             ],
-            "disposal_stocks_count": 11,
-            "disposal_amt_ratio": 0.103,
+            "disposal_stocks_count": 26,
+            "disposal_amt_ratio": 0.247,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -6992,11 +7096,11 @@
               "concentration_pct": 42.5,
               "top_industry": "半導體業",
               "top_industry_pct": 46.4,
-              "disposal_pct": 0.103,
+              "disposal_pct": 0.247,
               "consistency": 0.756
             }
           },
-          "narrative": "林滄海 近 155/155 交易日出手 6399 次 (712 檔), 風格分布: 隔日沖近似 18% / 留倉 76%, 漲停命中 13% (其中 🔒鎖漲停 43%), 前 5 大集中 42%, 長線部位 91% (136 檔), ⚠️ 處置股部位 10% (11 檔), 📦 連續囤貨 67 檔 (最長 13 天 6147, 3 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/混合進出/集中投資。",
+          "narrative": "林滄海 近 155/155 交易日出手 6399 次 (712 檔), 風格分布: 隔日沖近似 18% / 留倉 76%, 漲停命中 13% (其中 🔒鎖漲停 43%), 前 5 大集中 42%, 長線部位 91% (136 檔), ⚠️ 處置股部位 25% (26 檔), 📦 連續囤貨 67 檔 (最長 13 天 6147, 3 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/混合進出/集中投資。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -7104,8 +7208,8 @@
             "pct": 18.6
           }
         ],
-        "disposal_stocks_count": 18,
-        "disposal_amt_ratio": 0.027,
+        "disposal_stocks_count": 36,
+        "disposal_amt_ratio": 0.06,
         "consecutive_accumulation": {
           "accumulation_stocks": [
             {
@@ -9659,11 +9763,11 @@
           "concentration_pct": 24.9,
           "top_industry": "半導體業",
           "top_industry_pct": 32.5,
-          "disposal_pct": 0.027,
+          "disposal_pct": 0.06,
           "consistency": 0.643
         }
       },
-      "narrative": "張濬安(航海王) 近 155/155 交易日出手 42983 次 (1368 檔), 風格分布: 隔日沖近似 26% / 留倉 64%, 漲停命中 9% (其中 🔒鎖漲停 16%), 前 5 大集中 25%, 長線部位 98% (486 檔), ⚠️ 處置股部位 3% (18 檔), 📦 連續囤貨 357 檔 (最長 53 天 00631L, 50 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/隔日沖(verified)/高頻交易。",
+      "narrative": "張濬安(航海王) 近 155/155 交易日出手 42983 次 (1368 檔), 風格分布: 隔日沖近似 26% / 留倉 64%, 漲停命中 9% (其中 🔒鎖漲停 16%), 前 5 大集中 25%, 長線部位 98% (486 檔), ⚠️ 處置股部位 6% (36 檔), 📦 連續囤貨 357 檔 (最長 53 天 00631L, 50 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/隔日沖(verified)/高頻交易。",
       "data_sufficiency": {
         "level": "full",
         "label": "充足",
@@ -9866,11 +9970,11 @@
         }
       ],
       "disposal_holdings": {
-        "trapped_count": 4,
-        "high_count": 3,
-        "watch_count": 2,
-        "bought_during_disposal_count": 5,
-        "total_exposure_wan": 645349,
+        "trapped_count": 6,
+        "high_count": 2,
+        "watch_count": 9,
+        "bought_during_disposal_count": 8,
+        "total_exposure_wan": 1356527,
         "positions": [
           {
             "stock_code": "3653",
@@ -9882,19 +9986,6 @@
             "buy_lot": 4990,
             "sell_lot": 4503,
             "buy_days": 133,
-            "last_buy_date": "20261203",
-            "bought_during_disposal": true
-          },
-          {
-            "stock_code": "3532",
-            "stock_name": "台勝科",
-            "status": "active",
-            "risk": "trapped",
-            "net_lots": 1586,
-            "net_amt_wan": 61760,
-            "buy_lot": 10880,
-            "sell_lot": 9294,
-            "buy_days": 67,
             "last_buy_date": "20261203",
             "bought_during_disposal": true
           },
@@ -9912,6 +10003,19 @@
             "bought_during_disposal": false
           },
           {
+            "stock_code": "7717",
+            "stock_name": "萊德光電-KY",
+            "status": "active",
+            "risk": "trapped",
+            "net_lots": 41,
+            "net_amt_wan": 9470,
+            "buy_lot": 703,
+            "sell_lot": 662,
+            "buy_days": 19,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": true
+          },
+          {
             "stock_code": "3691",
             "stock_name": "碩禾",
             "status": "active",
@@ -9925,23 +10029,10 @@
             "bought_during_disposal": true
           },
           {
-            "stock_code": "7717",
-            "stock_name": "萊德光電-KY",
-            "status": "imminent_1",
-            "risk": "high",
-            "net_lots": 41,
-            "net_amt_wan": 9470,
-            "buy_lot": 703,
-            "sell_lot": 662,
-            "buy_days": 19,
-            "last_buy_date": "20261203",
-            "bought_during_disposal": true
-          },
-          {
             "stock_code": "2485",
             "stock_name": "兆赫",
-            "status": "imminent_1",
-            "risk": "high",
+            "status": "active",
+            "risk": "trapped",
             "net_lots": 210,
             "net_amt_wan": 710,
             "buy_lot": 2532,
@@ -9951,23 +10042,23 @@
             "bought_during_disposal": false
           },
           {
-            "stock_code": "2314",
-            "stock_name": "台揚",
-            "status": "imminent_1",
-            "risk": "high",
-            "net_lots": 299,
-            "net_amt_wan": 100,
-            "buy_lot": 340,
-            "sell_lot": 41,
-            "buy_days": 5,
-            "last_buy_date": "20261201",
-            "bought_during_disposal": false
+            "stock_code": "9103",
+            "stock_name": "美德醫療-DR",
+            "status": "active",
+            "risk": "trapped",
+            "net_lots": 113,
+            "net_amt_wan": 58,
+            "buy_lot": 375,
+            "sell_lot": 262,
+            "buy_days": 4,
+            "last_buy_date": "20261014",
+            "bought_during_disposal": true
           },
           {
             "stock_code": "8996",
             "stock_name": "高力",
-            "status": "imminent_2",
-            "risk": "watch",
+            "status": "imminent_1",
+            "risk": "high",
             "net_lots": 1703,
             "net_amt_wan": 218551,
             "buy_lot": 9220,
@@ -9979,8 +10070,8 @@
           {
             "stock_code": "6870",
             "stock_name": "騰雲",
-            "status": "imminent_2",
-            "risk": "watch",
+            "status": "imminent_1",
+            "risk": "high",
             "net_lots": 135,
             "net_amt_wan": 5737,
             "buy_lot": 182,
@@ -9988,6 +10079,123 @@
             "buy_days": 6,
             "last_buy_date": "20261203",
             "bought_during_disposal": false
+          },
+          {
+            "stock_code": "3105",
+            "stock_name": "穩懋",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 11514,
+            "net_amt_wan": 467943,
+            "buy_lot": 71529,
+            "sell_lot": 60015,
+            "buy_days": 149,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": false
+          },
+          {
+            "stock_code": "6213",
+            "stock_name": "聯茂",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 5032,
+            "net_amt_wan": 286676,
+            "buy_lot": 32486,
+            "sell_lot": 27454,
+            "buy_days": 120,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "2464",
+            "stock_name": "盟立",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 280,
+            "net_amt_wan": 10260,
+            "buy_lot": 12408,
+            "sell_lot": 12128,
+            "buy_days": 80,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": false
+          },
+          {
+            "stock_code": "4916",
+            "stock_name": "事欣科",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 512,
+            "net_amt_wan": 5343,
+            "buy_lot": 8803,
+            "sell_lot": 8291,
+            "buy_days": 57,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "6588",
+            "stock_name": "東典光電",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 422,
+            "net_amt_wan": 4594,
+            "buy_lot": 2879,
+            "sell_lot": 2457,
+            "buy_days": 16,
+            "last_buy_date": "20261119",
+            "bought_during_disposal": false
+          },
+          {
+            "stock_code": "8289",
+            "stock_name": "泰藝",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 110,
+            "net_amt_wan": 1544,
+            "buy_lot": 3656,
+            "sell_lot": 3546,
+            "buy_days": 9,
+            "last_buy_date": "20261005",
+            "bought_during_disposal": false
+          },
+          {
+            "stock_code": "6152",
+            "stock_name": "百一",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 380,
+            "net_amt_wan": 659,
+            "buy_lot": 1574,
+            "sell_lot": 1194,
+            "buy_days": 26,
+            "last_buy_date": "20261202",
+            "bought_during_disposal": false
+          },
+          {
+            "stock_code": "2314",
+            "stock_name": "台揚",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 299,
+            "net_amt_wan": 100,
+            "buy_lot": 340,
+            "sell_lot": 41,
+            "buy_days": 5,
+            "last_buy_date": "20261201",
+            "bought_during_disposal": false
+          },
+          {
+            "stock_code": "6173",
+            "stock_name": "信昌電",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 855,
+            "net_amt_wan": -4139,
+            "buy_lot": 14403,
+            "sell_lot": 13548,
+            "buy_days": 61,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": true
           }
         ]
       },
@@ -10031,8 +10239,8 @@
                 "pct": 5.9
               }
             ],
-            "disposal_stocks_count": 10,
-            "disposal_amt_ratio": 0.069,
+            "disposal_stocks_count": 26,
+            "disposal_amt_ratio": 0.142,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -10537,11 +10745,11 @@
               "concentration_pct": 24.7,
               "top_industry": "電子零組件業",
               "top_industry_pct": 37.4,
-              "disposal_pct": 0.069,
+              "disposal_pct": 0.142,
               "consistency": 0.698
             }
           },
-          "narrative": "張濬安(航海王) 近 155/155 交易日出手 6694 次 (725 檔), 風格分布: 隔日沖近似 23% / 留倉 70%, 漲停命中 14% (其中 🔒鎖漲停 30%), 前 5 大集中 25%, 長線部位 89% (135 檔), ⚠️ 處置股部位 7% (10 檔), 📦 連續囤貨 64 檔 (最長 14 天 3017, 4 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/隔日沖(verified)/風格純粹。",
+          "narrative": "張濬安(航海王) 近 155/155 交易日出手 6694 次 (725 檔), 風格分布: 隔日沖近似 23% / 留倉 70%, 漲停命中 14% (其中 🔒鎖漲停 30%), 前 5 大集中 25%, 長線部位 89% (135 檔), ⚠️ 處置股部位 14% (26 檔), 📦 連續囤貨 64 檔 (最長 14 天 3017, 4 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/隔日沖(verified)/風格純粹。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -10594,8 +10802,8 @@
                 "pct": 9.9
               }
             ],
-            "disposal_stocks_count": 14,
-            "disposal_amt_ratio": 0.037,
+            "disposal_stocks_count": 27,
+            "disposal_amt_ratio": 0.068,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -11138,11 +11346,11 @@
               "concentration_pct": 24.6,
               "top_industry": "半導體業",
               "top_industry_pct": 38.4,
-              "disposal_pct": 0.037,
+              "disposal_pct": 0.068,
               "consistency": 0.641
             }
           },
-          "narrative": "張濬安(航海王) 近 155/155 交易日出手 7332 次 (829 檔), 風格分布: 隔日沖近似 25% / 當沖 11% / 留倉 64%, 漲停命中 5% (其中 🔒鎖漲停 7%), 前 5 大集中 25%, 長線部位 85% (142 檔), ⚠️ 處置股部位 4% (14 檔), 📦 連續囤貨 70 檔 (最長 22 天 00406A, 2 檔仍 active)。 主軸: 📈 長線持有/隔日沖(verified)/高頻交易/持續進場。",
+          "narrative": "張濬安(航海王) 近 155/155 交易日出手 7332 次 (829 檔), 風格分布: 隔日沖近似 25% / 當沖 11% / 留倉 64%, 漲停命中 5% (其中 🔒鎖漲停 7%), 前 5 大集中 25%, 長線部位 85% (142 檔), ⚠️ 處置股部位 7% (27 檔), 📦 連續囤貨 70 檔 (最長 22 天 00406A, 2 檔仍 active)。 主軸: 📈 長線持有/隔日沖(verified)/高頻交易/持續進場。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -11195,8 +11403,8 @@
                 "pct": 7.0
               }
             ],
-            "disposal_stocks_count": 14,
-            "disposal_amt_ratio": 0.035,
+            "disposal_stocks_count": 29,
+            "disposal_amt_ratio": 0.106,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -11713,11 +11921,11 @@
               "concentration_pct": 33.9,
               "top_industry": "半導體業",
               "top_industry_pct": 31.2,
-              "disposal_pct": 0.035,
+              "disposal_pct": 0.106,
               "consistency": 0.577
             }
           },
-          "narrative": "張濬安(航海王) 近 155/155 交易日出手 7167 次 (878 檔), 風格分布: 隔日沖近似 30% / 當沖 12% / 留倉 58%, 漲停命中 17% (其中 🔒鎖漲停 36%), 前 5 大集中 34%, 長線部位 90% (129 檔), ⚠️ 處置股部位 4% (14 檔), 📦 連續囤貨 66 檔 (最長 20 天 00631L, 4 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/隔日沖(verified)/高頻交易。",
+          "narrative": "張濬安(航海王) 近 155/155 交易日出手 7167 次 (878 檔), 風格分布: 隔日沖近似 30% / 當沖 12% / 留倉 58%, 漲停命中 17% (其中 🔒鎖漲停 36%), 前 5 大集中 34%, 長線部位 90% (129 檔), ⚠️ 處置股部位 11% (29 檔), 📦 連續囤貨 66 檔 (最長 20 天 00631L, 4 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/隔日沖(verified)/高頻交易。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -11770,8 +11978,8 @@
                 "pct": 20.1
               }
             ],
-            "disposal_stocks_count": 12,
-            "disposal_amt_ratio": 0.015,
+            "disposal_stocks_count": 24,
+            "disposal_amt_ratio": 0.046,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -12295,11 +12503,11 @@
               "concentration_pct": 34.5,
               "top_industry": "半導體業",
               "top_industry_pct": 34.8,
-              "disposal_pct": 0.015,
+              "disposal_pct": 0.046,
               "consistency": 0.658
             }
           },
-          "narrative": "張濬安(航海王) 近 155/155 交易日出手 7236 次 (785 檔), 風格分布: 隔日沖近似 24% / 當沖 10% / 留倉 66%, 漲停命中 4% (其中 🔒鎖漲停 4%), 前 5 大集中 34%, 長線部位 89% (134 檔), ⚠️ 處置股部位 2% (12 檔), 📦 連續囤貨 67 檔 (最長 23 天 00878, 2 檔仍 active)。 主軸: 📈 長線持有/隔日沖(verified)/風格純粹/高頻交易。",
+          "narrative": "張濬安(航海王) 近 155/155 交易日出手 7236 次 (785 檔), 風格分布: 隔日沖近似 24% / 當沖 10% / 留倉 66%, 漲停命中 4% (其中 🔒鎖漲停 4%), 前 5 大集中 34%, 長線部位 89% (134 檔), ⚠️ 處置股部位 5% (24 檔), 📦 連續囤貨 67 檔 (最長 23 天 00878, 2 檔仍 active)。 主軸: 📈 長線持有/隔日沖(verified)/風格純粹/高頻交易。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -12352,8 +12560,8 @@
                 "pct": 14.1
               }
             ],
-            "disposal_stocks_count": 14,
-            "disposal_amt_ratio": 0.047,
+            "disposal_stocks_count": 29,
+            "disposal_amt_ratio": 0.085,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -12791,11 +12999,11 @@
               "concentration_pct": 18.6,
               "top_industry": "半導體業",
               "top_industry_pct": 30.8,
-              "disposal_pct": 0.047,
+              "disposal_pct": 0.085,
               "consistency": 0.594
             }
           },
-          "narrative": "張濬安(航海王) 近 155/155 交易日出手 7336 次 (830 檔), 風格分布: 隔日沖近似 28% / 當沖 12% / 留倉 59%, 漲停命中 7% (其中 🔒鎖漲停 7%), 前 5 大集中 19%, 長線部位 87% (142 檔), ⚠️ 處置股部位 5% (14 檔), 📦 連續囤貨 55 檔 (最長 14 天 00918, 3 檔仍 active)。 主軸: 📈 長線持有/隔日沖(verified)/高頻交易/持續進場。",
+          "narrative": "張濬安(航海王) 近 155/155 交易日出手 7336 次 (830 檔), 風格分布: 隔日沖近似 28% / 當沖 12% / 留倉 59%, 漲停命中 7% (其中 🔒鎖漲停 7%), 前 5 大集中 19%, 長線部位 87% (142 檔), ⚠️ 處置股部位 8% (29 檔), 📦 連續囤貨 55 檔 (最長 14 天 00918, 3 檔仍 active)。 主軸: 📈 長線持有/隔日沖(verified)/高頻交易/持續進場。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -12848,8 +13056,8 @@
                 "pct": 15.5
               }
             ],
-            "disposal_stocks_count": 9,
-            "disposal_amt_ratio": 0.015,
+            "disposal_stocks_count": 16,
+            "disposal_amt_ratio": 0.029,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -13583,11 +13791,11 @@
               "concentration_pct": 28.3,
               "top_industry": "半導體業",
               "top_industry_pct": 33.7,
-              "disposal_pct": 0.015,
+              "disposal_pct": 0.029,
               "consistency": 0.693
             }
           },
-          "narrative": "張濬安(航海王) 近 155/155 交易日出手 7218 次 (503 檔), 風格分布: 隔日沖近似 26% / 留倉 69%, 漲停命中 6% (其中 🔒鎖漲停 8%), 前 5 大集中 28%, 長線部位 86% (156 檔), ⚠️ 處置股部位 2% (9 檔), 📦 連續囤貨 97 檔 (最長 36 天 00940, 7 檔仍 active)。 主軸: 📈 長線持有/隔日沖(verified)/風格純粹/高頻交易。",
+          "narrative": "張濬安(航海王) 近 155/155 交易日出手 7218 次 (503 檔), 風格分布: 隔日沖近似 26% / 留倉 69%, 漲停命中 6% (其中 🔒鎖漲停 8%), 前 5 大集中 28%, 長線部位 86% (156 檔), ⚠️ 處置股部位 3% (16 檔), 📦 連續囤貨 97 檔 (最長 36 天 00940, 7 檔仍 active)。 主軸: 📈 長線持有/隔日沖(verified)/風格純粹/高頻交易。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -13695,8 +13903,8 @@
             "pct": 10.6
           }
         ],
-        "disposal_stocks_count": 15,
-        "disposal_amt_ratio": 0.055,
+        "disposal_stocks_count": 31,
+        "disposal_amt_ratio": 0.107,
         "consecutive_accumulation": {
           "accumulation_stocks": [
             {
@@ -15685,11 +15893,11 @@
           "concentration_pct": 24.2,
           "top_industry": "半導體業",
           "top_industry_pct": 37.0,
-          "disposal_pct": 0.055,
+          "disposal_pct": 0.107,
           "consistency": 0.712
         }
       },
-      "narrative": "陳族元 近 155/155 交易日出手 34004 次 (1202 檔), 風格分布: 隔日沖近似 22% / 留倉 71%, 漲停命中 9% (其中 🔒鎖漲停 17%), 前 5 大集中 24%, 長線部位 98% (383 檔), ⚠️ 處置股部位 6% (15 檔), 📦 連續囤貨 276 檔 (最長 54 天 0050, 50 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/隔日沖(verified)/風格純粹。",
+      "narrative": "陳族元 近 155/155 交易日出手 34004 次 (1202 檔), 風格分布: 隔日沖近似 22% / 留倉 71%, 漲停命中 9% (其中 🔒鎖漲停 17%), 前 5 大集中 24%, 長線部位 98% (383 檔), ⚠️ 處置股部位 11% (31 檔), 📦 連續囤貨 276 檔 (最長 54 天 0050, 50 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/隔日沖(verified)/風格純粹。",
       "data_sufficiency": {
         "level": "full",
         "label": "充足",
@@ -15892,11 +16100,11 @@
         }
       ],
       "disposal_holdings": {
-        "trapped_count": 2,
-        "high_count": 2,
-        "watch_count": 1,
-        "bought_during_disposal_count": 4,
-        "total_exposure_wan": 872338,
+        "trapped_count": 4,
+        "high_count": 1,
+        "watch_count": 5,
+        "bought_during_disposal_count": 6,
+        "total_exposure_wan": 1153684,
         "positions": [
           {
             "stock_code": "3653",
@@ -15912,23 +16120,10 @@
             "bought_during_disposal": true
           },
           {
-            "stock_code": "4577",
-            "stock_name": "達航科技",
-            "status": "active",
-            "risk": "trapped",
-            "net_lots": 113,
-            "net_amt_wan": 53,
-            "buy_lot": 519,
-            "sell_lot": 406,
-            "buy_days": 9,
-            "last_buy_date": "20261118",
-            "bought_during_disposal": true
-          },
-          {
             "stock_code": "2313",
             "stock_name": "華通",
-            "status": "imminent_1",
-            "risk": "high",
+            "status": "active",
+            "risk": "trapped",
             "net_lots": 4651,
             "net_amt_wan": 112750,
             "buy_lot": 88183,
@@ -15940,8 +16135,8 @@
           {
             "stock_code": "7717",
             "stock_name": "萊德光電-KY",
-            "status": "imminent_1",
-            "risk": "high",
+            "status": "active",
+            "risk": "trapped",
             "net_lots": 89,
             "net_amt_wan": 2492,
             "buy_lot": 629,
@@ -15951,15 +16146,93 @@
             "bought_during_disposal": true
           },
           {
+            "stock_code": "9103",
+            "stock_name": "美德醫療-DR",
+            "status": "active",
+            "risk": "trapped",
+            "net_lots": 293,
+            "net_amt_wan": 136,
+            "buy_lot": 950,
+            "sell_lot": 657,
+            "buy_days": 7,
+            "last_buy_date": "20261119",
+            "bought_during_disposal": true
+          },
+          {
             "stock_code": "8996",
             "stock_name": "高力",
-            "status": "imminent_2",
-            "risk": "watch",
+            "status": "imminent_1",
+            "risk": "high",
             "net_lots": 1647,
             "net_amt_wan": 269451,
             "buy_lot": 12381,
             "sell_lot": 10734,
             "buy_days": 132,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "6213",
+            "stock_name": "聯茂",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 2778,
+            "net_amt_wan": 153279,
+            "buy_lot": 25161,
+            "sell_lot": 22383,
+            "buy_days": 120,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "2464",
+            "stock_name": "盟立",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 3331,
+            "net_amt_wan": 63459,
+            "buy_lot": 36744,
+            "sell_lot": 33413,
+            "buy_days": 107,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": false
+          },
+          {
+            "stock_code": "3605",
+            "stock_name": "宏致",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 4423,
+            "net_amt_wan": 57236,
+            "buy_lot": 16238,
+            "sell_lot": 11815,
+            "buy_days": 62,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": false
+          },
+          {
+            "stock_code": "6152",
+            "stock_name": "百一",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 422,
+            "net_amt_wan": 3955,
+            "buy_lot": 11099,
+            "sell_lot": 10677,
+            "buy_days": 21,
+            "last_buy_date": "20261202",
+            "bought_during_disposal": false
+          },
+          {
+            "stock_code": "4916",
+            "stock_name": "事欣科",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 70,
+            "net_amt_wan": 3334,
+            "buy_lot": 9760,
+            "sell_lot": 9690,
+            "buy_days": 47,
             "last_buy_date": "20261203",
             "bought_during_disposal": true
           }
@@ -16005,8 +16278,8 @@
                 "pct": 3.8
               }
             ],
-            "disposal_stocks_count": 11,
-            "disposal_amt_ratio": 0.103,
+            "disposal_stocks_count": 26,
+            "disposal_amt_ratio": 0.247,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -16534,11 +16807,11 @@
               "concentration_pct": 42.5,
               "top_industry": "半導體業",
               "top_industry_pct": 46.4,
-              "disposal_pct": 0.103,
+              "disposal_pct": 0.247,
               "consistency": 0.756
             }
           },
-          "narrative": "陳族元 近 155/155 交易日出手 6399 次 (712 檔), 風格分布: 隔日沖近似 18% / 留倉 76%, 漲停命中 13% (其中 🔒鎖漲停 43%), 前 5 大集中 42%, 長線部位 91% (136 檔), ⚠️ 處置股部位 10% (11 檔), 📦 連續囤貨 67 檔 (最長 13 天 6147, 3 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/隔日沖(verified)/集中投資。",
+          "narrative": "陳族元 近 155/155 交易日出手 6399 次 (712 檔), 風格分布: 隔日沖近似 18% / 留倉 76%, 漲停命中 13% (其中 🔒鎖漲停 43%), 前 5 大集中 42%, 長線部位 91% (136 檔), ⚠️ 處置股部位 25% (26 檔), 📦 連續囤貨 67 檔 (最長 13 天 6147, 3 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/隔日沖(verified)/集中投資。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -16591,8 +16864,8 @@
                 "pct": 11.2
               }
             ],
-            "disposal_stocks_count": 11,
-            "disposal_amt_ratio": 0.061,
+            "disposal_stocks_count": 21,
+            "disposal_amt_ratio": 0.081,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -17179,11 +17452,11 @@
               "concentration_pct": 26.9,
               "top_industry": "半導體業",
               "top_industry_pct": 36.0,
-              "disposal_pct": 0.061,
+              "disposal_pct": 0.081,
               "consistency": 0.846
             }
           },
-          "narrative": "陳族元 近 155/155 交易日出手 6773 次 (541 檔), 風格分布: 隔日沖近似 13% / 留倉 85%, 漲停命中 7% (其中 🔒鎖漲停 8%), 前 5 大集中 27%, 長線部位 95% (135 檔), ⚠️ 處置股部位 6% (11 檔), 📦 連續囤貨 76 檔 (最長 54 天 009816, 11 檔仍 active)。 主軸: 📈 長線持有/隔日沖(verified)/風格純粹/高頻交易。",
+          "narrative": "陳族元 近 155/155 交易日出手 6773 次 (541 檔), 風格分布: 隔日沖近似 13% / 留倉 85%, 漲停命中 7% (其中 🔒鎖漲停 8%), 前 5 大集中 27%, 長線部位 95% (135 檔), ⚠️ 處置股部位 8% (21 檔), 📦 連續囤貨 76 檔 (最長 54 天 009816, 11 檔仍 active)。 主軸: 📈 長線持有/隔日沖(verified)/風格純粹/高頻交易。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -17236,8 +17509,8 @@
                 "pct": 9.3
               }
             ],
-            "disposal_stocks_count": 13,
-            "disposal_amt_ratio": 0.039,
+            "disposal_stocks_count": 27,
+            "disposal_amt_ratio": 0.076,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -17775,11 +18048,11 @@
               "concentration_pct": 26.2,
               "top_industry": "半導體業",
               "top_industry_pct": 33.9,
-              "disposal_pct": 0.039,
+              "disposal_pct": 0.076,
               "consistency": 0.72
             }
           },
-          "narrative": "陳族元 近 155/155 交易日出手 6962 次 (747 檔), 風格分布: 隔日沖近似 24% / 留倉 72%, 漲停命中 13% (其中 🔒鎖漲停 7%), 前 5 大集中 26%, 長線部位 90% (147 檔), ⚠️ 處置股部位 4% (13 檔), 📦 連續囤貨 69 檔 (最長 25 天 00406A, 5 檔仍 active)。 主軸: 📈 長線持有/隔日沖(verified)/風格純粹/高頻交易。",
+          "narrative": "陳族元 近 155/155 交易日出手 6962 次 (747 檔), 風格分布: 隔日沖近似 24% / 留倉 72%, 漲停命中 13% (其中 🔒鎖漲停 7%), 前 5 大集中 26%, 長線部位 90% (147 檔), ⚠️ 處置股部位 8% (27 檔), 📦 連續囤貨 69 檔 (最長 25 天 00406A, 5 檔仍 active)。 主軸: 📈 長線持有/隔日沖(verified)/風格純粹/高頻交易。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -17832,8 +18105,8 @@
                 "pct": 18.8
               }
             ],
-            "disposal_stocks_count": 10,
-            "disposal_amt_ratio": 0.008,
+            "disposal_stocks_count": 23,
+            "disposal_amt_ratio": 0.102,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -18420,11 +18693,11 @@
               "concentration_pct": 28.4,
               "top_industry": "半導體業",
               "top_industry_pct": 32.6,
-              "disposal_pct": 0.008,
+              "disposal_pct": 0.102,
               "consistency": 0.557
             }
           },
-          "narrative": "陳族元 近 155/155 交易日出手 7248 次 (752 檔), 風格分布: 隔日沖近似 34% / 當沖 11% / 留倉 56%, 漲停命中 5% (其中 🔒鎖漲停 43%), 前 5 大集中 28%, 長線部位 91% (129 檔), ⚠️ 處置股部位 1% (10 檔), 📦 連續囤貨 76 檔 (最長 17 天 00878, 3 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/隔日沖(verified)/高頻交易。",
+          "narrative": "陳族元 近 155/155 交易日出手 7248 次 (752 檔), 風格分布: 隔日沖近似 34% / 當沖 11% / 留倉 56%, 漲停命中 5% (其中 🔒鎖漲停 43%), 前 5 大集中 28%, 長線部位 91% (129 檔), ⚠️ 處置股部位 10% (23 檔), 📦 連續囤貨 76 檔 (最長 17 天 00878, 3 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/隔日沖(verified)/高頻交易。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -18477,8 +18750,8 @@
                 "pct": 16.5
               }
             ],
-            "disposal_stocks_count": 12,
-            "disposal_amt_ratio": 0.033,
+            "disposal_stocks_count": 27,
+            "disposal_amt_ratio": 0.08,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -18911,11 +19184,11 @@
               "concentration_pct": 32.1,
               "top_industry": "半導體業",
               "top_industry_pct": 41.5,
-              "disposal_pct": 0.033,
+              "disposal_pct": 0.08,
               "consistency": 0.698
             }
           },
-          "narrative": "陳族元 近 141/155 交易日出手 6622 次 (784 檔), 風格分布: 隔日沖近似 22% / 留倉 70%, 漲停命中 6% (其中 🔒鎖漲停 9%), 前 5 大集中 32%, 長線部位 85% (124 檔), ⚠️ 處置股部位 3% (12 檔), 📦 連續囤貨 54 檔 (最長 20 天 00406A, 2 檔仍 active)。 主軸: 📈 長線持有/隔日沖(verified)/風格純粹/高頻交易。",
+          "narrative": "陳族元 近 141/155 交易日出手 6622 次 (784 檔), 風格分布: 隔日沖近似 22% / 留倉 70%, 漲停命中 6% (其中 🔒鎖漲停 9%), 前 5 大集中 32%, 長線部位 85% (124 檔), ⚠️ 處置股部位 8% (27 檔), 📦 連續囤貨 54 檔 (最長 20 天 00406A, 2 檔仍 active)。 主軸: 📈 長線持有/隔日沖(verified)/風格純粹/高頻交易。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -19023,8 +19296,8 @@
             "pct": 13.2
           }
         ],
-        "disposal_stocks_count": 18,
-        "disposal_amt_ratio": 0.035,
+        "disposal_stocks_count": 34,
+        "disposal_amt_ratio": 0.066,
         "consecutive_accumulation": {
           "accumulation_stocks": [
             {
@@ -20796,11 +21069,11 @@
           "concentration_pct": 17.4,
           "top_industry": "半導體業",
           "top_industry_pct": 34.4,
-          "disposal_pct": 0.035,
+          "disposal_pct": 0.066,
           "consistency": 0.75
         }
       },
-      "narrative": "陳律師 近 155/155 交易日出手 26767 次 (1280 檔), 風格分布: 隔日沖近似 19% / 留倉 75%, 漲停命中 8% (其中 🔒鎖漲停 14%), 前 5 大集中 17%, 長線部位 95% (398 檔), ⚠️ 處置股部位 4% (18 檔), 📦 連續囤貨 245 檔 (最長 36 天 4979, 30 檔仍 active)。 主軸: 📈 長線持有/隔日沖(verified)/分散布局/風格純粹。",
+      "narrative": "陳律師 近 155/155 交易日出手 26767 次 (1280 檔), 風格分布: 隔日沖近似 19% / 留倉 75%, 漲停命中 8% (其中 🔒鎖漲停 14%), 前 5 大集中 17%, 長線部位 95% (398 檔), ⚠️ 處置股部位 7% (34 檔), 📦 連續囤貨 245 檔 (最長 36 天 4979, 30 檔仍 active)。 主軸: 📈 長線持有/隔日沖(verified)/分散布局/風格純粹。",
       "data_sufficiency": {
         "level": "full",
         "label": "充足",
@@ -21003,12 +21276,25 @@
         }
       ],
       "disposal_holdings": {
-        "trapped_count": 2,
-        "high_count": 3,
+        "trapped_count": 5,
+        "high_count": 2,
         "watch_count": 2,
-        "bought_during_disposal_count": 4,
-        "total_exposure_wan": 101252,
+        "bought_during_disposal_count": 5,
+        "total_exposure_wan": 114649,
         "positions": [
+          {
+            "stock_code": "2313",
+            "stock_name": "華通",
+            "status": "active",
+            "risk": "trapped",
+            "net_lots": 1415,
+            "net_amt_wan": 28276,
+            "buy_lot": 23034,
+            "sell_lot": 21619,
+            "buy_days": 117,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": false
+          },
           {
             "stock_code": "3653",
             "stock_name": "健策",
@@ -21021,6 +21307,32 @@
             "buy_days": 115,
             "last_buy_date": "20261203",
             "bought_during_disposal": true
+          },
+          {
+            "stock_code": "7717",
+            "stock_name": "萊德光電-KY",
+            "status": "active",
+            "risk": "trapped",
+            "net_lots": 136,
+            "net_amt_wan": 4480,
+            "buy_lot": 208,
+            "sell_lot": 72,
+            "buy_days": 9,
+            "last_buy_date": "20261202",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "2485",
+            "stock_name": "兆赫",
+            "status": "active",
+            "risk": "trapped",
+            "net_lots": 339,
+            "net_amt_wan": 2289,
+            "buy_lot": 877,
+            "sell_lot": 538,
+            "buy_days": 10,
+            "last_buy_date": "20261130",
+            "bought_during_disposal": false
           },
           {
             "stock_code": "5013",
@@ -21036,49 +21348,10 @@
             "bought_during_disposal": true
           },
           {
-            "stock_code": "2313",
-            "stock_name": "華通",
-            "status": "imminent_1",
-            "risk": "high",
-            "net_lots": 1415,
-            "net_amt_wan": 28276,
-            "buy_lot": 23034,
-            "sell_lot": 21619,
-            "buy_days": 117,
-            "last_buy_date": "20261203",
-            "bought_during_disposal": false
-          },
-          {
-            "stock_code": "7717",
-            "stock_name": "萊德光電-KY",
-            "status": "imminent_1",
-            "risk": "high",
-            "net_lots": 136,
-            "net_amt_wan": 4480,
-            "buy_lot": 208,
-            "sell_lot": 72,
-            "buy_days": 9,
-            "last_buy_date": "20261202",
-            "bought_during_disposal": true
-          },
-          {
-            "stock_code": "2485",
-            "stock_name": "兆赫",
-            "status": "imminent_1",
-            "risk": "high",
-            "net_lots": 339,
-            "net_amt_wan": 2289,
-            "buy_lot": 877,
-            "sell_lot": 538,
-            "buy_days": 10,
-            "last_buy_date": "20261130",
-            "bought_during_disposal": false
-          },
-          {
             "stock_code": "8996",
             "stock_name": "高力",
-            "status": "imminent_2",
-            "risk": "watch",
+            "status": "imminent_1",
+            "risk": "high",
             "net_lots": 579,
             "net_amt_wan": 55869,
             "buy_lot": 2590,
@@ -21090,13 +21363,39 @@
           {
             "stock_code": "2367",
             "stock_name": "燿華",
-            "status": "imminent_2",
-            "risk": "watch",
+            "status": "imminent_1",
+            "risk": "high",
             "net_lots": 118,
             "net_amt_wan": -967,
             "buy_lot": 4458,
             "sell_lot": 4340,
             "buy_days": 29,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": false
+          },
+          {
+            "stock_code": "6213",
+            "stock_name": "聯茂",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 142,
+            "net_amt_wan": 15331,
+            "buy_lot": 7609,
+            "sell_lot": 7467,
+            "buy_days": 91,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "2464",
+            "stock_name": "盟立",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 105,
+            "net_amt_wan": -1934,
+            "buy_lot": 11201,
+            "sell_lot": 11096,
+            "buy_days": 73,
             "last_buy_date": "20261203",
             "bought_during_disposal": false
           }
@@ -21142,8 +21441,8 @@
                 "pct": 8.1
               }
             ],
-            "disposal_stocks_count": 14,
-            "disposal_amt_ratio": 0.013,
+            "disposal_stocks_count": 26,
+            "disposal_amt_ratio": 0.063,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -21541,11 +21840,11 @@
               "concentration_pct": 23.5,
               "top_industry": "半導體業",
               "top_industry_pct": 32.4,
-              "disposal_pct": 0.013,
+              "disposal_pct": 0.063,
               "consistency": 0.726
             }
           },
-          "narrative": "陳律師 近 155/155 交易日出手 6856 次 (825 檔), 風格分布: 隔日沖近似 20% / 留倉 73%, 漲停命中 7% (其中 🔒鎖漲停 6%), 前 5 大集中 24%, 長線部位 84% (129 檔), ⚠️ 處置股部位 1% (14 檔), 📦 連續囤貨 49 檔 (最長 11 天 2330, 4 檔仍 active)。 主軸: 📈 長線持有/隔日沖(verified)/風格純粹/高頻交易。",
+          "narrative": "陳律師 近 155/155 交易日出手 6856 次 (825 檔), 風格分布: 隔日沖近似 20% / 留倉 73%, 漲停命中 7% (其中 🔒鎖漲停 6%), 前 5 大集中 24%, 長線部位 84% (129 檔), ⚠️ 處置股部位 6% (26 檔), 📦 連續囤貨 49 檔 (最長 11 天 2330, 4 檔仍 active)。 主軸: 📈 長線持有/隔日沖(verified)/風格純粹/高頻交易。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -21598,8 +21897,8 @@
                 "pct": 18.1
               }
             ],
-            "disposal_stocks_count": 13,
-            "disposal_amt_ratio": 0.036,
+            "disposal_stocks_count": 23,
+            "disposal_amt_ratio": 0.053,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -22153,11 +22452,11 @@
               "concentration_pct": 22.8,
               "top_industry": "半導體業",
               "top_industry_pct": 34.3,
-              "disposal_pct": 0.036,
+              "disposal_pct": 0.053,
               "consistency": 0.835
             }
           },
-          "narrative": "陳律師 近 155/155 交易日出手 6438 次 (691 檔), 風格分布: 隔日沖近似 13% / 留倉 84%, 漲停命中 7% (其中 🔒鎖漲停 17%), 前 5 大集中 23%, 長線部位 85% (133 檔), ⚠️ 處置股部位 4% (13 檔), 📦 連續囤貨 71 檔 (最長 25 天 2103, 2 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/隔日沖(verified)/風格純粹。",
+          "narrative": "陳律師 近 155/155 交易日出手 6438 次 (691 檔), 風格分布: 隔日沖近似 13% / 留倉 84%, 漲停命中 7% (其中 🔒鎖漲停 17%), 前 5 大集中 23%, 長線部位 85% (133 檔), ⚠️ 處置股部位 5% (23 檔), 📦 連續囤貨 71 檔 (最長 25 天 2103, 2 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/隔日沖(verified)/風格純粹。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -22210,8 +22509,8 @@
                 "pct": 11.4
               }
             ],
-            "disposal_stocks_count": 11,
-            "disposal_amt_ratio": 0.04,
+            "disposal_stocks_count": 26,
+            "disposal_amt_ratio": 0.09,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -22623,11 +22922,11 @@
               "concentration_pct": 21.0,
               "top_industry": "半導體業",
               "top_industry_pct": 35.9,
-              "disposal_pct": 0.04,
+              "disposal_pct": 0.09,
               "consistency": 0.76
             }
           },
-          "narrative": "陳律師 近 155/155 交易日出手 6472 次 (773 檔), 風格分布: 隔日沖近似 18% / 留倉 76%, 漲停命中 10% (其中 🔒鎖漲停 13%), 前 5 大集中 21%, 長線部位 88% (136 檔), ⚠️ 處置股部位 4% (11 檔), 📦 連續囤貨 51 檔 (最長 11 天 00406A, 2 檔仍 active)。 主軸: 📈 長線持有/隔日沖(verified)/風格純粹/高頻交易。",
+          "narrative": "陳律師 近 155/155 交易日出手 6472 次 (773 檔), 風格分布: 隔日沖近似 18% / 留倉 76%, 漲停命中 10% (其中 🔒鎖漲停 13%), 前 5 大集中 21%, 長線部位 88% (136 檔), ⚠️ 處置股部位 9% (26 檔), 📦 連續囤貨 51 檔 (最長 11 天 00406A, 2 檔仍 active)。 主軸: 📈 長線持有/隔日沖(verified)/風格純粹/高頻交易。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -22680,8 +22979,8 @@
                 "pct": 9.8
               }
             ],
-            "disposal_stocks_count": 16,
-            "disposal_amt_ratio": 0.042,
+            "disposal_stocks_count": 31,
+            "disposal_amt_ratio": 0.075,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -23163,11 +23462,11 @@
               "concentration_pct": 22.0,
               "top_industry": "半導體業",
               "top_industry_pct": 32.6,
-              "disposal_pct": 0.042,
+              "disposal_pct": 0.075,
               "consistency": 0.686
             }
           },
-          "narrative": "陳律師 近 155/155 交易日出手 7001 次 (915 檔), 風格分布: 隔日沖近似 22% / 留倉 69%, 漲停命中 8% (其中 🔒鎖漲停 7%), 前 5 大集中 22%, 長線部位 79% (129 檔), ⚠️ 處置股部位 4% (16 檔), 📦 連續囤貨 61 檔 (最長 16 天 2330, 3 檔仍 active)。 主軸: 📈 長線持有/隔日沖(verified)/風格純粹/高頻交易。",
+          "narrative": "陳律師 近 155/155 交易日出手 7001 次 (915 檔), 風格分布: 隔日沖近似 22% / 留倉 69%, 漲停命中 8% (其中 🔒鎖漲停 7%), 前 5 大集中 22%, 長線部位 79% (129 檔), ⚠️ 處置股部位 8% (31 檔), 📦 連續囤貨 61 檔 (最長 16 天 2330, 3 檔仍 active)。 主軸: 📈 長線持有/隔日沖(verified)/風格純粹/高頻交易。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -23275,8 +23574,8 @@
             "pct": 7.8
           }
         ],
-        "disposal_stocks_count": 14,
-        "disposal_amt_ratio": 0.038,
+        "disposal_stocks_count": 29,
+        "disposal_amt_ratio": 0.077,
         "consecutive_accumulation": {
           "accumulation_stocks": [
             {
@@ -24798,11 +25097,11 @@
           "concentration_pct": 25.0,
           "top_industry": "半導體業",
           "top_industry_pct": 39.7,
-          "disposal_pct": 0.038,
+          "disposal_pct": 0.077,
           "consistency": 0.719
         }
       },
-      "narrative": "迷你哥/松山哥 近 155/155 交易日出手 21157 次 (1001 檔), 風格分布: 隔日沖近似 22% / 留倉 72%, 漲停命中 8% (其中 🔒鎖漲停 21%), 前 5 大集中 25%, 長線部位 97% (309 檔), ⚠️ 處置股部位 4% (14 檔), 📦 連續囤貨 209 檔 (最長 52 天 009816, 23 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/當沖客(declared)/混合進出。",
+      "narrative": "迷你哥/松山哥 近 155/155 交易日出手 21157 次 (1001 檔), 風格分布: 隔日沖近似 22% / 留倉 72%, 漲停命中 8% (其中 🔒鎖漲停 21%), 前 5 大集中 25%, 長線部位 97% (309 檔), ⚠️ 處置股部位 8% (29 檔), 📦 連續囤貨 209 檔 (最長 52 天 009816, 23 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/當沖客(declared)/混合進出。",
       "data_sufficiency": {
         "level": "full",
         "label": "充足",
@@ -25005,11 +25304,11 @@
         }
       ],
       "disposal_holdings": {
-        "trapped_count": 3,
-        "high_count": 2,
-        "watch_count": 4,
-        "bought_during_disposal_count": 4,
-        "total_exposure_wan": 2003383,
+        "trapped_count": 6,
+        "high_count": 4,
+        "watch_count": 6,
+        "bought_during_disposal_count": 8,
+        "total_exposure_wan": 2282356,
         "positions": [
           {
             "stock_code": "3653",
@@ -25025,6 +25324,19 @@
             "bought_during_disposal": true
           },
           {
+            "stock_code": "2313",
+            "stock_name": "華通",
+            "status": "active",
+            "risk": "trapped",
+            "net_lots": 14932,
+            "net_amt_wan": 394462,
+            "buy_lot": 129754,
+            "sell_lot": 114822,
+            "buy_days": 120,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": false
+          },
+          {
             "stock_code": "7856",
             "stock_name": "漢測",
             "status": "active",
@@ -25035,6 +25347,19 @@
             "sell_lot": 258,
             "buy_days": 14,
             "last_buy_date": "20261118",
+            "bought_during_disposal": false
+          },
+          {
+            "stock_code": "7717",
+            "stock_name": "萊德光電-KY",
+            "status": "active",
+            "risk": "trapped",
+            "net_lots": 298,
+            "net_amt_wan": 24836,
+            "buy_lot": 304,
+            "sell_lot": 6,
+            "buy_days": 3,
+            "last_buy_date": "20261001",
             "bought_during_disposal": false
           },
           {
@@ -25051,36 +25376,23 @@
             "bought_during_disposal": true
           },
           {
-            "stock_code": "2313",
-            "stock_name": "華通",
-            "status": "imminent_1",
-            "risk": "high",
-            "net_lots": 14932,
-            "net_amt_wan": 394462,
-            "buy_lot": 129754,
-            "sell_lot": 114822,
-            "buy_days": 120,
-            "last_buy_date": "20261203",
-            "bought_during_disposal": false
-          },
-          {
-            "stock_code": "7717",
-            "stock_name": "萊德光電-KY",
-            "status": "imminent_1",
-            "risk": "high",
-            "net_lots": 298,
-            "net_amt_wan": 24836,
-            "buy_lot": 304,
-            "sell_lot": 6,
-            "buy_days": 3,
-            "last_buy_date": "20261001",
+            "stock_code": "9103",
+            "stock_name": "美德醫療-DR",
+            "status": "active",
+            "risk": "trapped",
+            "net_lots": 1466,
+            "net_amt_wan": 862,
+            "buy_lot": 1466,
+            "sell_lot": 0,
+            "buy_days": 1,
+            "last_buy_date": "20261008",
             "bought_during_disposal": false
           },
           {
             "stock_code": "8996",
             "stock_name": "高力",
-            "status": "imminent_2",
-            "risk": "watch",
+            "status": "imminent_1",
+            "risk": "high",
             "net_lots": 2284,
             "net_amt_wan": 315854,
             "buy_lot": 14313,
@@ -25092,8 +25404,8 @@
           {
             "stock_code": "3491",
             "stock_name": "昇達科",
-            "status": "imminent_2",
-            "risk": "watch",
+            "status": "imminent_1",
+            "risk": "high",
             "net_lots": 1973,
             "net_amt_wan": 307291,
             "buy_lot": 4109,
@@ -25105,8 +25417,8 @@
           {
             "stock_code": "6870",
             "stock_name": "騰雲",
-            "status": "imminent_2",
-            "risk": "watch",
+            "status": "imminent_1",
+            "risk": "high",
             "net_lots": 181,
             "net_amt_wan": 5959,
             "buy_lot": 219,
@@ -25118,13 +25430,91 @@
           {
             "stock_code": "2367",
             "stock_name": "燿華",
-            "status": "imminent_2",
-            "risk": "watch",
+            "status": "imminent_1",
+            "risk": "high",
             "net_lots": 794,
             "net_amt_wan": 3509,
             "buy_lot": 13279,
             "sell_lot": 12485,
             "buy_days": 22,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": false
+          },
+          {
+            "stock_code": "6213",
+            "stock_name": "聯茂",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 1269,
+            "net_amt_wan": 119964,
+            "buy_lot": 31581,
+            "sell_lot": 30312,
+            "buy_days": 87,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "6173",
+            "stock_name": "信昌電",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 4668,
+            "net_amt_wan": 78783,
+            "buy_lot": 24131,
+            "sell_lot": 19463,
+            "buy_days": 43,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "2464",
+            "stock_name": "盟立",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 3858,
+            "net_amt_wan": 36691,
+            "buy_lot": 29247,
+            "sell_lot": 25389,
+            "buy_days": 36,
+            "last_buy_date": "20261202",
+            "bought_during_disposal": false
+          },
+          {
+            "stock_code": "6451",
+            "stock_name": "訊芯-KY",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 290,
+            "net_amt_wan": 23633,
+            "buy_lot": 2587,
+            "sell_lot": 2297,
+            "buy_days": 11,
+            "last_buy_date": "20260902",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "3701",
+            "stock_name": "大眾控",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 909,
+            "net_amt_wan": 15989,
+            "buy_lot": 12798,
+            "sell_lot": 11889,
+            "buy_days": 12,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "3605",
+            "stock_name": "宏致",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 1940,
+            "net_amt_wan": 3051,
+            "buy_lot": 34226,
+            "sell_lot": 32286,
+            "buy_days": 30,
             "last_buy_date": "20261203",
             "bought_during_disposal": false
           }
@@ -25170,8 +25560,8 @@
                 "pct": 13.1
               }
             ],
-            "disposal_stocks_count": 11,
-            "disposal_amt_ratio": 0.012,
+            "disposal_stocks_count": 22,
+            "disposal_amt_ratio": 0.03,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -25650,11 +26040,11 @@
               "concentration_pct": 37.4,
               "top_industry": "半導體業",
               "top_industry_pct": 46.4,
-              "disposal_pct": 0.012,
+              "disposal_pct": 0.03,
               "consistency": 0.621
             }
           },
-          "narrative": "迷你哥/松山哥 近 155/155 交易日出手 7167 次 (787 檔), 風格分布: 隔日沖近似 27% / 當沖 11% / 留倉 62%, 漲停命中 4% (其中 🔒鎖漲停 16%), 前 5 大集中 37%, 長線部位 91% (133 檔), ⚠️ 處置股部位 1% (11 檔), 📦 連續囤貨 60 檔 (最長 24 天 00406A, 2 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/當沖客(declared)/混合進出。",
+          "narrative": "迷你哥/松山哥 近 155/155 交易日出手 7167 次 (787 檔), 風格分布: 隔日沖近似 27% / 當沖 11% / 留倉 62%, 漲停命中 4% (其中 🔒鎖漲停 16%), 前 5 大集中 37%, 長線部位 91% (133 檔), ⚠️ 處置股部位 3% (22 檔), 📦 連續囤貨 60 檔 (最長 24 天 00406A, 2 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/當沖客(declared)/混合進出。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -25707,8 +26097,8 @@
                 "pct": 12.0
               }
             ],
-            "disposal_stocks_count": 9,
-            "disposal_amt_ratio": 0.029,
+            "disposal_stocks_count": 16,
+            "disposal_amt_ratio": 0.044,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -26381,11 +26771,11 @@
               "concentration_pct": 28.5,
               "top_industry": "半導體業",
               "top_industry_pct": 37.0,
-              "disposal_pct": 0.029,
+              "disposal_pct": 0.044,
               "consistency": 0.822
             }
           },
-          "narrative": "迷你哥/松山哥 近 155/155 交易日出手 7092 次 (560 檔), 風格分布: 隔日沖近似 14% / 留倉 82%, 漲停命中 6% (其中 🔒鎖漲停 8%), 前 5 大集中 28%, 長線部位 90% (153 檔), ⚠️ 處置股部位 3% (9 檔), 📦 連續囤貨 88 檔 (最長 22 天 00679B, 5 檔仍 active)。 主軸: 📈 長線持有/當沖客(declared)/混合進出/風格純粹。",
+          "narrative": "迷你哥/松山哥 近 155/155 交易日出手 7092 次 (560 檔), 風格分布: 隔日沖近似 14% / 留倉 82%, 漲停命中 6% (其中 🔒鎖漲停 8%), 前 5 大集中 28%, 長線部位 90% (153 檔), ⚠️ 處置股部位 4% (16 檔), 📦 連續囤貨 88 檔 (最長 22 天 00679B, 5 檔仍 active)。 主軸: 📈 長線持有/當沖客(declared)/混合進出/風格純粹。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -26438,8 +26828,8 @@
                 "pct": 5.5
               }
             ],
-            "disposal_stocks_count": 13,
-            "disposal_amt_ratio": 0.044,
+            "disposal_stocks_count": 26,
+            "disposal_amt_ratio": 0.096,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -27051,11 +27441,11 @@
               "concentration_pct": 25.7,
               "top_industry": "半導體業",
               "top_industry_pct": 40.9,
-              "disposal_pct": 0.044,
+              "disposal_pct": 0.096,
               "consistency": 0.714
             }
           },
-          "narrative": "迷你哥/松山哥 近 155/155 交易日出手 6898 次 (640 檔), 風格分布: 隔日沖近似 23% / 留倉 71%, 漲停命中 16% (其中 🔒鎖漲停 28%), 前 5 大集中 26%, 長線部位 91% (164 檔), ⚠️ 處置股部位 4% (13 檔), 📦 連續囤貨 79 檔 (最長 19 天 00878, 4 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/當沖客(declared)/混合進出。",
+          "narrative": "迷你哥/松山哥 近 155/155 交易日出手 6898 次 (640 檔), 風格分布: 隔日沖近似 23% / 留倉 71%, 漲停命中 16% (其中 🔒鎖漲停 28%), 前 5 大集中 26%, 長線部位 91% (164 檔), ⚠️ 處置股部位 10% (26 檔), 📦 連續囤貨 79 檔 (最長 19 天 00878, 4 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/當沖客(declared)/混合進出。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -27163,8 +27553,8 @@
             "pct": 18.9
           }
         ],
-        "disposal_stocks_count": 12,
-        "disposal_amt_ratio": 0.057,
+        "disposal_stocks_count": 25,
+        "disposal_amt_ratio": 0.106,
         "consecutive_accumulation": {
           "accumulation_stocks": [
             {
@@ -27789,11 +28179,11 @@
           "concentration_pct": 26.7,
           "top_industry": "半導體業",
           "top_industry_pct": 35.9,
-          "disposal_pct": 0.057,
+          "disposal_pct": 0.106,
           "consistency": 0.587
         }
       },
-      "narrative": "布哥/n_nchang 近 155/155 交易日出手 7357 次 (742 檔), 風格分布: 隔日沖近似 30% / 當沖 12% / 留倉 59%, 漲停命中 6% (其中 🔒鎖漲停 5%), 前 5 大集中 27%, 長線部位 90% (137 檔), ⚠️ 處置股部位 6% (12 檔), 📦 連續囤貨 82 檔 (最長 25 天 2520, 1 檔仍 active)。 主軸: 📈 長線持有/高頻交易/持續進場/📦 連續囤貨。",
+      "narrative": "布哥/n_nchang 近 155/155 交易日出手 7357 次 (742 檔), 風格分布: 隔日沖近似 30% / 當沖 12% / 留倉 59%, 漲停命中 6% (其中 🔒鎖漲停 5%), 前 5 大集中 27%, 長線部位 90% (137 檔), ⚠️ 處置股部位 11% (25 檔), 📦 連續囤貨 82 檔 (最長 25 天 2520, 1 檔仍 active)。 主軸: 📈 長線持有/高頻交易/持續進場/📦 連續囤貨。",
       "data_sufficiency": {
         "level": "full",
         "label": "充足",
@@ -27997,10 +28387,10 @@
       ],
       "disposal_holdings": {
         "trapped_count": 1,
-        "high_count": 0,
-        "watch_count": 2,
-        "bought_during_disposal_count": 3,
-        "total_exposure_wan": 46742,
+        "high_count": 2,
+        "watch_count": 5,
+        "bought_during_disposal_count": 6,
+        "total_exposure_wan": 204884,
         "positions": [
           {
             "stock_code": "3653",
@@ -28018,8 +28408,8 @@
           {
             "stock_code": "8996",
             "stock_name": "高力",
-            "status": "imminent_2",
-            "risk": "watch",
+            "status": "imminent_1",
+            "risk": "high",
             "net_lots": 141,
             "net_amt_wan": 14989,
             "buy_lot": 1397,
@@ -28031,8 +28421,8 @@
           {
             "stock_code": "3491",
             "stock_name": "昇達科",
-            "status": "imminent_2",
-            "risk": "watch",
+            "status": "imminent_1",
+            "risk": "high",
             "net_lots": 61,
             "net_amt_wan": 8444,
             "buy_lot": 503,
@@ -28040,6 +28430,71 @@
             "buy_days": 46,
             "last_buy_date": "20261203",
             "bought_during_disposal": true
+          },
+          {
+            "stock_code": "3105",
+            "stock_name": "穩懋",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 3407,
+            "net_amt_wan": 140592,
+            "buy_lot": 11720,
+            "sell_lot": 8313,
+            "buy_days": 100,
+            "last_buy_date": "20261202",
+            "bought_during_disposal": false
+          },
+          {
+            "stock_code": "6213",
+            "stock_name": "聯茂",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 105,
+            "net_amt_wan": 8081,
+            "buy_lot": 2174,
+            "sell_lot": 2069,
+            "buy_days": 49,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "6451",
+            "stock_name": "訊芯-KY",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 27,
+            "net_amt_wan": 6765,
+            "buy_lot": 1049,
+            "sell_lot": 1022,
+            "buy_days": 27,
+            "last_buy_date": "20261130",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "4916",
+            "stock_name": "事欣科",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 104,
+            "net_amt_wan": 1381,
+            "buy_lot": 500,
+            "sell_lot": 396,
+            "buy_days": 6,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "2464",
+            "stock_name": "盟立",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 87,
+            "net_amt_wan": 1323,
+            "buy_lot": 1686,
+            "sell_lot": 1599,
+            "buy_days": 20,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": false
           }
         ]
       },
@@ -28135,8 +28590,8 @@
             "pct": 13.3
           }
         ],
-        "disposal_stocks_count": 18,
-        "disposal_amt_ratio": 0.028,
+        "disposal_stocks_count": 37,
+        "disposal_amt_ratio": 0.068,
         "consecutive_accumulation": {
           "accumulation_stocks": [
             {
@@ -30632,11 +31087,11 @@
           "concentration_pct": 25.5,
           "top_industry": "半導體業",
           "top_industry_pct": 38.1,
-          "disposal_pct": 0.028,
+          "disposal_pct": 0.068,
           "consistency": 0.65
         }
       },
-      "narrative": "強森 近 155/155 交易日出手 50476 次 (1436 檔), 風格分布: 隔日沖近似 26% / 留倉 65%, 漲停命中 5% (其中 🔒鎖漲停 8%), 前 5 大集中 26%, 長線部位 98% (509 檔), ⚠️ 處置股部位 3% (18 檔), 📦 連續囤貨 349 檔 (最長 49 天 3008, 47 檔仍 active)。 主軸: 📈 長線持有/隔日沖(verified)/高頻交易/持續進場。",
+      "narrative": "強森 近 155/155 交易日出手 50476 次 (1436 檔), 風格分布: 隔日沖近似 26% / 留倉 65%, 漲停命中 5% (其中 🔒鎖漲停 8%), 前 5 大集中 26%, 長線部位 98% (509 檔), ⚠️ 處置股部位 7% (37 檔), 📦 連續囤貨 349 檔 (最長 49 天 3008, 47 檔仍 active)。 主軸: 📈 長線持有/隔日沖(verified)/高頻交易/持續進場。",
       "data_sufficiency": {
         "level": "full",
         "label": "充足",
@@ -30839,11 +31294,11 @@
         }
       ],
       "disposal_holdings": {
-        "trapped_count": 3,
+        "trapped_count": 2,
         "high_count": 0,
-        "watch_count": 0,
-        "bought_during_disposal_count": 3,
-        "total_exposure_wan": 73369,
+        "watch_count": 4,
+        "bought_during_disposal_count": 4,
+        "total_exposure_wan": 266581,
         "positions": [
           {
             "stock_code": "3653",
@@ -30872,17 +31327,56 @@
             "bought_during_disposal": true
           },
           {
-            "stock_code": "3532",
-            "stock_name": "台勝科",
-            "status": "active",
-            "risk": "trapped",
-            "net_lots": 107,
-            "net_amt_wan": 3579,
-            "buy_lot": 2728,
-            "sell_lot": 2621,
-            "buy_days": 81,
+            "stock_code": "6173",
+            "stock_name": "信昌電",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 7936,
+            "net_amt_wan": 180441,
+            "buy_lot": 13421,
+            "sell_lot": 5485,
+            "buy_days": 74,
+            "last_buy_date": "20261202",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "6190",
+            "stock_name": "萬泰科",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 1675,
+            "net_amt_wan": 12172,
+            "buy_lot": 3367,
+            "sell_lot": 1692,
+            "buy_days": 41,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": false
+          },
+          {
+            "stock_code": "4916",
+            "stock_name": "事欣科",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 408,
+            "net_amt_wan": 3310,
+            "buy_lot": 2803,
+            "sell_lot": 2395,
+            "buy_days": 42,
             "last_buy_date": "20261203",
             "bought_during_disposal": true
+          },
+          {
+            "stock_code": "3221",
+            "stock_name": "台嘉碩",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 214,
+            "net_amt_wan": 868,
+            "buy_lot": 1480,
+            "sell_lot": 1266,
+            "buy_days": 21,
+            "last_buy_date": "20261110",
+            "bought_during_disposal": false
           }
         ]
       },
@@ -30926,8 +31420,8 @@
                 "pct": 8.7
               }
             ],
-            "disposal_stocks_count": 13,
-            "disposal_amt_ratio": 0.023,
+            "disposal_stocks_count": 24,
+            "disposal_amt_ratio": 0.05,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -31467,11 +31961,11 @@
               "concentration_pct": 37.3,
               "top_industry": "半導體業",
               "top_industry_pct": 44.8,
-              "disposal_pct": 0.023,
+              "disposal_pct": 0.05,
               "consistency": 0.705
             }
           },
-          "narrative": "強森 近 155/155 交易日出手 7004 次 (790 檔), 風格分布: 隔日沖近似 22% / 留倉 70%, 漲停命中 5% (其中 🔒鎖漲停 4%), 前 5 大集中 37%, 長線部位 89% (130 檔), ⚠️ 處置股部位 2% (13 檔), 📦 連續囤貨 69 檔 (最長 25 天 00406A, 皆已停止)。 主軸: 📈 長線持有/隔日沖(verified)/集中投資/風格純粹。",
+          "narrative": "強森 近 155/155 交易日出手 7004 次 (790 檔), 風格分布: 隔日沖近似 22% / 留倉 70%, 漲停命中 5% (其中 🔒鎖漲停 4%), 前 5 大集中 37%, 長線部位 89% (130 檔), ⚠️ 處置股部位 5% (24 檔), 📦 連續囤貨 69 檔 (最長 25 天 00406A, 皆已停止)。 主軸: 📈 長線持有/隔日沖(verified)/集中投資/風格純粹。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -31524,8 +32018,8 @@
                 "pct": 9.9
               }
             ],
-            "disposal_stocks_count": 14,
-            "disposal_amt_ratio": 0.037,
+            "disposal_stocks_count": 27,
+            "disposal_amt_ratio": 0.068,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -32068,11 +32562,11 @@
               "concentration_pct": 24.6,
               "top_industry": "半導體業",
               "top_industry_pct": 38.4,
-              "disposal_pct": 0.037,
+              "disposal_pct": 0.068,
               "consistency": 0.641
             }
           },
-          "narrative": "強森 近 155/155 交易日出手 7332 次 (829 檔), 風格分布: 隔日沖近似 25% / 當沖 11% / 留倉 64%, 漲停命中 5% (其中 🔒鎖漲停 7%), 前 5 大集中 25%, 長線部位 85% (142 檔), ⚠️ 處置股部位 4% (14 檔), 📦 連續囤貨 70 檔 (最長 22 天 00406A, 2 檔仍 active)。 主軸: 📈 長線持有/隔日沖(verified)/高頻交易/持續進場。",
+          "narrative": "強森 近 155/155 交易日出手 7332 次 (829 檔), 風格分布: 隔日沖近似 25% / 當沖 11% / 留倉 64%, 漲停命中 5% (其中 🔒鎖漲停 7%), 前 5 大集中 25%, 長線部位 85% (142 檔), ⚠️ 處置股部位 7% (27 檔), 📦 連續囤貨 70 檔 (最長 22 天 00406A, 2 檔仍 active)。 主軸: 📈 長線持有/隔日沖(verified)/高頻交易/持續進場。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -32125,8 +32619,8 @@
                 "pct": 14.1
               }
             ],
-            "disposal_stocks_count": 10,
-            "disposal_amt_ratio": 0.047,
+            "disposal_stocks_count": 22,
+            "disposal_amt_ratio": 0.094,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -32650,11 +33144,11 @@
               "concentration_pct": 24.0,
               "top_industry": "半導體業",
               "top_industry_pct": 32.1,
-              "disposal_pct": 0.047,
+              "disposal_pct": 0.094,
               "consistency": 0.652
             }
           },
-          "narrative": "強森 近 155/155 交易日出手 7296 次 (784 檔), 風格分布: 隔日沖近似 27% / 留倉 65%, 漲停命中 5% (其中 🔒鎖漲停 6%), 前 5 大集中 24%, 長線部位 88% (149 檔), ⚠️ 處置股部位 5% (10 檔), 📦 連續囤貨 67 檔 (最長 18 天 00919, 5 檔仍 active)。 主軸: 📈 長線持有/隔日沖(verified)/風格純粹/高頻交易。",
+          "narrative": "強森 近 155/155 交易日出手 7296 次 (784 檔), 風格分布: 隔日沖近似 27% / 留倉 65%, 漲停命中 5% (其中 🔒鎖漲停 6%), 前 5 大集中 24%, 長線部位 88% (149 檔), ⚠️ 處置股部位 9% (22 檔), 📦 連續囤貨 67 檔 (最長 18 天 00919, 5 檔仍 active)。 主軸: 📈 長線持有/隔日沖(verified)/風格純粹/高頻交易。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -32707,8 +33201,8 @@
                 "pct": 9.8
               }
             ],
-            "disposal_stocks_count": 15,
-            "disposal_amt_ratio": 0.022,
+            "disposal_stocks_count": 31,
+            "disposal_amt_ratio": 0.065,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -33183,11 +33677,11 @@
               "concentration_pct": 25.0,
               "top_industry": "半導體業",
               "top_industry_pct": 37.2,
-              "disposal_pct": 0.022,
+              "disposal_pct": 0.065,
               "consistency": 0.61
             }
           },
-          "narrative": "強森 近 155/155 交易日出手 7078 次 (813 檔), 風格分布: 隔日沖近似 28% / 當沖 11% / 留倉 61%, 漲停命中 7% (其中 🔒鎖漲停 16%), 前 5 大集中 25%, 長線部位 89% (144 檔), ⚠️ 處置股部位 2% (15 檔), 📦 連續囤貨 60 檔 (最長 26 天 2103, 2 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/隔日沖(verified)/高頻交易。",
+          "narrative": "強森 近 155/155 交易日出手 7078 次 (813 檔), 風格分布: 隔日沖近似 28% / 當沖 11% / 留倉 61%, 漲停命中 7% (其中 🔒鎖漲停 16%), 前 5 大集中 25%, 長線部位 89% (144 檔), ⚠️ 處置股部位 6% (31 檔), 📦 連續囤貨 60 檔 (最長 26 天 2103, 2 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/隔日沖(verified)/高頻交易。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -33240,8 +33734,8 @@
                 "pct": 19.2
               }
             ],
-            "disposal_stocks_count": 14,
-            "disposal_amt_ratio": 0.026,
+            "disposal_stocks_count": 28,
+            "disposal_amt_ratio": 0.082,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -33784,11 +34278,11 @@
               "concentration_pct": 26.2,
               "top_industry": "半導體業",
               "top_industry_pct": 35.5,
-              "disposal_pct": 0.026,
+              "disposal_pct": 0.082,
               "consistency": 0.65
             }
           },
-          "narrative": "強森 近 155/155 交易日出手 7267 次 (786 檔), 風格分布: 隔日沖近似 28% / 留倉 65%, 漲停命中 5% (其中 🔒鎖漲停 10%), 前 5 大集中 26%, 長線部位 86% (134 檔), ⚠️ 處置股部位 3% (14 檔), 📦 連續囤貨 70 檔 (最長 17 天 00918, 3 檔仍 active)。 主軸: 📈 長線持有/隔日沖(verified)/高頻交易/持續進場。",
+          "narrative": "強森 近 155/155 交易日出手 7267 次 (786 檔), 風格分布: 隔日沖近似 28% / 留倉 65%, 漲停命中 5% (其中 🔒鎖漲停 10%), 前 5 大集中 26%, 長線部位 86% (134 檔), ⚠️ 處置股部位 8% (28 檔), 📦 連續囤貨 70 檔 (最長 17 天 00918, 3 檔仍 active)。 主軸: 📈 長線持有/隔日沖(verified)/高頻交易/持續進場。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -33841,8 +34335,8 @@
                 "pct": 16.0
               }
             ],
-            "disposal_stocks_count": 11,
-            "disposal_amt_ratio": 0.015,
+            "disposal_stocks_count": 25,
+            "disposal_amt_ratio": 0.042,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -34364,11 +34858,11 @@
               "concentration_pct": 33.4,
               "top_industry": "半導體業",
               "top_industry_pct": 42.8,
-              "disposal_pct": 0.015,
+              "disposal_pct": 0.042,
               "consistency": 0.638
             }
           },
-          "narrative": "強森 近 155/155 交易日出手 7277 次 (806 檔), 風格分布: 隔日沖近似 27% / 留倉 64%, 漲停命中 4% (其中 🔒鎖漲停 6%), 前 5 大集中 33%, 長線部位 89% (133 檔), ⚠️ 處置股部位 2% (11 檔), 📦 連續囤貨 67 檔 (最長 24 天 00406A, 3 檔仍 active)。 主軸: 📈 長線持有/隔日沖(verified)/高頻交易/持續進場。",
+          "narrative": "強森 近 155/155 交易日出手 7277 次 (806 檔), 風格分布: 隔日沖近似 27% / 留倉 64%, 漲停命中 4% (其中 🔒鎖漲停 6%), 前 5 大集中 33%, 長線部位 89% (133 檔), ⚠️ 處置股部位 4% (25 檔), 📦 連續囤貨 67 檔 (最長 24 天 00406A, 3 檔仍 active)。 主軸: 📈 長線持有/隔日沖(verified)/高頻交易/持續進場。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -34421,8 +34915,8 @@
                 "pct": 17.6
               }
             ],
-            "disposal_stocks_count": 14,
-            "disposal_amt_ratio": 0.029,
+            "disposal_stocks_count": 29,
+            "disposal_amt_ratio": 0.068,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -34876,11 +35370,11 @@
               "concentration_pct": 25.8,
               "top_industry": "半導體業",
               "top_industry_pct": 37.4,
-              "disposal_pct": 0.029,
+              "disposal_pct": 0.068,
               "consistency": 0.653
             }
           },
-          "narrative": "強森 近 155/155 交易日出手 7222 次 (842 檔), 風格分布: 隔日沖近似 26% / 留倉 65%, 漲停命中 4% (其中 🔒鎖漲停 4%), 前 5 大集中 26%, 長線部位 85% (126 檔), ⚠️ 處置股部位 3% (14 檔), 📦 連續囤貨 57 檔 (最長 21 天 009816, 4 檔仍 active)。 主軸: 📈 長線持有/隔日沖(verified)/風格純粹/高頻交易。",
+          "narrative": "強森 近 155/155 交易日出手 7222 次 (842 檔), 風格分布: 隔日沖近似 26% / 留倉 65%, 漲停命中 4% (其中 🔒鎖漲停 4%), 前 5 大集中 26%, 長線部位 85% (126 檔), ⚠️ 處置股部位 7% (29 檔), 📦 連續囤貨 57 檔 (最長 21 天 009816, 4 檔仍 active)。 主軸: 📈 長線持有/隔日沖(verified)/風格純粹/高頻交易。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -34988,8 +35482,8 @@
             "pct": 8.6
           }
         ],
-        "disposal_stocks_count": 17,
-        "disposal_amt_ratio": 0.073,
+        "disposal_stocks_count": 33,
+        "disposal_amt_ratio": 0.126,
         "consecutive_accumulation": {
           "accumulation_stocks": [
             {
@@ -35333,11 +35827,11 @@
           "concentration_pct": 16.1,
           "top_industry": "半導體業",
           "top_industry_pct": 37.5,
-          "disposal_pct": 0.073,
+          "disposal_pct": 0.126,
           "consistency": 0.605
         }
       },
-      "narrative": "Tradow 近 155/155 交易日出手 7430 次 (940 檔), 風格分布: 隔日沖近似 32% / 留倉 60%, 漲停命中 13% (其中 🔒鎖漲停 18%), 前 5 大集中 16%, 長線部位 80% (146 檔), ⚠️ 處置股部位 7% (17 檔), 📦 連續囤貨 41 檔 (最長 22 天 00406A, 皆已停止)。 主軸: 🔒 鎖漲停/📈 長線持有/短打型(declared)/分散布局。",
+      "narrative": "Tradow 近 155/155 交易日出手 7430 次 (940 檔), 風格分布: 隔日沖近似 32% / 留倉 60%, 漲停命中 13% (其中 🔒鎖漲停 18%), 前 5 大集中 16%, 長線部位 80% (146 檔), ⚠️ 處置股部位 13% (33 檔), 📦 連續囤貨 41 檔 (最長 22 天 00406A, 皆已停止)。 主軸: 🔒 鎖漲停/📈 長線持有/短打型(declared)/分散布局。",
       "data_sufficiency": {
         "level": "full",
         "label": "充足",
@@ -35541,35 +36035,48 @@
       ],
       "disposal_holdings": {
         "trapped_count": 1,
-        "high_count": 1,
-        "watch_count": 0,
-        "bought_during_disposal_count": 2,
-        "total_exposure_wan": 2846,
+        "high_count": 0,
+        "watch_count": 2,
+        "bought_during_disposal_count": 3,
+        "total_exposure_wan": 6450,
         "positions": [
-          {
-            "stock_code": "4577",
-            "stock_name": "達航科技",
-            "status": "active",
-            "risk": "trapped",
-            "net_lots": 157,
-            "net_amt_wan": 1610,
-            "buy_lot": 415,
-            "sell_lot": 258,
-            "buy_days": 8,
-            "last_buy_date": "20261113",
-            "bought_during_disposal": true
-          },
           {
             "stock_code": "7717",
             "stock_name": "萊德光電-KY",
-            "status": "imminent_1",
-            "risk": "high",
+            "status": "active",
+            "risk": "trapped",
             "net_lots": 29,
             "net_amt_wan": 1236,
             "buy_lot": 170,
             "sell_lot": 141,
             "buy_days": 10,
             "last_buy_date": "20261202",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "8358",
+            "stock_name": "金居",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 106,
+            "net_amt_wan": 2869,
+            "buy_lot": 1679,
+            "sell_lot": 1573,
+            "buy_days": 59,
+            "last_buy_date": "20261202",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "6451",
+            "stock_name": "訊芯-KY",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 46,
+            "net_amt_wan": 2345,
+            "buy_lot": 494,
+            "sell_lot": 448,
+            "buy_days": 34,
+            "last_buy_date": "20261106",
             "bought_during_disposal": true
           }
         ]
@@ -35587,11 +36094,11 @@
             "count": 29
           },
           {
-            "code": "6223",
+            "code": "3711",
             "count": 29
           },
           {
-            "code": "3711",
+            "code": "6223",
             "count": 29
           },
           {
@@ -35667,8 +36174,8 @@
             "pct": 8.7
           }
         ],
-        "disposal_stocks_count": 18,
-        "disposal_amt_ratio": 0.058,
+        "disposal_stocks_count": 34,
+        "disposal_amt_ratio": 0.089,
         "consecutive_accumulation": {
           "accumulation_stocks": [
             {
@@ -37020,11 +37527,11 @@
           "concentration_pct": 32.1,
           "top_industry": "半導體業",
           "top_industry_pct": 43.1,
-          "disposal_pct": 0.058,
+          "disposal_pct": 0.089,
           "consistency": 0.651
         }
       },
-      "narrative": "巨人傑 近 155/155 交易日出手 21247 次 (1171 檔), 風格分布: 隔日沖近似 26% / 留倉 65%, 漲停命中 6% (其中 🔒鎖漲停 10%), 前 5 大集中 32%, 長線部位 95% (312 檔), ⚠️ 處置股部位 6% (18 檔), 📦 連續囤貨 185 檔 (最長 31 天 2330, 13 檔仍 active)。 主軸: 📈 長線持有/當沖客(declared)/混合進出/風格純粹。",
+      "narrative": "巨人傑 近 155/155 交易日出手 21247 次 (1171 檔), 風格分布: 隔日沖近似 26% / 留倉 65%, 漲停命中 6% (其中 🔒鎖漲停 10%), 前 5 大集中 32%, 長線部位 95% (312 檔), ⚠️ 處置股部位 9% (34 檔), 📦 連續囤貨 185 檔 (最長 31 天 2330, 13 檔仍 active)。 主軸: 📈 長線持有/當沖客(declared)/混合進出/風格純粹。",
       "data_sufficiency": {
         "level": "full",
         "label": "充足",
@@ -37229,9 +37736,9 @@
       "disposal_holdings": {
         "trapped_count": 2,
         "high_count": 1,
-        "watch_count": 1,
-        "bought_during_disposal_count": 3,
-        "total_exposure_wan": 45417,
+        "watch_count": 4,
+        "bought_during_disposal_count": 5,
+        "total_exposure_wan": 215405,
         "positions": [
           {
             "stock_code": "3653",
@@ -37247,23 +37754,10 @@
             "bought_during_disposal": true
           },
           {
-            "stock_code": "3532",
-            "stock_name": "台勝科",
-            "status": "active",
-            "risk": "trapped",
-            "net_lots": 121,
-            "net_amt_wan": 3626,
-            "buy_lot": 1307,
-            "sell_lot": 1186,
-            "buy_days": 49,
-            "last_buy_date": "20261203",
-            "bought_during_disposal": true
-          },
-          {
             "stock_code": "2313",
             "stock_name": "華通",
-            "status": "imminent_1",
-            "risk": "high",
+            "status": "active",
+            "risk": "trapped",
             "net_lots": 110,
             "net_amt_wan": 9065,
             "buy_lot": 13361,
@@ -37275,8 +37769,8 @@
           {
             "stock_code": "8996",
             "stock_name": "高力",
-            "status": "imminent_2",
-            "risk": "watch",
+            "status": "imminent_1",
+            "risk": "high",
             "net_lots": 90,
             "net_amt_wan": 19360,
             "buy_lot": 1273,
@@ -37284,6 +37778,58 @@
             "buy_days": 98,
             "last_buy_date": "20261203",
             "bought_during_disposal": true
+          },
+          {
+            "stock_code": "6173",
+            "stock_name": "信昌電",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 7104,
+            "net_amt_wan": 158333,
+            "buy_lot": 12129,
+            "sell_lot": 5025,
+            "buy_days": 65,
+            "last_buy_date": "20261202",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "8358",
+            "stock_name": "金居",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 413,
+            "net_amt_wan": 11358,
+            "buy_lot": 6247,
+            "sell_lot": 5834,
+            "buy_days": 113,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "7795",
+            "stock_name": "長廣",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 77,
+            "net_amt_wan": 3043,
+            "buy_lot": 170,
+            "sell_lot": 93,
+            "buy_days": 12,
+            "last_buy_date": "20261110",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "8289",
+            "stock_name": "泰藝",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 121,
+            "net_amt_wan": 880,
+            "buy_lot": 838,
+            "sell_lot": 717,
+            "buy_days": 7,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": false
           }
         ]
       },
@@ -37328,8 +37874,8 @@
                 "pct": 9.8
               }
             ],
-            "disposal_stocks_count": 15,
-            "disposal_amt_ratio": 0.022,
+            "disposal_stocks_count": 31,
+            "disposal_amt_ratio": 0.065,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -37806,11 +38352,11 @@
               "concentration_pct": 25.0,
               "top_industry": "半導體業",
               "top_industry_pct": 37.2,
-              "disposal_pct": 0.022,
+              "disposal_pct": 0.065,
               "consistency": 0.61
             }
           },
-          "narrative": "巨人傑 近 155/155 交易日出手 7078 次 (813 檔), 風格分布: 隔日沖近似 28% / 當沖 11% / 留倉 61%, 漲停命中 7% (其中 🔒鎖漲停 16%), 前 5 大集中 25%, 長線部位 89% (144 檔), ⚠️ 處置股部位 2% (15 檔), 📦 連續囤貨 60 檔 (最長 26 天 2103, 2 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/當沖客(declared)/混合進出。",
+          "narrative": "巨人傑 近 155/155 交易日出手 7078 次 (813 檔), 風格分布: 隔日沖近似 28% / 當沖 11% / 留倉 61%, 漲停命中 7% (其中 🔒鎖漲停 16%), 前 5 大集中 25%, 長線部位 89% (144 檔), ⚠️ 處置股部位 6% (31 檔), 📦 連續囤貨 60 檔 (最長 26 天 2103, 2 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/當沖客(declared)/混合進出。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -37864,8 +38410,8 @@
                 "pct": 5.5
               }
             ],
-            "disposal_stocks_count": 14,
-            "disposal_amt_ratio": 0.107,
+            "disposal_stocks_count": 28,
+            "disposal_amt_ratio": 0.128,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -38379,11 +38925,11 @@
               "concentration_pct": 50.9,
               "top_industry": "半導體業",
               "top_industry_pct": 49.8,
-              "disposal_pct": 0.107,
+              "disposal_pct": 0.128,
               "consistency": 0.695
             }
           },
-          "narrative": "巨人傑 近 155/155 交易日出手 6859 次 (822 檔), 風格分布: 隔日沖近似 21% / 留倉 70%, 漲停命中 6% (其中 🔒鎖漲停 5%), 前 5 大集中 51%, 長線部位 91% (130 檔), ⚠️ 處置股部位 11% (14 檔), 📦 連續囤貨 65 檔 (最長 12 天 00881, 皆已停止)。 主軸: 📈 長線持有/當沖客(declared)/混合進出/集中投資。",
+          "narrative": "巨人傑 近 155/155 交易日出手 6859 次 (822 檔), 風格分布: 隔日沖近似 21% / 留倉 70%, 漲停命中 6% (其中 🔒鎖漲停 5%), 前 5 大集中 51%, 長線部位 91% (130 檔), ⚠️ 處置股部位 13% (28 檔), 📦 連續囤貨 65 檔 (最長 12 天 00881, 皆已停止)。 主軸: 📈 長線持有/當沖客(declared)/混合進出/集中投資。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -38437,8 +38983,8 @@
                 "pct": 19.4
               }
             ],
-            "disposal_stocks_count": 13,
-            "disposal_amt_ratio": 0.013,
+            "disposal_stocks_count": 26,
+            "disposal_amt_ratio": 0.042,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -38929,11 +39475,11 @@
               "concentration_pct": 27.7,
               "top_industry": "半導體業",
               "top_industry_pct": 39.2,
-              "disposal_pct": 0.013,
+              "disposal_pct": 0.042,
               "consistency": 0.651
             }
           },
-          "narrative": "巨人傑 近 155/155 交易日出手 7310 次 (837 檔), 風格分布: 隔日沖近似 28% / 留倉 65%, 漲停命中 4% (其中 🔒鎖漲停 6%), 前 5 大集中 28%, 長線部位 87% (140 檔), ⚠️ 處置股部位 1% (13 檔), 📦 連續囤貨 62 檔 (最長 23 天 00406A, 2 檔仍 active)。 主軸: 📈 長線持有/當沖客(declared)/混合進出/風格純粹。",
+          "narrative": "巨人傑 近 155/155 交易日出手 7310 次 (837 檔), 風格分布: 隔日沖近似 28% / 留倉 65%, 漲停命中 4% (其中 🔒鎖漲停 6%), 前 5 大集中 28%, 長線部位 87% (140 檔), ⚠️ 處置股部位 4% (26 檔), 📦 連續囤貨 62 檔 (最長 23 天 00406A, 2 檔仍 active)。 主軸: 📈 長線持有/當沖客(declared)/混合進出/風格純粹。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -39041,8 +39587,8 @@
             "pct": 9.3
           }
         ],
-        "disposal_stocks_count": 17,
-        "disposal_amt_ratio": 0.053,
+        "disposal_stocks_count": 34,
+        "disposal_amt_ratio": 0.11,
         "consecutive_accumulation": {
           "accumulation_stocks": [
             {
@@ -40256,11 +40802,11 @@
           "concentration_pct": 15.7,
           "top_industry": "半導體業",
           "top_industry_pct": 29.8,
-          "disposal_pct": 0.053,
+          "disposal_pct": 0.11,
           "consistency": 0.642
         }
       },
-      "narrative": "蔣承翰 近 155/155 交易日出手 17941 次 (1137 檔), 風格分布: 隔日沖近似 25% / 當沖 11% / 留倉 64%, 漲停命中 10% (其中 🔒鎖漲停 46%), 前 5 大集中 16%, 長線部位 92% (264 檔), ⚠️ 處置股部位 5% (17 檔), 📦 連續囤貨 165 檔 (最長 47 天 00406A, 20 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/短打型(declared)/隔日沖(verified)。",
+      "narrative": "蔣承翰 近 155/155 交易日出手 17941 次 (1137 檔), 風格分布: 隔日沖近似 25% / 當沖 11% / 留倉 64%, 漲停命中 10% (其中 🔒鎖漲停 46%), 前 5 大集中 16%, 長線部位 92% (264 檔), ⚠️ 處置股部位 11% (34 檔), 📦 連續囤貨 165 檔 (最長 47 天 00406A, 20 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/短打型(declared)/隔日沖(verified)。",
       "data_sufficiency": {
         "level": "full",
         "label": "充足",
@@ -40463,25 +41009,12 @@
         }
       ],
       "disposal_holdings": {
-        "trapped_count": 3,
-        "high_count": 0,
-        "watch_count": 3,
-        "bought_during_disposal_count": 4,
-        "total_exposure_wan": 47612,
+        "trapped_count": 1,
+        "high_count": 3,
+        "watch_count": 4,
+        "bought_during_disposal_count": 5,
+        "total_exposure_wan": 34764,
         "positions": [
-          {
-            "stock_code": "3532",
-            "stock_name": "台勝科",
-            "status": "active",
-            "risk": "trapped",
-            "net_lots": 600,
-            "net_amt_wan": 18896,
-            "buy_lot": 4913,
-            "sell_lot": 4313,
-            "buy_days": 63,
-            "last_buy_date": "20261130",
-            "bought_during_disposal": true
-          },
           {
             "stock_code": "3691",
             "stock_name": "碩禾",
@@ -40496,23 +41029,10 @@
             "bought_during_disposal": true
           },
           {
-            "stock_code": "4577",
-            "stock_name": "達航科技",
-            "status": "active",
-            "risk": "trapped",
-            "net_lots": 157,
-            "net_amt_wan": 1457,
-            "buy_lot": 844,
-            "sell_lot": 687,
-            "buy_days": 4,
-            "last_buy_date": "20261203",
-            "bought_during_disposal": true
-          },
-          {
             "stock_code": "6870",
             "stock_name": "騰雲",
-            "status": "imminent_2",
-            "risk": "watch",
+            "status": "imminent_1",
+            "risk": "high",
             "net_lots": 485,
             "net_amt_wan": 17690,
             "buy_lot": 843,
@@ -40524,8 +41044,8 @@
           {
             "stock_code": "3491",
             "stock_name": "昇達科",
-            "status": "imminent_2",
-            "risk": "watch",
+            "status": "imminent_1",
+            "risk": "high",
             "net_lots": 36,
             "net_amt_wan": 6681,
             "buy_lot": 1209,
@@ -40537,14 +41057,66 @@
           {
             "stock_code": "2367",
             "stock_name": "燿華",
-            "status": "imminent_2",
-            "risk": "watch",
+            "status": "imminent_1",
+            "risk": "high",
             "net_lots": 157,
             "net_amt_wan": 102,
             "buy_lot": 6722,
             "sell_lot": 6565,
             "buy_days": 27,
             "last_buy_date": "20261203",
+            "bought_during_disposal": false
+          },
+          {
+            "stock_code": "6213",
+            "stock_name": "聯茂",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 168,
+            "net_amt_wan": 3667,
+            "buy_lot": 16815,
+            "sell_lot": 16647,
+            "buy_days": 102,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "4916",
+            "stock_name": "事欣科",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 356,
+            "net_amt_wan": 2693,
+            "buy_lot": 10844,
+            "sell_lot": 10488,
+            "buy_days": 30,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "3701",
+            "stock_name": "大眾控",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 155,
+            "net_amt_wan": 932,
+            "buy_lot": 8154,
+            "sell_lot": 7999,
+            "buy_days": 17,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "6152",
+            "stock_name": "百一",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 107,
+            "net_amt_wan": 213,
+            "buy_lot": 344,
+            "sell_lot": 237,
+            "buy_days": 7,
+            "last_buy_date": "20261125",
             "bought_during_disposal": false
           }
         ]
@@ -40589,8 +41161,8 @@
                 "pct": 7.4
               }
             ],
-            "disposal_stocks_count": 16,
-            "disposal_amt_ratio": 0.063,
+            "disposal_stocks_count": 32,
+            "disposal_amt_ratio": 0.127,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -40945,11 +41517,11 @@
               "concentration_pct": 19.0,
               "top_industry": "電子零組件業",
               "top_industry_pct": 32.1,
-              "disposal_pct": 0.063,
+              "disposal_pct": 0.127,
               "consistency": 0.698
             }
           },
-          "narrative": "蔣承翰 近 155/155 交易日出手 6618 次 (906 檔), 風格分布: 隔日沖近似 21% / 留倉 70%, 漲停命中 20% (其中 🔒鎖漲停 62%), 前 5 大集中 19%, 長線部位 78% (121 檔), ⚠️ 處置股部位 6% (16 檔), 📦 連續囤貨 42 檔 (最長 10 天 8046, 皆已停止)。 主軸: 漲停獵手/🔒 鎖漲停/📈 長線持有/短打型(declared)。",
+          "narrative": "蔣承翰 近 155/155 交易日出手 6618 次 (906 檔), 風格分布: 隔日沖近似 21% / 留倉 70%, 漲停命中 20% (其中 🔒鎖漲停 62%), 前 5 大集中 19%, 長線部位 78% (121 檔), ⚠️ 處置股部位 13% (32 檔), 📦 連續囤貨 42 檔 (最長 10 天 8046, 皆已停止)。 主軸: 漲停獵手/🔒 鎖漲停/📈 長線持有/短打型(declared)。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -41002,8 +41574,8 @@
                 "pct": 14.3
               }
             ],
-            "disposal_stocks_count": 15,
-            "disposal_amt_ratio": 0.035,
+            "disposal_stocks_count": 28,
+            "disposal_amt_ratio": 0.074,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -41478,11 +42050,11 @@
               "concentration_pct": 26.2,
               "top_industry": "半導體業",
               "top_industry_pct": 27.5,
-              "disposal_pct": 0.035,
+              "disposal_pct": 0.074,
               "consistency": 0.588
             }
           },
-          "narrative": "蔣承翰 近 155/155 交易日出手 7080 次 (806 檔), 風格分布: 隔日沖近似 30% / 當沖 12% / 留倉 59%, 漲停命中 8% (其中 🔒鎖漲停 8%), 前 5 大集中 26%, 長線部位 86% (127 檔), ⚠️ 處置股部位 4% (15 檔), 📦 連續囤貨 60 檔 (最長 27 天 2884, 2 檔仍 active)。 主軸: 📈 長線持有/短打型(declared)/隔日沖(verified)/高頻交易。",
+          "narrative": "蔣承翰 近 155/155 交易日出手 7080 次 (806 檔), 風格分布: 隔日沖近似 30% / 當沖 12% / 留倉 59%, 漲停命中 8% (其中 🔒鎖漲停 8%), 前 5 大集中 26%, 長線部位 86% (127 檔), ⚠️ 處置股部位 7% (28 檔), 📦 連續囤貨 60 檔 (最長 27 天 2884, 2 檔仍 active)。 主軸: 📈 長線持有/短打型(declared)/隔日沖(verified)/高頻交易。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -41535,8 +42107,8 @@
                 "pct": 21.2
               }
             ],
-            "disposal_stocks_count": 9,
-            "disposal_amt_ratio": 0.021,
+            "disposal_stocks_count": 22,
+            "disposal_amt_ratio": 0.058,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -41904,11 +42476,11 @@
               "concentration_pct": 33.4,
               "top_industry": "半導體業",
               "top_industry_pct": 30.6,
-              "disposal_pct": 0.021,
+              "disposal_pct": 0.058,
               "consistency": 0.644
             }
           },
-          "narrative": "蔣承翰 近 92/155 交易日出手 4243 次 (607 檔), 風格分布: 隔日沖近似 24% / 當沖 12% / 留倉 64%, 漲停命中 3% (其中 🔒鎖漲停 3%), 前 5 大集中 33%, 長線部位 84% (87 檔), ⚠️ 處置股部位 2% (9 檔), 📦 連續囤貨 45 檔 (最長 14 天 009816, 2 檔仍 active)。 主軸: 📈 長線持有/短打型(declared)/隔日沖(verified)/持續進場。",
+          "narrative": "蔣承翰 近 92/155 交易日出手 4243 次 (607 檔), 風格分布: 隔日沖近似 24% / 當沖 12% / 留倉 64%, 漲停命中 3% (其中 🔒鎖漲停 3%), 前 5 大集中 33%, 長線部位 84% (87 檔), ⚠️ 處置股部位 6% (22 檔), 📦 連續囤貨 45 檔 (最長 14 天 009816, 2 檔仍 active)。 主軸: 📈 長線持有/短打型(declared)/隔日沖(verified)/持續進場。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -42016,8 +42588,8 @@
             "pct": 19.4
           }
         ],
-        "disposal_stocks_count": 10,
-        "disposal_amt_ratio": 0.009,
+        "disposal_stocks_count": 24,
+        "disposal_amt_ratio": 0.039,
         "consecutive_accumulation": {
           "accumulation_stocks": [
             {
@@ -42614,11 +43186,11 @@
           "concentration_pct": 27.8,
           "top_industry": "半導體業",
           "top_industry_pct": 34.6,
-          "disposal_pct": 0.009,
+          "disposal_pct": 0.039,
           "consistency": 0.498
         }
       },
-      "narrative": "大牌分析師 近 155/155 交易日出手 7369 次 (761 檔), 風格分布: 隔日沖近似 34% / 當沖 16% / 留倉 50%, 漲停命中 4% (其中 🔒鎖漲停 4%), 前 5 大集中 28%, 長線部位 91% (141 檔), ⚠️ 處置股部位 1% (10 檔), 📦 連續囤貨 78 檔 (最長 19 天 009816, 4 檔仍 active)。 主軸: 📈 長線持有/高頻交易/持續進場/📦 連續囤貨。",
+      "narrative": "大牌分析師 近 155/155 交易日出手 7369 次 (761 檔), 風格分布: 隔日沖近似 34% / 當沖 16% / 留倉 50%, 漲停命中 4% (其中 🔒鎖漲停 4%), 前 5 大集中 28%, 長線部位 91% (141 檔), ⚠️ 處置股部位 4% (24 檔), 📦 連續囤貨 78 檔 (最長 19 天 009816, 4 檔仍 active)。 主軸: 📈 長線持有/高頻交易/持續進場/📦 連續囤貨。",
       "data_sufficiency": {
         "level": "full",
         "label": "充足",
@@ -42820,6 +43392,80 @@
           "rotated_from": null
         }
       ],
+      "disposal_holdings": {
+        "trapped_count": 0,
+        "high_count": 0,
+        "watch_count": 5,
+        "bought_during_disposal_count": 2,
+        "total_exposure_wan": 4498,
+        "positions": [
+          {
+            "stock_code": "6588",
+            "stock_name": "東典光電",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 7,
+            "net_amt_wan": 1309,
+            "buy_lot": 39,
+            "sell_lot": 32,
+            "buy_days": 2,
+            "last_buy_date": "20260806",
+            "bought_during_disposal": false
+          },
+          {
+            "stock_code": "6451",
+            "stock_name": "訊芯-KY",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 19,
+            "net_amt_wan": 1268,
+            "buy_lot": 166,
+            "sell_lot": 147,
+            "buy_days": 10,
+            "last_buy_date": "20260909",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "4916",
+            "stock_name": "事欣科",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 111,
+            "net_amt_wan": 1064,
+            "buy_lot": 1222,
+            "sell_lot": 1111,
+            "buy_days": 15,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "8289",
+            "stock_name": "泰藝",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 126,
+            "net_amt_wan": 620,
+            "buy_lot": 886,
+            "sell_lot": 760,
+            "buy_days": 14,
+            "last_buy_date": "20261117",
+            "bought_during_disposal": false
+          },
+          {
+            "stock_code": "6272",
+            "stock_name": "驊陞",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 100,
+            "net_amt_wan": 237,
+            "buy_lot": 101,
+            "sell_lot": 1,
+            "buy_days": 1,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": false
+          }
+        ]
+      },
       "cross_day": {
         "total_buy_events": 7116,
         "confirmed_flips": 1361,
@@ -42912,8 +43558,8 @@
             "pct": 5.6
           }
         ],
-        "disposal_stocks_count": 14,
-        "disposal_amt_ratio": 0.057,
+        "disposal_stocks_count": 25,
+        "disposal_amt_ratio": 0.083,
         "consecutive_accumulation": {
           "accumulation_stocks": [
             {
@@ -43353,11 +43999,11 @@
           "concentration_pct": 23.4,
           "top_industry": "半導體業",
           "top_industry_pct": 35.9,
-          "disposal_pct": 0.057,
+          "disposal_pct": 0.083,
           "consistency": 0.838
         }
       },
-      "narrative": "優式資本 近 155/155 交易日出手 6218 次 (735 檔), 風格分布: 隔日沖近似 13% / 留倉 84%, 漲停命中 15% (其中 🔒鎖漲停 22%), 前 5 大集中 23%, 長線部位 88% (123 檔), ⚠️ 處置股部位 6% (14 檔), 📦 連續囤貨 55 檔 (最長 14 天 2303, 1 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/風格純粹/高頻交易。",
+      "narrative": "優式資本 近 155/155 交易日出手 6218 次 (735 檔), 風格分布: 隔日沖近似 13% / 留倉 84%, 漲停命中 15% (其中 🔒鎖漲停 22%), 前 5 大集中 23%, 長線部位 88% (123 檔), ⚠️ 處置股部位 8% (25 檔), 📦 連續囤貨 55 檔 (最長 14 天 2303, 1 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/風格純粹/高頻交易。",
       "data_sufficiency": {
         "level": "full",
         "label": "充足",
@@ -43561,10 +44207,10 @@
       ],
       "disposal_holdings": {
         "trapped_count": 3,
-        "high_count": 1,
-        "watch_count": 3,
-        "bought_during_disposal_count": 4,
-        "total_exposure_wan": 555932,
+        "high_count": 3,
+        "watch_count": 6,
+        "bought_during_disposal_count": 6,
+        "total_exposure_wan": 537687,
         "positions": [
           {
             "stock_code": "3653",
@@ -43577,19 +44223,6 @@
             "sell_lot": 1263,
             "buy_days": 80,
             "last_buy_date": "20261125",
-            "bought_during_disposal": true
-          },
-          {
-            "stock_code": "3532",
-            "stock_name": "台勝科",
-            "status": "active",
-            "risk": "trapped",
-            "net_lots": 1386,
-            "net_amt_wan": 57108,
-            "buy_lot": 2607,
-            "sell_lot": 1221,
-            "buy_days": 24,
-            "last_buy_date": "20261104",
             "bought_during_disposal": true
           },
           {
@@ -43608,8 +44241,8 @@
           {
             "stock_code": "2313",
             "stock_name": "華通",
-            "status": "imminent_1",
-            "risk": "high",
+            "status": "active",
+            "risk": "trapped",
             "net_lots": 1370,
             "net_amt_wan": 18598,
             "buy_lot": 19244,
@@ -43621,8 +44254,8 @@
           {
             "stock_code": "8996",
             "stock_name": "高力",
-            "status": "imminent_2",
-            "risk": "watch",
+            "status": "imminent_1",
+            "risk": "high",
             "net_lots": 1505,
             "net_amt_wan": 184032,
             "buy_lot": 3777,
@@ -43634,8 +44267,8 @@
           {
             "stock_code": "3491",
             "stock_name": "昇達科",
-            "status": "imminent_2",
-            "risk": "watch",
+            "status": "imminent_1",
+            "risk": "high",
             "net_lots": 587,
             "net_amt_wan": 88818,
             "buy_lot": 1219,
@@ -43647,8 +44280,8 @@
           {
             "stock_code": "6870",
             "stock_name": "騰雲",
-            "status": "imminent_2",
-            "risk": "watch",
+            "status": "imminent_1",
+            "risk": "high",
             "net_lots": 99,
             "net_amt_wan": 3567,
             "buy_lot": 99,
@@ -43656,6 +44289,84 @@
             "buy_days": 2,
             "last_buy_date": "20261119",
             "bought_during_disposal": false
+          },
+          {
+            "stock_code": "6213",
+            "stock_name": "聯茂",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 451,
+            "net_amt_wan": 20760,
+            "buy_lot": 3133,
+            "sell_lot": 2682,
+            "buy_days": 36,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "3605",
+            "stock_name": "宏致",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 342,
+            "net_amt_wan": 6027,
+            "buy_lot": 3407,
+            "sell_lot": 3065,
+            "buy_days": 27,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": false
+          },
+          {
+            "stock_code": "4916",
+            "stock_name": "事欣科",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 368,
+            "net_amt_wan": 3749,
+            "buy_lot": 1594,
+            "sell_lot": 1226,
+            "buy_days": 9,
+            "last_buy_date": "20261201",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "2464",
+            "stock_name": "盟立",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 192,
+            "net_amt_wan": 3580,
+            "buy_lot": 1297,
+            "sell_lot": 1105,
+            "buy_days": 12,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": false
+          },
+          {
+            "stock_code": "6190",
+            "stock_name": "萬泰科",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 293,
+            "net_amt_wan": 2749,
+            "buy_lot": 1015,
+            "sell_lot": 722,
+            "buy_days": 11,
+            "last_buy_date": "20261201",
+            "bought_during_disposal": false
+          },
+          {
+            "stock_code": "7795",
+            "stock_name": "長廣",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 56,
+            "net_amt_wan": 1998,
+            "buy_lot": 118,
+            "sell_lot": 62,
+            "buy_days": 2,
+            "last_buy_date": "20261105",
+            "bought_during_disposal": true
           }
         ]
       },
@@ -43751,8 +44462,8 @@
             "pct": 21.8
           }
         ],
-        "disposal_stocks_count": 10,
-        "disposal_amt_ratio": 0.019,
+        "disposal_stocks_count": 23,
+        "disposal_amt_ratio": 0.054,
         "consecutive_accumulation": {
           "accumulation_stocks": [
             {
@@ -44335,11 +45046,11 @@
           "concentration_pct": 25.0,
           "top_industry": "半導體業",
           "top_industry_pct": 29.7,
-          "disposal_pct": 0.019,
+          "disposal_pct": 0.054,
           "consistency": 0.595
         }
       },
-      "narrative": "東億資本 近 155/155 交易日出手 7332 次 (758 檔), 風格分布: 隔日沖近似 30% / 當沖 10% / 留倉 60%, 漲停命中 4% (其中 🔒鎖漲停 4%), 前 5 大集中 25%, 長線部位 89% (144 檔), ⚠️ 處置股部位 2% (10 檔), 📦 連續囤貨 76 檔 (最長 17 天 00918, 2 檔仍 active)。 主軸: 📈 長線持有/高頻交易/持續進場/📦 連續囤貨。",
+      "narrative": "東億資本 近 155/155 交易日出手 7332 次 (758 檔), 風格分布: 隔日沖近似 30% / 當沖 10% / 留倉 60%, 漲停命中 4% (其中 🔒鎖漲停 4%), 前 5 大集中 25%, 長線部位 89% (144 檔), ⚠️ 處置股部位 5% (23 檔), 📦 連續囤貨 76 檔 (最長 17 天 00918, 2 檔仍 active)。 主軸: 📈 長線持有/高頻交易/持續進場/📦 連續囤貨。",
       "data_sufficiency": {
         "level": "full",
         "label": "充足",
@@ -44542,11 +45253,11 @@
         }
       ],
       "disposal_holdings": {
-        "trapped_count": 1,
+        "trapped_count": 2,
         "high_count": 1,
-        "watch_count": 1,
-        "bought_during_disposal_count": 1,
-        "total_exposure_wan": 8099,
+        "watch_count": 4,
+        "bought_during_disposal_count": 5,
+        "total_exposure_wan": 20114,
         "positions": [
           {
             "stock_code": "7856",
@@ -44564,8 +45275,8 @@
           {
             "stock_code": "2313",
             "stock_name": "華通",
-            "status": "imminent_1",
-            "risk": "high",
+            "status": "active",
+            "risk": "trapped",
             "net_lots": 71,
             "net_amt_wan": 1710,
             "buy_lot": 4745,
@@ -44577,8 +45288,8 @@
           {
             "stock_code": "2367",
             "stock_name": "燿華",
-            "status": "imminent_2",
-            "risk": "watch",
+            "status": "imminent_1",
+            "risk": "high",
             "net_lots": 635,
             "net_amt_wan": 3655,
             "buy_lot": 1489,
@@ -44586,6 +45297,58 @@
             "buy_days": 18,
             "last_buy_date": "20261203",
             "bought_during_disposal": false
+          },
+          {
+            "stock_code": "8358",
+            "stock_name": "金居",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 149,
+            "net_amt_wan": 8033,
+            "buy_lot": 968,
+            "sell_lot": 819,
+            "buy_days": 47,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "7795",
+            "stock_name": "長廣",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 39,
+            "net_amt_wan": 1670,
+            "buy_lot": 65,
+            "sell_lot": 26,
+            "buy_days": 5,
+            "last_buy_date": "20261028",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "6173",
+            "stock_name": "信昌電",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 38,
+            "net_amt_wan": 1279,
+            "buy_lot": 814,
+            "sell_lot": 776,
+            "buy_days": 16,
+            "last_buy_date": "20261117",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "6451",
+            "stock_name": "訊芯-KY",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 9,
+            "net_amt_wan": 1033,
+            "buy_lot": 96,
+            "sell_lot": 87,
+            "buy_days": 9,
+            "last_buy_date": "20260903",
+            "bought_during_disposal": true
           }
         ]
       },
@@ -44681,8 +45444,8 @@
             "pct": 7.4
           }
         ],
-        "disposal_stocks_count": 12,
-        "disposal_amt_ratio": 0.062,
+        "disposal_stocks_count": 26,
+        "disposal_amt_ratio": 0.113,
         "consecutive_accumulation": {
           "accumulation_stocks": [
             {
@@ -45141,11 +45904,11 @@
           "concentration_pct": 29.4,
           "top_industry": "半導體業",
           "top_industry_pct": 36.5,
-          "disposal_pct": 0.062,
+          "disposal_pct": 0.113,
           "consistency": 0.69
         }
       },
-      "narrative": "志誠資本 近 148/155 交易日出手 6726 次 (807 檔), 風格分布: 隔日沖近似 25% / 留倉 69%, 漲停命中 4% (其中 🔒鎖漲停 6%), 前 5 大集中 29%, 長線部位 87% (144 檔), ⚠️ 處置股部位 6% (12 檔), 📦 連續囤貨 58 檔 (最長 15 天 2330, 2 檔仍 active)。 主軸: 📈 長線持有/風格純粹/高頻交易/持續進場。",
+      "narrative": "志誠資本 近 148/155 交易日出手 6726 次 (807 檔), 風格分布: 隔日沖近似 25% / 留倉 69%, 漲停命中 4% (其中 🔒鎖漲停 6%), 前 5 大集中 29%, 長線部位 87% (144 檔), ⚠️ 處置股部位 11% (26 檔), 📦 連續囤貨 58 檔 (最長 15 天 2330, 2 檔仍 active)。 主軸: 📈 長線持有/風格純粹/高頻交易/持續進場。",
       "data_sufficiency": {
         "level": "full",
         "label": "充足",
@@ -45348,17 +46111,17 @@
         }
       ],
       "disposal_holdings": {
-        "trapped_count": 0,
+        "trapped_count": 1,
         "high_count": 1,
-        "watch_count": 1,
-        "bought_during_disposal_count": 0,
-        "total_exposure_wan": 15278,
+        "watch_count": 4,
+        "bought_during_disposal_count": 3,
+        "total_exposure_wan": 49881,
         "positions": [
           {
             "stock_code": "2313",
             "stock_name": "華通",
-            "status": "imminent_1",
-            "risk": "high",
+            "status": "active",
+            "risk": "trapped",
             "net_lots": 557,
             "net_amt_wan": 14257,
             "buy_lot": 2418,
@@ -45370,8 +46133,8 @@
           {
             "stock_code": "2367",
             "stock_name": "燿華",
-            "status": "imminent_2",
-            "risk": "watch",
+            "status": "imminent_1",
+            "risk": "high",
             "net_lots": 148,
             "net_amt_wan": 1021,
             "buy_lot": 1324,
@@ -45379,6 +46142,58 @@
             "buy_days": 27,
             "last_buy_date": "20261203",
             "bought_during_disposal": false
+          },
+          {
+            "stock_code": "2464",
+            "stock_name": "盟立",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 940,
+            "net_amt_wan": 15680,
+            "buy_lot": 5610,
+            "sell_lot": 4670,
+            "buy_days": 46,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": false
+          },
+          {
+            "stock_code": "6213",
+            "stock_name": "聯茂",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 188,
+            "net_amt_wan": 14024,
+            "buy_lot": 1006,
+            "sell_lot": 818,
+            "buy_days": 47,
+            "last_buy_date": "20261202",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "8358",
+            "stock_name": "金居",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 84,
+            "net_amt_wan": 3069,
+            "buy_lot": 1048,
+            "sell_lot": 964,
+            "buy_days": 55,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "7795",
+            "stock_name": "長廣",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 37,
+            "net_amt_wan": 1830,
+            "buy_lot": 41,
+            "sell_lot": 4,
+            "buy_days": 4,
+            "last_buy_date": "20261008",
+            "bought_during_disposal": true
           }
         ]
       },
@@ -45474,8 +46289,8 @@
             "pct": 23.1
           }
         ],
-        "disposal_stocks_count": 11,
-        "disposal_amt_ratio": 0.012,
+        "disposal_stocks_count": 23,
+        "disposal_amt_ratio": 0.036,
         "consecutive_accumulation": {
           "accumulation_stocks": [
             {
@@ -46044,11 +46859,11 @@
           "concentration_pct": 28.3,
           "top_industry": "半導體業",
           "top_industry_pct": 32.1,
-          "disposal_pct": 0.012,
+          "disposal_pct": 0.036,
           "consistency": 0.584
         }
       },
-      "narrative": "Krenz(再多一位數本人) 近 155/155 交易日出手 7332 次 (742 檔), 風格分布: 隔日沖近似 29% / 當沖 12% / 留倉 58%, 漲停命中 3% (其中 🔒鎖漲停 3%), 前 5 大集中 28%, 長線部位 88% (132 檔), ⚠️ 處置股部位 1% (11 檔), 📦 連續囤貨 74 檔 (最長 21 天 00406A, 3 檔仍 active)。 主軸: 📈 長線持有/高頻交易/持續進場/📦 連續囤貨。",
+      "narrative": "Krenz(再多一位數本人) 近 155/155 交易日出手 7332 次 (742 檔), 風格分布: 隔日沖近似 29% / 當沖 12% / 留倉 58%, 漲停命中 3% (其中 🔒鎖漲停 3%), 前 5 大集中 28%, 長線部位 88% (132 檔), ⚠️ 處置股部位 4% (23 檔), 📦 連續囤貨 74 檔 (最長 21 天 00406A, 3 檔仍 active)。 主軸: 📈 長線持有/高頻交易/持續進場/📦 連續囤貨。",
       "data_sufficiency": {
         "level": "full",
         "label": "充足",
@@ -46253,9 +47068,9 @@
       "disposal_holdings": {
         "trapped_count": 1,
         "high_count": 0,
-        "watch_count": 0,
-        "bought_during_disposal_count": 1,
-        "total_exposure_wan": 5689,
+        "watch_count": 3,
+        "bought_during_disposal_count": 4,
+        "total_exposure_wan": 22325,
         "positions": [
           {
             "stock_code": "7856",
@@ -46268,6 +47083,45 @@
             "sell_lot": 22,
             "buy_days": 16,
             "last_buy_date": "20261202",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "8358",
+            "stock_name": "金居",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 272,
+            "net_amt_wan": 10835,
+            "buy_lot": 1693,
+            "sell_lot": 1421,
+            "buy_days": 47,
+            "last_buy_date": "20261202",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "6451",
+            "stock_name": "訊芯-KY",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 74,
+            "net_amt_wan": 4193,
+            "buy_lot": 192,
+            "sell_lot": 118,
+            "buy_days": 13,
+            "last_buy_date": "20260915",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "6173",
+            "stock_name": "信昌電",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 46,
+            "net_amt_wan": 1608,
+            "buy_lot": 535,
+            "sell_lot": 489,
+            "buy_days": 17,
+            "last_buy_date": "20261126",
             "bought_during_disposal": true
           }
         ]
@@ -46364,8 +47218,8 @@
             "pct": 21.3
           }
         ],
-        "disposal_stocks_count": 11,
-        "disposal_amt_ratio": 0.01,
+        "disposal_stocks_count": 24,
+        "disposal_amt_ratio": 0.039,
         "consecutive_accumulation": {
           "accumulation_stocks": [
             {
@@ -46829,11 +47683,11 @@
           "concentration_pct": 22.9,
           "top_industry": "半導體業",
           "top_industry_pct": 30.3,
-          "disposal_pct": 0.01,
+          "disposal_pct": 0.039,
           "consistency": 0.645
         }
       },
-      "narrative": "林適中 近 148/155 交易日出手 6849 次 (770 檔), 風格分布: 隔日沖近似 28% / 留倉 64%, 漲停命中 3% (其中 🔒鎖漲停 6%), 前 5 大集中 23%, 長線部位 87% (141 檔), ⚠️ 處置股部位 1% (11 檔), 📦 連續囤貨 59 檔 (最長 17 天 00918, 3 檔仍 active)。 主軸: 📈 長線持有/高頻交易/持續進場/📦 連續囤貨。",
+      "narrative": "林適中 近 148/155 交易日出手 6849 次 (770 檔), 風格分布: 隔日沖近似 28% / 留倉 64%, 漲停命中 3% (其中 🔒鎖漲停 6%), 前 5 大集中 23%, 長線部位 87% (141 檔), ⚠️ 處置股部位 4% (24 檔), 📦 連續囤貨 59 檔 (最長 17 天 00918, 3 檔仍 active)。 主軸: 📈 長線持有/高頻交易/持續進場/📦 連續囤貨。",
       "data_sufficiency": {
         "level": "full",
         "label": "充足",
@@ -47035,6 +47889,28 @@
           "rotated_from": "未分類"
         }
       ],
+      "disposal_holdings": {
+        "trapped_count": 0,
+        "high_count": 0,
+        "watch_count": 1,
+        "bought_during_disposal_count": 1,
+        "total_exposure_wan": 1892,
+        "positions": [
+          {
+            "stock_code": "8358",
+            "stock_name": "金居",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 68,
+            "net_amt_wan": 1892,
+            "buy_lot": 783,
+            "sell_lot": 715,
+            "buy_days": 53,
+            "last_buy_date": "20261202",
+            "bought_during_disposal": true
+          }
+        ]
+      },
       "cross_day": {
         "total_buy_events": 6738,
         "confirmed_flips": 1246,
@@ -47127,8 +48003,8 @@
             "pct": 15.7
           }
         ],
-        "disposal_stocks_count": 13,
-        "disposal_amt_ratio": 0.014,
+        "disposal_stocks_count": 26,
+        "disposal_amt_ratio": 0.032,
         "consecutive_accumulation": {
           "accumulation_stocks": [
             {
@@ -48042,11 +48918,11 @@
           "concentration_pct": 35.1,
           "top_industry": "半導體業",
           "top_industry_pct": 42.9,
-          "disposal_pct": 0.014,
+          "disposal_pct": 0.032,
           "consistency": 0.634
         }
       },
-      "narrative": "竹科主力分點 近 148/155 交易日出手 14013 次 (927 檔), 風格分布: 隔日沖近似 28% / 留倉 63%, 漲停命中 4% (其中 🔒鎖漲停 7%), 前 5 大集中 35%, 長線部位 94% (207 檔), ⚠️ 處置股部位 1% (13 檔), 📦 連續囤貨 123 檔 (最長 29 天 00631L, 7 檔仍 active)。 主軸: 📈 長線持有/集中投資/高頻交易/持續進場。",
+      "narrative": "竹科主力分點 近 148/155 交易日出手 14013 次 (927 檔), 風格分布: 隔日沖近似 28% / 留倉 63%, 漲停命中 4% (其中 🔒鎖漲停 7%), 前 5 大集中 35%, 長線部位 94% (207 檔), ⚠️ 處置股部位 3% (26 檔), 📦 連續囤貨 123 檔 (最長 29 天 00631L, 7 檔仍 active)。 主軸: 📈 長線持有/集中投資/高頻交易/持續進場。",
       "data_sufficiency": {
         "level": "full",
         "label": "充足",
@@ -48249,17 +49125,17 @@
         }
       ],
       "disposal_holdings": {
-        "trapped_count": 0,
-        "high_count": 1,
-        "watch_count": 0,
-        "bought_during_disposal_count": 1,
-        "total_exposure_wan": 5784,
+        "trapped_count": 1,
+        "high_count": 0,
+        "watch_count": 2,
+        "bought_during_disposal_count": 2,
+        "total_exposure_wan": 22292,
         "positions": [
           {
             "stock_code": "7717",
             "stock_name": "萊德光電-KY",
-            "status": "imminent_1",
-            "risk": "high",
+            "status": "active",
+            "risk": "trapped",
             "net_lots": 92,
             "net_amt_wan": 5784,
             "buy_lot": 141,
@@ -48267,6 +49143,32 @@
             "buy_days": 7,
             "last_buy_date": "20261118",
             "bought_during_disposal": true
+          },
+          {
+            "stock_code": "8358",
+            "stock_name": "金居",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 408,
+            "net_amt_wan": 15344,
+            "buy_lot": 3808,
+            "sell_lot": 3400,
+            "buy_days": 83,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "3605",
+            "stock_name": "宏致",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 81,
+            "net_amt_wan": 1164,
+            "buy_lot": 399,
+            "sell_lot": 318,
+            "buy_days": 7,
+            "last_buy_date": "20261111",
+            "bought_during_disposal": false
           }
         ]
       },
@@ -48310,8 +49212,8 @@
                 "pct": 13.3
               }
             ],
-            "disposal_stocks_count": 12,
-            "disposal_amt_ratio": 0.008,
+            "disposal_stocks_count": 24,
+            "disposal_amt_ratio": 0.025,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -48870,11 +49772,11 @@
               "concentration_pct": 43.2,
               "top_industry": "半導體業",
               "top_industry_pct": 44.9,
-              "disposal_pct": 0.008,
+              "disposal_pct": 0.025,
               "consistency": 0.69
             }
           },
-          "narrative": "竹科主力分點 近 148/155 交易日出手 6850 次 (736 檔), 風格分布: 隔日沖近似 25% / 留倉 69%, 漲停命中 4% (其中 🔒鎖漲停 10%), 前 5 大集中 43%, 長線部位 91% (134 檔), ⚠️ 處置股部位 1% (12 檔), 📦 連續囤貨 72 檔 (最長 23 天 00631L, 1 檔仍 active)。 主軸: 📈 長線持有/集中投資/風格純粹/高頻交易。",
+          "narrative": "竹科主力分點 近 148/155 交易日出手 6850 次 (736 檔), 風格分布: 隔日沖近似 25% / 留倉 69%, 漲停命中 4% (其中 🔒鎖漲停 10%), 前 5 大集中 43%, 長線部位 91% (134 檔), ⚠️ 處置股部位 2% (24 檔), 📦 連續囤貨 72 檔 (最長 23 天 00631L, 1 檔仍 active)。 主軸: 📈 長線持有/集中投資/風格純粹/高頻交易。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -48927,8 +49829,8 @@
                 "pct": 17.2
               }
             ],
-            "disposal_stocks_count": 9,
-            "disposal_amt_ratio": 0.017,
+            "disposal_stocks_count": 20,
+            "disposal_amt_ratio": 0.037,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -49525,11 +50427,11 @@
               "concentration_pct": 33.0,
               "top_industry": "半導體業",
               "top_industry_pct": 41.7,
-              "disposal_pct": 0.017,
+              "disposal_pct": 0.037,
               "consistency": 0.58
             }
           },
-          "narrative": "竹科主力分點 近 148/155 交易日出手 7163 次 (723 檔), 風格分布: 隔日沖近似 32% / 當沖 10% / 留倉 58%, 漲停命中 3% (其中 🔒鎖漲停 4%), 前 5 大集中 33%, 長線部位 90% (136 檔), ⚠️ 處置股部位 2% (9 檔), 📦 連續囤貨 78 檔 (最長 25 天 00406A, 1 檔仍 active)。 主軸: 📈 長線持有/高頻交易/持續進場/📦 連續囤貨。",
+          "narrative": "竹科主力分點 近 148/155 交易日出手 7163 次 (723 檔), 風格分布: 隔日沖近似 32% / 當沖 10% / 留倉 58%, 漲停命中 3% (其中 🔒鎖漲停 4%), 前 5 大集中 33%, 長線部位 90% (136 檔), ⚠️ 處置股部位 4% (20 檔), 📦 連續囤貨 78 檔 (最長 25 天 00406A, 1 檔仍 active)。 主軸: 📈 長線持有/高頻交易/持續進場/📦 連續囤貨。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -49637,8 +50539,8 @@
             "pct": 17.5
           }
         ],
-        "disposal_stocks_count": 15,
-        "disposal_amt_ratio": 0.023,
+        "disposal_stocks_count": 32,
+        "disposal_amt_ratio": 0.06,
         "consecutive_accumulation": {
           "accumulation_stocks": [
             {
@@ -50918,11 +51820,11 @@
           "concentration_pct": 27.0,
           "top_industry": "半導體業",
           "top_industry_pct": 34.2,
-          "disposal_pct": 0.023,
+          "disposal_pct": 0.06,
           "consistency": 0.658
         }
       },
-      "narrative": "謝明彧大哥(華南永昌) 近 155/155 交易日出手 20636 次 (1200 檔), 風格分布: 隔日沖近似 24% / 當沖 11% / 留倉 66%, 漲停命中 4% (其中 🔒鎖漲停 4%), 前 5 大集中 27%, 長線部位 94% (322 檔), ⚠️ 處置股部位 2% (15 檔), 📦 連續囤貨 175 檔 (最長 31 天 3189, 9 檔仍 active)。 主軸: 📈 長線持有/混合進出/風格純粹/高頻交易。",
+      "narrative": "謝明彧大哥(華南永昌) 近 155/155 交易日出手 20636 次 (1200 檔), 風格分布: 隔日沖近似 24% / 當沖 11% / 留倉 66%, 漲停命中 4% (其中 🔒鎖漲停 4%), 前 5 大集中 27%, 長線部位 94% (322 檔), ⚠️ 處置股部位 6% (32 檔), 📦 連續囤貨 175 檔 (最長 31 天 3189, 9 檔仍 active)。 主軸: 📈 長線持有/混合進出/風格純粹/高頻交易。",
       "data_sufficiency": {
         "level": "full",
         "label": "充足",
@@ -51117,7 +52019,7 @@
             },
             {
               "name": "未分類",
-              "pct": 12.2
+              "pct": 12.0
             }
           ],
           "rotated": false,
@@ -51125,11 +52027,11 @@
         }
       ],
       "disposal_holdings": {
-        "trapped_count": 1,
-        "high_count": 1,
-        "watch_count": 0,
-        "bought_during_disposal_count": 1,
-        "total_exposure_wan": 87023,
+        "trapped_count": 2,
+        "high_count": 0,
+        "watch_count": 2,
+        "bought_during_disposal_count": 2,
+        "total_exposure_wan": 95432,
         "positions": [
           {
             "stock_code": "3653",
@@ -51147,13 +52049,39 @@
           {
             "stock_code": "2313",
             "stock_name": "華通",
-            "status": "imminent_1",
-            "risk": "high",
+            "status": "active",
+            "risk": "trapped",
             "net_lots": 50,
             "net_amt_wan": 2798,
             "buy_lot": 5499,
             "sell_lot": 5449,
             "buy_days": 103,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": false
+          },
+          {
+            "stock_code": "8358",
+            "stock_name": "金居",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 125,
+            "net_amt_wan": 7329,
+            "buy_lot": 2692,
+            "sell_lot": 2567,
+            "buy_days": 85,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "2464",
+            "stock_name": "盟立",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 93,
+            "net_amt_wan": 1080,
+            "buy_lot": 1394,
+            "sell_lot": 1301,
+            "buy_days": 57,
             "last_buy_date": "20261203",
             "bought_during_disposal": false
           }
@@ -51199,8 +52127,8 @@
                 "pct": 14.2
               }
             ],
-            "disposal_stocks_count": 12,
-            "disposal_amt_ratio": 0.035,
+            "disposal_stocks_count": 27,
+            "disposal_amt_ratio": 0.07,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -51738,11 +52666,11 @@
               "concentration_pct": 28.3,
               "top_industry": "半導體業",
               "top_industry_pct": 42.0,
-              "disposal_pct": 0.035,
+              "disposal_pct": 0.07,
               "consistency": 0.688
             }
           },
-          "narrative": "謝明彧大哥(華南永昌) 近 155/155 交易日出手 7134 次 (799 檔), 風格分布: 隔日沖近似 24% / 留倉 69%, 漲停命中 6% (其中 🔒鎖漲停 6%), 前 5 大集中 28%, 長線部位 84% (136 檔), ⚠️ 處置股部位 4% (12 檔), 📦 連續囤貨 69 檔 (最長 23 天 00406A, 皆已停止)。 主軸: 📈 長線持有/混合進出/風格純粹/高頻交易。",
+          "narrative": "謝明彧大哥(華南永昌) 近 155/155 交易日出手 7134 次 (799 檔), 風格分布: 隔日沖近似 24% / 留倉 69%, 漲停命中 6% (其中 🔒鎖漲停 6%), 前 5 大集中 28%, 長線部位 84% (136 檔), ⚠️ 處置股部位 7% (27 檔), 📦 連續囤貨 69 檔 (最長 23 天 00406A, 皆已停止)。 主軸: 📈 長線持有/混合進出/風格純粹/高頻交易。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -51795,8 +52723,8 @@
                 "pct": 20.2
               }
             ],
-            "disposal_stocks_count": 13,
-            "disposal_amt_ratio": 0.014,
+            "disposal_stocks_count": 26,
+            "disposal_amt_ratio": 0.048,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -52206,11 +53134,11 @@
               "concentration_pct": 30.2,
               "top_industry": "半導體業",
               "top_industry_pct": 28.6,
-              "disposal_pct": 0.014,
+              "disposal_pct": 0.048,
               "consistency": 0.649
             }
           },
-          "narrative": "謝明彧大哥(華南永昌) 近 148/155 交易日出手 6830 次 (842 檔), 風格分布: 隔日沖近似 24% / 當沖 11% / 留倉 65%, 漲停命中 3% (其中 🔒鎖漲停 4%), 前 5 大集中 30%, 長線部位 84% (122 檔), ⚠️ 處置股部位 1% (13 檔), 📦 連續囤貨 51 檔 (最長 13 天 00878, 3 檔仍 active)。 主軸: 📈 長線持有/混合進出/高頻交易/持續進場。",
+          "narrative": "謝明彧大哥(華南永昌) 近 148/155 交易日出手 6830 次 (842 檔), 風格分布: 隔日沖近似 24% / 當沖 11% / 留倉 65%, 漲停命中 3% (其中 🔒鎖漲停 4%), 前 5 大集中 30%, 長線部位 84% (122 檔), ⚠️ 處置股部位 5% (26 檔), 📦 連續囤貨 51 檔 (最長 13 天 00878, 3 檔仍 active)。 主軸: 📈 長線持有/混合進出/高頻交易/持續進場。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -52260,11 +53188,11 @@
               },
               {
                 "name": "未分類",
-                "pct": 14.5
+                "pct": 14.4
               }
             ],
-            "disposal_stocks_count": 13,
-            "disposal_amt_ratio": 0.02,
+            "disposal_stocks_count": 25,
+            "disposal_amt_ratio": 0.062,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -52730,11 +53658,11 @@
               "concentration_pct": 25.9,
               "top_industry": "半導體業",
               "top_industry_pct": 31.2,
-              "disposal_pct": 0.02,
+              "disposal_pct": 0.062,
               "consistency": 0.636
             }
           },
-          "narrative": "謝明彧大哥(華南永昌) 近 148/155 交易日出手 6672 次 (837 檔), 風格分布: 隔日沖近似 23% / 當沖 14% / 留倉 64%, 漲停命中 3% (其中 🔒鎖漲停 3%), 前 5 大集中 26%, 長線部位 84% (132 檔), ⚠️ 處置股部位 2% (13 檔), 📦 連續囤貨 59 檔 (最長 25 天 00406A, 1 檔仍 active)。 主軸: 📈 長線持有/混合進出/高頻交易/持續進場。",
+          "narrative": "謝明彧大哥(華南永昌) 近 148/155 交易日出手 6672 次 (837 檔), 風格分布: 隔日沖近似 23% / 當沖 14% / 留倉 64%, 漲停命中 3% (其中 🔒鎖漲停 3%), 前 5 大集中 26%, 長線部位 84% (132 檔), ⚠️ 處置股部位 6% (25 檔), 📦 連續囤貨 59 檔 (最長 25 天 00406A, 1 檔仍 active)。 主軸: 📈 長線持有/混合進出/高頻交易/持續進場。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -52842,8 +53770,8 @@
             "pct": 19.9
           }
         ],
-        "disposal_stocks_count": 16,
-        "disposal_amt_ratio": 0.034,
+        "disposal_stocks_count": 31,
+        "disposal_amt_ratio": 0.068,
         "consecutive_accumulation": {
           "accumulation_stocks": [
             {
@@ -53827,11 +54755,11 @@
           "concentration_pct": 26.5,
           "top_industry": "半導體業",
           "top_industry_pct": 33.1,
-          "disposal_pct": 0.034,
+          "disposal_pct": 0.068,
           "consistency": 0.582
         }
       },
-      "narrative": "全村希望資本_村長 近 46/155 交易日出手 10737 次 (851 檔), 風格分布: 隔日沖近似 30% / 當沖 12% / 留倉 58%, 漲停命中 4% (其中 🔒鎖漲停 5%), 前 5 大集中 26%, 長線部位 86% (134 檔), ⚠️ 處置股部位 3% (16 檔), 📦 連續囤貨 133 檔 (最長 28 天 00406A, 26 檔仍 active)。 主軸: 📈 長線持有/混合進出/精選出手/持續進場。",
+      "narrative": "全村希望資本_村長 近 46/155 交易日出手 10737 次 (851 檔), 風格分布: 隔日沖近似 30% / 當沖 12% / 留倉 58%, 漲停命中 4% (其中 🔒鎖漲停 5%), 前 5 大集中 26%, 長線部位 86% (134 檔), ⚠️ 處置股部位 7% (31 檔), 📦 連續囤貨 133 檔 (最長 28 天 00406A, 26 檔仍 active)。 主軸: 📈 長線持有/混合進出/精選出手/持續進場。",
       "data_sufficiency": {
         "level": "partial",
         "label": "部分",
@@ -53929,11 +54857,11 @@
         }
       ],
       "disposal_holdings": {
-        "trapped_count": 1,
-        "high_count": 1,
+        "trapped_count": 2,
+        "high_count": 2,
         "watch_count": 2,
-        "bought_during_disposal_count": 2,
-        "total_exposure_wan": 15998,
+        "bought_during_disposal_count": 4,
+        "total_exposure_wan": 27925,
         "positions": [
           {
             "stock_code": "3653",
@@ -53951,8 +54879,8 @@
           {
             "stock_code": "2485",
             "stock_name": "兆赫",
-            "status": "imminent_1",
-            "risk": "high",
+            "status": "active",
+            "risk": "trapped",
             "net_lots": 267,
             "net_amt_wan": 845,
             "buy_lot": 1666,
@@ -53964,8 +54892,8 @@
           {
             "stock_code": "6870",
             "stock_name": "騰雲",
-            "status": "imminent_2",
-            "risk": "watch",
+            "status": "imminent_1",
+            "risk": "high",
             "net_lots": 42,
             "net_amt_wan": 2492,
             "buy_lot": 71,
@@ -53977,14 +54905,40 @@
           {
             "stock_code": "3441",
             "stock_name": "聯一光",
-            "status": "imminent_2",
-            "risk": "watch",
+            "status": "imminent_1",
+            "risk": "high",
             "net_lots": 49,
             "net_amt_wan": 1118,
             "buy_lot": 547,
             "sell_lot": 498,
             "buy_days": 13,
             "last_buy_date": "20261130",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "6213",
+            "stock_name": "聯茂",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 134,
+            "net_amt_wan": 8092,
+            "buy_lot": 2607,
+            "sell_lot": 2473,
+            "buy_days": 39,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "8358",
+            "stock_name": "金居",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 95,
+            "net_amt_wan": 3835,
+            "buy_lot": 1739,
+            "sell_lot": 1644,
+            "buy_days": 34,
+            "last_buy_date": "20261202",
             "bought_during_disposal": true
           }
         ]
@@ -54029,8 +54983,8 @@
                 "pct": 19.4
               }
             ],
-            "disposal_stocks_count": 11,
-            "disposal_amt_ratio": 0.017,
+            "disposal_stocks_count": 20,
+            "disposal_amt_ratio": 0.064,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -54359,11 +55313,11 @@
               "concentration_pct": 27.2,
               "top_industry": "半導體業",
               "top_industry_pct": 31.5,
-              "disposal_pct": 0.017,
+              "disposal_pct": 0.064,
               "consistency": 0.5
             }
           },
-          "narrative": "全村希望資本_村長 近 46/155 交易日出手 2172 次 (430 檔), 風格分布: 隔日沖近似 33% / 當沖 17% / 留倉 50%, 漲停命中 3% (其中 🔒鎖漲停 5%), 前 5 大集中 27%, 長線部位 63% (42 檔), ⚠️ 處置股部位 2% (11 檔), 📦 連續囤貨 40 檔 (最長 25 天 00406A, 2 檔仍 active)。 主軸: 混合進出/精選出手/持續進場/📦 連續囤貨。",
+          "narrative": "全村希望資本_村長 近 46/155 交易日出手 2172 次 (430 檔), 風格分布: 隔日沖近似 33% / 當沖 17% / 留倉 50%, 漲停命中 3% (其中 🔒鎖漲停 5%), 前 5 大集中 27%, 長線部位 63% (42 檔), ⚠️ 處置股部位 6% (20 檔), 📦 連續囤貨 40 檔 (最長 25 天 00406A, 2 檔仍 active)。 主軸: 混合進出/精選出手/持續進場/📦 連續囤貨。",
           "data_sufficiency": {
             "level": "partial",
             "label": "部分",
@@ -54416,8 +55370,8 @@
                 "pct": 16.2
               }
             ],
-            "disposal_stocks_count": 11,
-            "disposal_amt_ratio": 0.017,
+            "disposal_stocks_count": 15,
+            "disposal_amt_ratio": 0.035,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -54708,11 +55662,11 @@
               "concentration_pct": 34.7,
               "top_industry": "半導體業",
               "top_industry_pct": 40.5,
-              "disposal_pct": 0.017,
+              "disposal_pct": 0.035,
               "consistency": 0.576
             }
           },
-          "narrative": "全村希望資本_村長 近 46/155 交易日出手 2158 次 (433 檔), 風格分布: 隔日沖近似 30% / 當沖 12% / 留倉 58%, 漲停命中 2% (其中 🔒鎖漲停 2%), 前 5 大集中 35%, 長線部位 69% (39 檔), ⚠️ 處置股部位 2% (11 檔), 📦 連續囤貨 34 檔 (最長 26 天 00406A, 3 檔仍 active)。 主軸: 📈 長線持有/混合進出/精選出手/持續進場。",
+          "narrative": "全村希望資本_村長 近 46/155 交易日出手 2158 次 (433 檔), 風格分布: 隔日沖近似 30% / 當沖 12% / 留倉 58%, 漲停命中 2% (其中 🔒鎖漲停 2%), 前 5 大集中 35%, 長線部位 69% (39 檔), ⚠️ 處置股部位 4% (15 檔), 📦 連續囤貨 34 檔 (最長 26 天 00406A, 3 檔仍 active)。 主軸: 📈 長線持有/混合進出/精選出手/持續進場。",
           "data_sufficiency": {
             "level": "partial",
             "label": "部分",
@@ -54765,8 +55719,8 @@
                 "pct": 19.7
               }
             ],
-            "disposal_stocks_count": 12,
-            "disposal_amt_ratio": 0.129,
+            "disposal_stocks_count": 23,
+            "disposal_amt_ratio": 0.152,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -55025,11 +55979,11 @@
               "concentration_pct": 29.1,
               "top_industry": "半導體業",
               "top_industry_pct": 27.1,
-              "disposal_pct": 0.129,
+              "disposal_pct": 0.152,
               "consistency": 0.626
             }
           },
-          "narrative": "全村希望資本_村長 近 46/155 交易日出手 2114 次 (436 檔), 風格分布: 隔日沖近似 29% / 留倉 63%, 漲停命中 3% (其中 🔒鎖漲停 4%), 前 5 大集中 29%, 長線部位 62% (39 檔), ⚠️ 處置股部位 13% (12 檔), 📦 連續囤貨 30 檔 (最長 23 天 00406A, 1 檔仍 active)。 主軸: 混合進出/精選出手/持續進場/📦 連續囤貨。",
+          "narrative": "全村希望資本_村長 近 46/155 交易日出手 2114 次 (436 檔), 風格分布: 隔日沖近似 29% / 留倉 63%, 漲停命中 3% (其中 🔒鎖漲停 4%), 前 5 大集中 29%, 長線部位 62% (39 檔), ⚠️ 處置股部位 15% (23 檔), 📦 連續囤貨 30 檔 (最長 23 天 00406A, 1 檔仍 active)。 主軸: 混合進出/精選出手/持續進場/📦 連續囤貨。",
           "data_sufficiency": {
             "level": "partial",
             "label": "部分",
@@ -55082,8 +56036,8 @@
                 "pct": 21.3
               }
             ],
-            "disposal_stocks_count": 14,
-            "disposal_amt_ratio": 0.032,
+            "disposal_stocks_count": 24,
+            "disposal_amt_ratio": 0.078,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -55363,11 +56317,11 @@
               "concentration_pct": 21.4,
               "top_industry": "半導體業",
               "top_industry_pct": 29.5,
-              "disposal_pct": 0.032,
+              "disposal_pct": 0.078,
               "consistency": 0.528
             }
           },
-          "narrative": "全村希望資本_村長 近 46/155 交易日出手 2152 次 (478 檔), 風格分布: 隔日沖近似 32% / 當沖 15% / 留倉 53%, 漲停命中 9% (其中 🔒鎖漲停 7%), 前 5 大集中 21%, 長線部位 50% (34 檔), ⚠️ 處置股部位 3% (14 檔), 📦 連續囤貨 33 檔 (最長 24 天 00406A, 3 檔仍 active)。 主軸: 混合進出/精選出手/持續進場/📦 連續囤貨。",
+          "narrative": "全村希望資本_村長 近 46/155 交易日出手 2152 次 (478 檔), 風格分布: 隔日沖近似 32% / 當沖 15% / 留倉 53%, 漲停命中 9% (其中 🔒鎖漲停 7%), 前 5 大集中 21%, 長線部位 50% (34 檔), ⚠️ 處置股部位 8% (24 檔), 📦 連續囤貨 33 檔 (最長 24 天 00406A, 3 檔仍 active)。 主軸: 混合進出/精選出手/持續進場/📦 連續囤貨。",
           "data_sufficiency": {
             "level": "partial",
             "label": "部分",
@@ -55420,8 +56374,8 @@
                 "pct": 19.5
               }
             ],
-            "disposal_stocks_count": 11,
-            "disposal_amt_ratio": 0.026,
+            "disposal_stocks_count": 20,
+            "disposal_amt_ratio": 0.047,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -55691,11 +56645,11 @@
               "concentration_pct": 28.2,
               "top_industry": "半導體業",
               "top_industry_pct": 33.3,
-              "disposal_pct": 0.026,
+              "disposal_pct": 0.047,
               "consistency": 0.684
             }
           },
-          "narrative": "全村希望資本_村長 近 46/155 交易日出手 2141 次 (462 檔), 風格分布: 隔日沖近似 23% / 留倉 68%, 漲停命中 3% (其中 🔒鎖漲停 4%), 前 5 大集中 28%, 長線部位 58% (34 檔), ⚠️ 處置股部位 3% (11 檔), 📦 連續囤貨 31 檔 (最長 22 天 00878, 2 檔仍 active)。 主軸: 混合進出/風格純粹/精選出手/持續進場。",
+          "narrative": "全村希望資本_村長 近 46/155 交易日出手 2141 次 (462 檔), 風格分布: 隔日沖近似 23% / 留倉 68%, 漲停命中 3% (其中 🔒鎖漲停 4%), 前 5 大集中 28%, 長線部位 58% (34 檔), ⚠️ 處置股部位 5% (20 檔), 📦 連續囤貨 31 檔 (最長 22 天 00878, 2 檔仍 active)。 主軸: 混合進出/風格純粹/精選出手/持續進場。",
           "data_sufficiency": {
             "level": "partial",
             "label": "部分",
@@ -55803,8 +56757,8 @@
             "pct": 13.3
           }
         ],
-        "disposal_stocks_count": 17,
-        "disposal_amt_ratio": 0.025,
+        "disposal_stocks_count": 34,
+        "disposal_amt_ratio": 0.069,
         "consecutive_accumulation": {
           "accumulation_stocks": [
             {
@@ -56851,11 +57805,11 @@
           "concentration_pct": 23.7,
           "top_industry": "半導體業",
           "top_industry_pct": 35.4,
-          "disposal_pct": 0.025,
+          "disposal_pct": 0.069,
           "consistency": 0.66
         }
       },
-      "narrative": "焦家 近 155/155 交易日出手 16144 次 (1064 檔), 風格分布: 隔日沖近似 25% / 留倉 66%, 漲停命中 6% (其中 🔒鎖漲停 12%), 前 5 大集中 24%, 長線部位 92% (256 檔), ⚠️ 處置股部位 2% (17 檔), 📦 連續囤貨 142 檔 (最長 28 天 00406A, 16 檔仍 active)。 主軸: 📈 長線持有/風格純粹/高頻交易/持續進場。",
+      "narrative": "焦家 近 155/155 交易日出手 16144 次 (1064 檔), 風格分布: 隔日沖近似 25% / 留倉 66%, 漲停命中 6% (其中 🔒鎖漲停 12%), 前 5 大集中 24%, 長線部位 92% (256 檔), ⚠️ 處置股部位 7% (34 檔), 📦 連續囤貨 142 檔 (最長 28 天 00406A, 16 檔仍 active)。 主軸: 📈 長線持有/風格純粹/高頻交易/持續進場。",
       "data_sufficiency": {
         "level": "full",
         "label": "充足",
@@ -57058,11 +58012,11 @@
         }
       ],
       "disposal_holdings": {
-        "trapped_count": 2,
-        "high_count": 0,
-        "watch_count": 1,
-        "bought_during_disposal_count": 2,
-        "total_exposure_wan": 22051,
+        "trapped_count": 1,
+        "high_count": 1,
+        "watch_count": 4,
+        "bought_during_disposal_count": 5,
+        "total_exposure_wan": 211269,
         "positions": [
           {
             "stock_code": "3691",
@@ -57078,23 +58032,10 @@
             "bought_during_disposal": true
           },
           {
-            "stock_code": "3532",
-            "stock_name": "台勝科",
-            "status": "active",
-            "risk": "trapped",
-            "net_lots": 156,
-            "net_amt_wan": 4552,
-            "buy_lot": 816,
-            "sell_lot": 660,
-            "buy_days": 38,
-            "last_buy_date": "20261203",
-            "bought_during_disposal": true
-          },
-          {
             "stock_code": "4533",
             "stock_name": "協易機",
-            "status": "imminent_2",
-            "risk": "watch",
+            "status": "imminent_1",
+            "risk": "high",
             "net_lots": 1472,
             "net_amt_wan": 4813,
             "buy_lot": 1935,
@@ -57102,6 +58043,58 @@
             "buy_days": 5,
             "last_buy_date": "20261203",
             "bought_during_disposal": false
+          },
+          {
+            "stock_code": "6173",
+            "stock_name": "信昌電",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 7857,
+            "net_amt_wan": 176194,
+            "buy_lot": 10289,
+            "sell_lot": 2432,
+            "buy_days": 44,
+            "last_buy_date": "20261110",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "8358",
+            "stock_name": "金居",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 312,
+            "net_amt_wan": 11620,
+            "buy_lot": 4448,
+            "sell_lot": 4136,
+            "buy_days": 87,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "7795",
+            "stock_name": "長廣",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 27,
+            "net_amt_wan": 3690,
+            "buy_lot": 157,
+            "sell_lot": 130,
+            "buy_days": 14,
+            "last_buy_date": "20261201",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "4916",
+            "stock_name": "事欣科",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 215,
+            "net_amt_wan": 2266,
+            "buy_lot": 593,
+            "sell_lot": 378,
+            "buy_days": 17,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": true
           }
         ]
       },
@@ -57145,8 +58138,8 @@
                 "pct": 9.8
               }
             ],
-            "disposal_stocks_count": 15,
-            "disposal_amt_ratio": 0.022,
+            "disposal_stocks_count": 31,
+            "disposal_amt_ratio": 0.065,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -57619,11 +58612,11 @@
               "concentration_pct": 25.0,
               "top_industry": "半導體業",
               "top_industry_pct": 37.2,
-              "disposal_pct": 0.022,
+              "disposal_pct": 0.065,
               "consistency": 0.61
             }
           },
-          "narrative": "焦家 近 155/155 交易日出手 7078 次 (813 檔), 風格分布: 隔日沖近似 28% / 當沖 11% / 留倉 61%, 漲停命中 7% (其中 🔒鎖漲停 16%), 前 5 大集中 25%, 長線部位 89% (144 檔), ⚠️ 處置股部位 2% (15 檔), 📦 連續囤貨 60 檔 (最長 26 天 2103, 2 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/高頻交易/持續進場。",
+          "narrative": "焦家 近 155/155 交易日出手 7078 次 (813 檔), 風格分布: 隔日沖近似 28% / 當沖 11% / 留倉 61%, 漲停命中 7% (其中 🔒鎖漲停 16%), 前 5 大集中 25%, 長線部位 89% (144 檔), ⚠️ 處置股部位 6% (31 檔), 📦 連續囤貨 60 檔 (最長 26 天 2103, 2 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/高頻交易/持續進場。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -57676,8 +58669,8 @@
                 "pct": 19.2
               }
             ],
-            "disposal_stocks_count": 14,
-            "disposal_amt_ratio": 0.026,
+            "disposal_stocks_count": 28,
+            "disposal_amt_ratio": 0.082,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -58218,11 +59211,11 @@
               "concentration_pct": 26.2,
               "top_industry": "半導體業",
               "top_industry_pct": 35.5,
-              "disposal_pct": 0.026,
+              "disposal_pct": 0.082,
               "consistency": 0.65
             }
           },
-          "narrative": "焦家 近 155/155 交易日出手 7267 次 (786 檔), 風格分布: 隔日沖近似 28% / 留倉 65%, 漲停命中 5% (其中 🔒鎖漲停 10%), 前 5 大集中 26%, 長線部位 86% (134 檔), ⚠️ 處置股部位 3% (14 檔), 📦 連續囤貨 70 檔 (最長 17 天 00918, 3 檔仍 active)。 主軸: 📈 長線持有/高頻交易/持續進場/📦 連續囤貨。",
+          "narrative": "焦家 近 155/155 交易日出手 7267 次 (786 檔), 風格分布: 隔日沖近似 28% / 留倉 65%, 漲停命中 5% (其中 🔒鎖漲停 10%), 前 5 大集中 26%, 長線部位 86% (134 檔), ⚠️ 處置股部位 8% (28 檔), 📦 連續囤貨 70 檔 (最長 17 天 00918, 3 檔仍 active)。 主軸: 📈 長線持有/高頻交易/持續進場/📦 連續囤貨。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -58275,8 +59268,8 @@
                 "pct": 13.7
               }
             ],
-            "disposal_stocks_count": 8,
-            "disposal_amt_ratio": 0.029,
+            "disposal_stocks_count": 16,
+            "disposal_amt_ratio": 0.053,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -58509,11 +59502,11 @@
               "concentration_pct": 29.3,
               "top_industry": "半導體業",
               "top_industry_pct": 30.0,
-              "disposal_pct": 0.029,
+              "disposal_pct": 0.053,
               "consistency": 0.731
             }
           },
-          "narrative": "焦家 近 40/155 交易日出手 1799 次 (432 檔), 風格分布: 隔日沖近似 20% / 留倉 73%, 漲停命中 6% (其中 🔒鎖漲停 3%), 前 5 大集中 29%, 長線部位 38% (22 檔), ⚠️ 處置股部位 3% (8 檔), 📦 連續囤貨 26 檔 (最長 12 天 00406A, 皆已停止)。 主軸: 風格純粹/精選出手/持續進場/📦 連續囤貨。",
+          "narrative": "焦家 近 40/155 交易日出手 1799 次 (432 檔), 風格分布: 隔日沖近似 20% / 留倉 73%, 漲停命中 6% (其中 🔒鎖漲停 3%), 前 5 大集中 29%, 長線部位 38% (22 檔), ⚠️ 處置股部位 5% (16 檔), 📦 連續囤貨 26 檔 (最長 12 天 00406A, 皆已停止)。 主軸: 風格純粹/精選出手/持續進場/📦 連續囤貨。",
           "data_sufficiency": {
             "level": "partial",
             "label": "部分",
@@ -58621,8 +59614,8 @@
             "pct": 16.1
           }
         ],
-        "disposal_stocks_count": 13,
-        "disposal_amt_ratio": 0.02,
+        "disposal_stocks_count": 25,
+        "disposal_amt_ratio": 0.046,
         "consecutive_accumulation": {
           "accumulation_stocks": [
             {
@@ -59042,11 +60035,11 @@
           "concentration_pct": 23.5,
           "top_industry": "半導體業",
           "top_industry_pct": 33.8,
-          "disposal_pct": 0.02,
+          "disposal_pct": 0.046,
           "consistency": 0.753
         }
       },
-      "narrative": "宋福祥 近 123/155 交易日出手 5484 次 (774 檔), 風格分布: 隔日沖近似 19% / 留倉 75%, 漲停命中 5% (其中 🔒鎖漲停 5%), 前 5 大集中 24%, 長線部位 86% (108 檔), ⚠️ 處置股部位 2% (13 檔), 📦 連續囤貨 53 檔 (最長 28 天 2103, 3 檔仍 active)。 主軸: 📈 長線持有/風格純粹/持續進場/📦 連續囤貨。",
+      "narrative": "宋福祥 近 123/155 交易日出手 5484 次 (774 檔), 風格分布: 隔日沖近似 19% / 留倉 75%, 漲停命中 5% (其中 🔒鎖漲停 5%), 前 5 大集中 24%, 長線部位 86% (108 檔), ⚠️ 處置股部位 5% (25 檔), 📦 連續囤貨 53 檔 (最長 28 天 2103, 3 檔仍 active)。 主軸: 📈 長線持有/風格純粹/持續進場/📦 連續囤貨。",
       "data_sufficiency": {
         "level": "full",
         "label": "充足",
@@ -59206,6 +60199,28 @@
           "rotated_from": "半導體業"
         }
       ],
+      "disposal_holdings": {
+        "trapped_count": 0,
+        "high_count": 0,
+        "watch_count": 1,
+        "bought_during_disposal_count": 1,
+        "total_exposure_wan": 1230,
+        "positions": [
+          {
+            "stock_code": "8358",
+            "stock_name": "金居",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 14,
+            "net_amt_wan": 1230,
+            "buy_lot": 459,
+            "sell_lot": 445,
+            "buy_days": 35,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": true
+          }
+        ]
+      },
       "cross_day": {
         "total_buy_events": 5478,
         "confirmed_flips": 1082,
@@ -59298,8 +60313,8 @@
             "pct": 12.8
           }
         ],
-        "disposal_stocks_count": 10,
-        "disposal_amt_ratio": 0.051,
+        "disposal_stocks_count": 25,
+        "disposal_amt_ratio": 0.087,
         "consecutive_accumulation": {
           "accumulation_stocks": [
             {
@@ -59761,11 +60776,11 @@
           "concentration_pct": 21.7,
           "top_industry": "半導體業",
           "top_industry_pct": 36.9,
-          "disposal_pct": 0.051,
+          "disposal_pct": 0.087,
           "consistency": 0.731
         }
       },
-      "narrative": "呂金發 近 123/155 交易日出手 5542 次 (767 檔), 風格分布: 隔日沖近似 21% / 留倉 73%, 漲停命中 4% (其中 🔒鎖漲停 6%), 前 5 大集中 22%, 長線部位 75% (109 檔), ⚠️ 處置股部位 5% (10 檔), 📦 連續囤貨 59 檔 (最長 12 天 00406A, 1 檔仍 active)。 主軸: 📈 長線持有/風格純粹/持續進場/📦 連續囤貨。",
+      "narrative": "呂金發 近 123/155 交易日出手 5542 次 (767 檔), 風格分布: 隔日沖近似 21% / 留倉 73%, 漲停命中 4% (其中 🔒鎖漲停 6%), 前 5 大集中 22%, 長線部位 75% (109 檔), ⚠️ 處置股部位 9% (25 檔), 📦 連續囤貨 59 檔 (最長 12 天 00406A, 1 檔仍 active)。 主軸: 📈 長線持有/風格純粹/持續進場/📦 連續囤貨。",
       "data_sufficiency": {
         "level": "full",
         "label": "充足",
@@ -59928,9 +60943,9 @@
       "disposal_holdings": {
         "trapped_count": 1,
         "high_count": 0,
-        "watch_count": 0,
-        "bought_during_disposal_count": 1,
-        "total_exposure_wan": 4672,
+        "watch_count": 2,
+        "bought_during_disposal_count": 2,
+        "total_exposure_wan": 7690,
         "positions": [
           {
             "stock_code": "3653",
@@ -59942,6 +60957,32 @@
             "buy_lot": 83,
             "sell_lot": 73,
             "buy_days": 43,
+            "last_buy_date": "20261130",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "2464",
+            "stock_name": "盟立",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 133,
+            "net_amt_wan": 1560,
+            "buy_lot": 857,
+            "sell_lot": 724,
+            "buy_days": 38,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": false
+          },
+          {
+            "stock_code": "7795",
+            "stock_name": "長廣",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 26,
+            "net_amt_wan": 1458,
+            "buy_lot": 60,
+            "sell_lot": 34,
+            "buy_days": 20,
             "last_buy_date": "20261130",
             "bought_during_disposal": true
           }
@@ -60039,8 +61080,8 @@
             "pct": 20.7
           }
         ],
-        "disposal_stocks_count": 11,
-        "disposal_amt_ratio": 0.006,
+        "disposal_stocks_count": 20,
+        "disposal_amt_ratio": 0.043,
         "consecutive_accumulation": {
           "accumulation_stocks": [
             {
@@ -60509,11 +61550,11 @@
           "concentration_pct": 23.5,
           "top_industry": "半導體業",
           "top_industry_pct": 30.1,
-          "disposal_pct": 0.006,
+          "disposal_pct": 0.043,
           "consistency": 0.652
         }
       },
-      "narrative": "陳光裕 近 123/155 交易日出手 5721 次 (749 檔), 風格分布: 隔日沖近似 26% / 留倉 65%, 漲停命中 3% (其中 🔒鎖漲停 4%), 前 5 大集中 24%, 長線部位 80% (97 檔), ⚠️ 處置股部位 1% (11 檔), 📦 連續囤貨 60 檔 (最長 17 天 00878, 1 檔仍 active)。 主軸: 📈 長線持有/風格純粹/持續進場/📦 連續囤貨。",
+      "narrative": "陳光裕 近 123/155 交易日出手 5721 次 (749 檔), 風格分布: 隔日沖近似 26% / 留倉 65%, 漲停命中 3% (其中 🔒鎖漲停 4%), 前 5 大集中 24%, 長線部位 80% (97 檔), ⚠️ 處置股部位 4% (20 檔), 📦 連續囤貨 60 檔 (最長 17 天 00878, 1 檔仍 active)。 主軸: 📈 長線持有/風格純粹/持續進場/📦 連續囤貨。",
       "data_sufficiency": {
         "level": "full",
         "label": "充足",
@@ -60673,6 +61714,41 @@
           "rotated_from": "半導體業"
         }
       ],
+      "disposal_holdings": {
+        "trapped_count": 0,
+        "high_count": 0,
+        "watch_count": 2,
+        "bought_during_disposal_count": 2,
+        "total_exposure_wan": 4213,
+        "positions": [
+          {
+            "stock_code": "8358",
+            "stock_name": "金居",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 75,
+            "net_amt_wan": 2719,
+            "buy_lot": 807,
+            "sell_lot": 732,
+            "buy_days": 50,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "6213",
+            "stock_name": "聯茂",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 3,
+            "net_amt_wan": 1494,
+            "buy_lot": 509,
+            "sell_lot": 506,
+            "buy_days": 51,
+            "last_buy_date": "20261202",
+            "bought_during_disposal": true
+          }
+        ]
+      },
       "cross_day": {
         "total_buy_events": 5712,
         "confirmed_flips": 1023,
@@ -60716,11 +61792,11 @@
             "count": 51
           },
           {
-            "code": "00929",
+            "code": "009816",
             "count": 50
           },
           {
-            "code": "009816",
+            "code": "00929",
             "count": 50
           }
         ]
@@ -60765,8 +61841,8 @@
             "pct": 17.3
           }
         ],
-        "disposal_stocks_count": 12,
-        "disposal_amt_ratio": 0.03,
+        "disposal_stocks_count": 28,
+        "disposal_amt_ratio": 0.068,
         "consecutive_accumulation": {
           "accumulation_stocks": [
             {
@@ -61317,11 +62393,11 @@
           "concentration_pct": 31.8,
           "top_industry": "半導體業",
           "top_industry_pct": 39.6,
-          "disposal_pct": 0.03,
+          "disposal_pct": 0.068,
           "consistency": 0.563
         }
       },
-      "narrative": "謝孟恭(股癌) 近 123/155 交易日出手 5920 次 (647 檔), 風格分布: 隔日沖近似 35% / 留倉 56%, 漲停命中 4% (其中 🔒鎖漲停 5%), 前 5 大集中 32%, 長線部位 89% (124 檔), ⚠️ 處置股部位 3% (12 檔), 📦 連續囤貨 72 檔 (最長 19 天 2206, 3 檔仍 active)。 主軸: 📈 長線持有/持續進場/📦 連續囤貨。",
+      "narrative": "謝孟恭(股癌) 近 123/155 交易日出手 5920 次 (647 檔), 風格分布: 隔日沖近似 35% / 留倉 56%, 漲停命中 4% (其中 🔒鎖漲停 5%), 前 5 大集中 32%, 長線部位 89% (124 檔), ⚠️ 處置股部位 7% (28 檔), 📦 連續囤貨 72 檔 (最長 19 天 2206, 3 檔仍 active)。 主軸: 📈 長線持有/持續進場/📦 連續囤貨。",
       "data_sufficiency": {
         "level": "full",
         "label": "充足",
@@ -61483,35 +62559,48 @@
       ],
       "disposal_holdings": {
         "trapped_count": 1,
-        "high_count": 1,
-        "watch_count": 0,
+        "high_count": 0,
+        "watch_count": 2,
         "bought_during_disposal_count": 1,
-        "total_exposure_wan": 5870,
+        "total_exposure_wan": 24590,
         "positions": [
-          {
-            "stock_code": "3532",
-            "stock_name": "台勝科",
-            "status": "active",
-            "risk": "trapped",
-            "net_lots": 117,
-            "net_amt_wan": 2820,
-            "buy_lot": 751,
-            "sell_lot": 634,
-            "buy_days": 18,
-            "last_buy_date": "20261130",
-            "bought_during_disposal": true
-          },
           {
             "stock_code": "7717",
             "stock_name": "萊德光電-KY",
-            "status": "imminent_1",
-            "risk": "high",
+            "status": "active",
+            "risk": "trapped",
             "net_lots": 58,
             "net_amt_wan": 3050,
             "buy_lot": 104,
             "sell_lot": 46,
             "buy_days": 4,
             "last_buy_date": "20261016",
+            "bought_during_disposal": false
+          },
+          {
+            "stock_code": "8358",
+            "stock_name": "金居",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 472,
+            "net_amt_wan": 20640,
+            "buy_lot": 3243,
+            "sell_lot": 2771,
+            "buy_days": 55,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "8289",
+            "stock_name": "泰藝",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 147,
+            "net_amt_wan": 900,
+            "buy_lot": 147,
+            "sell_lot": 0,
+            "buy_days": 1,
+            "last_buy_date": "20260623",
             "bought_during_disposal": false
           }
         ]
@@ -61608,8 +62697,8 @@
             "pct": 19.3
           }
         ],
-        "disposal_stocks_count": 12,
-        "disposal_amt_ratio": 0.011,
+        "disposal_stocks_count": 24,
+        "disposal_amt_ratio": 0.033,
         "consecutive_accumulation": {
           "accumulation_stocks": [
             {
@@ -62111,11 +63200,11 @@
           "concentration_pct": 27.3,
           "top_industry": "半導體業",
           "top_industry_pct": 32.1,
-          "disposal_pct": 0.011,
+          "disposal_pct": 0.033,
           "consistency": 0.553
         }
       },
-      "narrative": "丁凌全 近 123/155 交易日出手 5691 次 (711 檔), 風格分布: 隔日沖近似 32% / 當沖 13% / 留倉 55%, 漲停命中 6% (其中 🔒鎖漲停 5%), 前 5 大集中 27%, 長線部位 85% (108 檔), ⚠️ 處置股部位 1% (12 檔), 📦 連續囤貨 65 檔 (最長 24 天 00878, 4 檔仍 active)。 主軸: 📈 長線持有/持續進場/📦 連續囤貨。",
+      "narrative": "丁凌全 近 123/155 交易日出手 5691 次 (711 檔), 風格分布: 隔日沖近似 32% / 當沖 13% / 留倉 55%, 漲停命中 6% (其中 🔒鎖漲停 5%), 前 5 大集中 27%, 長線部位 85% (108 檔), ⚠️ 處置股部位 3% (24 檔), 📦 連續囤貨 65 檔 (最長 24 天 00878, 4 檔仍 active)。 主軸: 📈 長線持有/持續進場/📦 連續囤貨。",
       "data_sufficiency": {
         "level": "full",
         "label": "充足",
@@ -62277,10 +63366,10 @@
       ],
       "disposal_holdings": {
         "trapped_count": 1,
-        "high_count": 0,
-        "watch_count": 1,
-        "bought_during_disposal_count": 1,
-        "total_exposure_wan": 3948,
+        "high_count": 1,
+        "watch_count": 3,
+        "bought_during_disposal_count": 4,
+        "total_exposure_wan": 19974,
         "positions": [
           {
             "stock_code": "7856",
@@ -62298,14 +63387,53 @@
           {
             "stock_code": "3491",
             "stock_name": "昇達科",
-            "status": "imminent_2",
-            "risk": "watch",
+            "status": "imminent_1",
+            "risk": "high",
             "net_lots": 16,
             "net_amt_wan": 2777,
             "buy_lot": 128,
             "sell_lot": 112,
             "buy_days": 19,
             "last_buy_date": "20261203",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "8358",
+            "stock_name": "金居",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 223,
+            "net_amt_wan": 8841,
+            "buy_lot": 1489,
+            "sell_lot": 1266,
+            "buy_days": 42,
+            "last_buy_date": "20261202",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "6213",
+            "stock_name": "聯茂",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 79,
+            "net_amt_wan": 5758,
+            "buy_lot": 1722,
+            "sell_lot": 1643,
+            "buy_days": 50,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "7795",
+            "stock_name": "長廣",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 31,
+            "net_amt_wan": 1427,
+            "buy_lot": 40,
+            "sell_lot": 9,
+            "buy_days": 4,
+            "last_buy_date": "20261028",
             "bought_during_disposal": true
           }
         ]
@@ -62402,8 +63530,8 @@
             "pct": 11.5
           }
         ],
-        "disposal_stocks_count": 12,
-        "disposal_amt_ratio": 0.069,
+        "disposal_stocks_count": 28,
+        "disposal_amt_ratio": 0.099,
         "consecutive_accumulation": {
           "accumulation_stocks": [
             {
@@ -62865,11 +63993,11 @@
           "concentration_pct": 23.5,
           "top_industry": "半導體業",
           "top_industry_pct": 31.9,
-          "disposal_pct": 0.069,
+          "disposal_pct": 0.099,
           "consistency": 0.767
         }
       },
-      "narrative": "何莎 近 123/155 交易日出手 5364 次 (751 檔), 風格分布: 隔日沖近似 17% / 留倉 77%, 漲停命中 5% (其中 🔒鎖漲停 3%), 前 5 大集中 24%, 長線部位 80% (102 檔), ⚠️ 處置股部位 7% (12 檔), 📦 連續囤貨 59 檔 (最長 22 天 1598, 5 檔仍 active)。 主軸: 📈 長線持有/風格純粹/持續進場/📦 連續囤貨。",
+      "narrative": "何莎 近 123/155 交易日出手 5364 次 (751 檔), 風格分布: 隔日沖近似 17% / 留倉 77%, 漲停命中 5% (其中 🔒鎖漲停 3%), 前 5 大集中 24%, 長線部位 80% (102 檔), ⚠️ 處置股部位 10% (28 檔), 📦 連續囤貨 59 檔 (最長 22 天 1598, 5 檔仍 active)。 主軸: 📈 長線持有/風格純粹/持續進場/📦 連續囤貨。",
       "data_sufficiency": {
         "level": "full",
         "label": "充足",
@@ -63031,21 +64159,47 @@
       ],
       "disposal_holdings": {
         "trapped_count": 0,
-        "high_count": 0,
-        "watch_count": 1,
-        "bought_during_disposal_count": 1,
-        "total_exposure_wan": 3485,
+        "high_count": 1,
+        "watch_count": 2,
+        "bought_during_disposal_count": 3,
+        "total_exposure_wan": 8006,
         "positions": [
           {
             "stock_code": "8996",
             "stock_name": "高力",
-            "status": "imminent_2",
-            "risk": "watch",
+            "status": "imminent_1",
+            "risk": "high",
             "net_lots": 30,
             "net_amt_wan": 3485,
             "buy_lot": 400,
             "sell_lot": 370,
             "buy_days": 54,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "8358",
+            "stock_name": "金居",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 69,
+            "net_amt_wan": 2966,
+            "buy_lot": 453,
+            "sell_lot": 384,
+            "buy_days": 44,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "6213",
+            "stock_name": "聯茂",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 33,
+            "net_amt_wan": 1555,
+            "buy_lot": 560,
+            "sell_lot": 527,
+            "buy_days": 46,
             "last_buy_date": "20261203",
             "bought_during_disposal": true
           }
@@ -63143,8 +64297,8 @@
             "pct": 21.1
           }
         ],
-        "disposal_stocks_count": 15,
-        "disposal_amt_ratio": 0.019,
+        "disposal_stocks_count": 29,
+        "disposal_amt_ratio": 0.055,
         "consecutive_accumulation": {
           "accumulation_stocks": [
             {
@@ -64164,11 +65318,11 @@
           "concentration_pct": 28.2,
           "top_industry": "半導體業",
           "top_industry_pct": 31.9,
-          "disposal_pct": 0.019,
+          "disposal_pct": 0.055,
           "consistency": 0.542
         }
       },
-      "narrative": "江士勳 近 123/155 交易日出手 11425 次 (874 檔), 風格分布: 隔日沖近似 30% / 當沖 15% / 留倉 54%, 漲停命中 7% (其中 🔒鎖漲停 8%), 前 5 大集中 28%, 長線部位 93% (191 檔), ⚠️ 處置股部位 2% (15 檔), 📦 連續囤貨 139 檔 (最長 30 天 00981B, 10 檔仍 active)。 主軸: 📈 長線持有/持續進場/📦 連續囤貨。",
+      "narrative": "江士勳 近 123/155 交易日出手 11425 次 (874 檔), 風格分布: 隔日沖近似 30% / 當沖 15% / 留倉 54%, 漲停命中 7% (其中 🔒鎖漲停 8%), 前 5 大集中 28%, 長線部位 93% (191 檔), ⚠️ 處置股部位 6% (29 檔), 📦 連續囤貨 139 檔 (最長 30 天 00981B, 10 檔仍 active)。 主軸: 📈 長線持有/持續進場/📦 連續囤貨。",
       "data_sufficiency": {
         "level": "full",
         "label": "充足",
@@ -64329,43 +65483,17 @@
         }
       ],
       "disposal_holdings": {
-        "trapped_count": 2,
-        "high_count": 0,
+        "trapped_count": 0,
+        "high_count": 2,
         "watch_count": 2,
-        "bought_during_disposal_count": 3,
-        "total_exposure_wan": 7864,
+        "bought_during_disposal_count": 2,
+        "total_exposure_wan": 23365,
         "positions": [
-          {
-            "stock_code": "6697",
-            "stock_name": "東捷資訊",
-            "status": "active",
-            "risk": "trapped",
-            "net_lots": 410,
-            "net_amt_wan": 2297,
-            "buy_lot": 474,
-            "sell_lot": 64,
-            "buy_days": 6,
-            "last_buy_date": "20261203",
-            "bought_during_disposal": true
-          },
-          {
-            "stock_code": "3532",
-            "stock_name": "台勝科",
-            "status": "active",
-            "risk": "trapped",
-            "net_lots": 95,
-            "net_amt_wan": 1764,
-            "buy_lot": 1484,
-            "sell_lot": 1389,
-            "buy_days": 49,
-            "last_buy_date": "20261203",
-            "bought_during_disposal": true
-          },
           {
             "stock_code": "3491",
             "stock_name": "昇達科",
-            "status": "imminent_2",
-            "risk": "watch",
+            "status": "imminent_1",
+            "risk": "high",
             "net_lots": 15,
             "net_amt_wan": 2315,
             "buy_lot": 300,
@@ -64377,14 +65505,40 @@
           {
             "stock_code": "6870",
             "stock_name": "騰雲",
-            "status": "imminent_2",
-            "risk": "watch",
+            "status": "imminent_1",
+            "risk": "high",
             "net_lots": 36,
             "net_amt_wan": 1488,
             "buy_lot": 84,
             "sell_lot": 48,
             "buy_days": 8,
             "last_buy_date": "20261203",
+            "bought_during_disposal": false
+          },
+          {
+            "stock_code": "8358",
+            "stock_name": "金居",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 456,
+            "net_amt_wan": 19168,
+            "buy_lot": 6014,
+            "sell_lot": 5558,
+            "buy_days": 73,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "6152",
+            "stock_name": "百一",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 243,
+            "net_amt_wan": 394,
+            "buy_lot": 400,
+            "sell_lot": 157,
+            "buy_days": 4,
+            "last_buy_date": "20261130",
             "bought_during_disposal": false
           }
         ]
@@ -64429,8 +65583,8 @@
                 "pct": 22.2
               }
             ],
-            "disposal_stocks_count": 10,
-            "disposal_amt_ratio": 0.013,
+            "disposal_stocks_count": 19,
+            "disposal_amt_ratio": 0.046,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -64967,11 +66121,11 @@
               "concentration_pct": 33.3,
               "top_industry": "半導體業",
               "top_industry_pct": 33.5,
-              "disposal_pct": 0.013,
+              "disposal_pct": 0.046,
               "consistency": 0.458
             }
           },
-          "narrative": "江士勳 近 123/155 交易日出手 5865 次 (626 檔), 風格分布: 隔日沖近似 37% / 當沖 17% / 留倉 46%, 漲停命中 3% (其中 🔒鎖漲停 2%), 前 5 大集中 33%, 長線部位 91% (116 檔), ⚠️ 處置股部位 1% (10 檔), 📦 連續囤貨 70 檔 (最長 24 天 00406A, 2 檔仍 active)。 主軸: 📈 長線持有/持續進場/📦 連續囤貨。",
+          "narrative": "江士勳 近 123/155 交易日出手 5865 次 (626 檔), 風格分布: 隔日沖近似 37% / 當沖 17% / 留倉 46%, 漲停命中 3% (其中 🔒鎖漲停 2%), 前 5 大集中 33%, 長線部位 91% (116 檔), ⚠️ 處置股部位 5% (19 檔), 📦 連續囤貨 70 檔 (最長 24 天 00406A, 2 檔仍 active)。 主軸: 📈 長線持有/持續進場/📦 連續囤貨。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -65024,8 +66178,8 @@
                 "pct": 11.2
               }
             ],
-            "disposal_stocks_count": 15,
-            "disposal_amt_ratio": 0.034,
+            "disposal_stocks_count": 28,
+            "disposal_amt_ratio": 0.077,
             "consecutive_accumulation": {
               "accumulation_stocks": [
                 {
@@ -65559,11 +66713,11 @@
               "concentration_pct": 20.2,
               "top_industry": "電子零組件業",
               "top_industry_pct": 28.4,
-              "disposal_pct": 0.034,
+              "disposal_pct": 0.077,
               "consistency": 0.63
             }
           },
-          "narrative": "江士勳 近 123/155 交易日出手 5560 次 (707 檔), 風格分布: 隔日沖近似 23% / 當沖 14% / 留倉 63%, 漲停命中 12% (其中 🔒鎖漲停 22%), 前 5 大集中 20%, 長線部位 84% (123 檔), ⚠️ 處置股部位 3% (15 檔), 📦 連續囤貨 69 檔 (最長 28 天 00981B, 5 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/持續進場/📦 連續囤貨。",
+          "narrative": "江士勳 近 123/155 交易日出手 5560 次 (707 檔), 風格分布: 隔日沖近似 23% / 當沖 14% / 留倉 63%, 漲停命中 12% (其中 🔒鎖漲停 22%), 前 5 大集中 20%, 長線部位 84% (123 檔), ⚠️ 處置股部位 8% (28 檔), 📦 連續囤貨 69 檔 (最長 28 天 00981B, 5 檔仍 active)。 主軸: 🔒 鎖漲停/📈 長線持有/持續進場/📦 連續囤貨。",
           "data_sufficiency": {
             "level": "full",
             "label": "充足",
@@ -65671,8 +66825,8 @@
             "pct": 16.6
           }
         ],
-        "disposal_stocks_count": 10,
-        "disposal_amt_ratio": 0.012,
+        "disposal_stocks_count": 22,
+        "disposal_amt_ratio": 0.045,
         "consecutive_accumulation": {
           "accumulation_stocks": [
             {
@@ -66141,11 +67295,11 @@
           "concentration_pct": 33.4,
           "top_industry": "半導體業",
           "top_industry_pct": 35.9,
-          "disposal_pct": 0.012,
+          "disposal_pct": 0.045,
           "consistency": 0.699
         }
       },
-      "narrative": "劉子豪 近 123/155 交易日出手 5539 次 (730 檔), 風格分布: 隔日沖近似 22% / 留倉 70%, 漲停命中 4% (其中 🔒鎖漲停 5%), 前 5 大集中 33%, 長線部位 80% (102 檔), ⚠️ 處置股部位 1% (10 檔), 📦 連續囤貨 60 檔 (最長 20 天 6108, 4 檔仍 active)。 主軸: 📈 長線持有/風格純粹/持續進場/📦 連續囤貨。",
+      "narrative": "劉子豪 近 123/155 交易日出手 5539 次 (730 檔), 風格分布: 隔日沖近似 22% / 留倉 70%, 漲停命中 4% (其中 🔒鎖漲停 5%), 前 5 大集中 33%, 長線部位 80% (102 檔), ⚠️ 處置股部位 4% (22 檔), 📦 連續囤貨 60 檔 (最長 20 天 6108, 4 檔仍 active)。 主軸: 📈 長線持有/風格純粹/持續進場/📦 連續囤貨。",
       "data_sufficiency": {
         "level": "full",
         "label": "充足",
@@ -66308,9 +67462,9 @@
       "disposal_holdings": {
         "trapped_count": 1,
         "high_count": 0,
-        "watch_count": 0,
-        "bought_during_disposal_count": 0,
-        "total_exposure_wan": 1244,
+        "watch_count": 1,
+        "bought_during_disposal_count": 1,
+        "total_exposure_wan": 1278,
         "positions": [
           {
             "stock_code": "7856",
@@ -66324,6 +67478,19 @@
             "buy_days": 11,
             "last_buy_date": "20261119",
             "bought_during_disposal": false
+          },
+          {
+            "stock_code": "8358",
+            "stock_name": "金居",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 104,
+            "net_amt_wan": 34,
+            "buy_lot": 2322,
+            "sell_lot": 2218,
+            "buy_days": 54,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": true
           }
         ]
       },
@@ -66419,8 +67586,8 @@
             "pct": 16.1
           }
         ],
-        "disposal_stocks_count": 14,
-        "disposal_amt_ratio": 0.009,
+        "disposal_stocks_count": 28,
+        "disposal_amt_ratio": 0.03,
         "consecutive_accumulation": {
           "accumulation_stocks": [
             {
@@ -66882,11 +68049,11 @@
           "concentration_pct": 39.1,
           "top_industry": "半導體業",
           "top_industry_pct": 46.7,
-          "disposal_pct": 0.009,
+          "disposal_pct": 0.03,
           "consistency": 0.633
         }
       },
-      "narrative": "陳泊澔 近 123/155 交易日出手 5780 次 (764 檔), 風格分布: 隔日沖近似 26% / 當沖 10% / 留倉 63%, 漲停命中 4% (其中 🔒鎖漲停 5%), 前 5 大集中 39%, 長線部位 86% (110 檔), ⚠️ 處置股部位 1% (14 檔), 📦 連續囤貨 59 檔 (最長 27 天 00406A, 2 檔仍 active)。 主軸: 📈 長線持有/集中投資/持續進場/📦 連續囤貨。",
+      "narrative": "陳泊澔 近 123/155 交易日出手 5780 次 (764 檔), 風格分布: 隔日沖近似 26% / 當沖 10% / 留倉 63%, 漲停命中 4% (其中 🔒鎖漲停 5%), 前 5 大集中 39%, 長線部位 86% (110 檔), ⚠️ 處置股部位 3% (28 檔), 📦 連續囤貨 59 檔 (最長 27 天 00406A, 2 檔仍 active)。 主軸: 📈 長線持有/集中投資/持續進場/📦 連續囤貨。",
       "data_sufficiency": {
         "level": "full",
         "label": "充足",
@@ -67047,23 +68214,23 @@
         }
       ],
       "disposal_holdings": {
-        "trapped_count": 1,
+        "trapped_count": 0,
         "high_count": 0,
-        "watch_count": 0,
+        "watch_count": 1,
         "bought_during_disposal_count": 1,
-        "total_exposure_wan": 1266,
+        "total_exposure_wan": 1800,
         "positions": [
           {
-            "stock_code": "3532",
-            "stock_name": "台勝科",
-            "status": "active",
-            "risk": "trapped",
-            "net_lots": 36,
-            "net_amt_wan": 1266,
-            "buy_lot": 159,
-            "sell_lot": 123,
-            "buy_days": 13,
-            "last_buy_date": "20261008",
+            "stock_code": "8358",
+            "stock_name": "金居",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 50,
+            "net_amt_wan": 1800,
+            "buy_lot": 970,
+            "sell_lot": 920,
+            "buy_days": 35,
+            "last_buy_date": "20261201",
             "bought_during_disposal": true
           }
         ]
@@ -67160,8 +68327,8 @@
             "pct": 14.2
           }
         ],
-        "disposal_stocks_count": 14,
-        "disposal_amt_ratio": 0.018,
+        "disposal_stocks_count": 26,
+        "disposal_amt_ratio": 0.066,
         "consecutive_accumulation": {
           "accumulation_stocks": [
             {
@@ -67695,11 +68862,11 @@
           "concentration_pct": 29.5,
           "top_industry": "半導體業",
           "top_industry_pct": 36.0,
-          "disposal_pct": 0.018,
+          "disposal_pct": 0.066,
           "consistency": 0.524
         }
       },
-      "narrative": "嘉義幫 近 123/155 交易日出手 5698 次 (690 檔), 風格分布: 隔日沖近似 33% / 當沖 14% / 留倉 52%, 漲停命中 10% (其中 🔒鎖漲停 9%), 前 5 大集中 30%, 長線部位 86% (106 檔), ⚠️ 處置股部位 2% (14 檔), 📦 連續囤貨 69 檔 (最長 17 天 00918, 3 檔仍 active)。 主軸: 📈 長線持有/短打型(declared)/持續進場/📦 連續囤貨。",
+      "narrative": "嘉義幫 近 123/155 交易日出手 5698 次 (690 檔), 風格分布: 隔日沖近似 33% / 當沖 14% / 留倉 52%, 漲停命中 10% (其中 🔒鎖漲停 9%), 前 5 大集中 30%, 長線部位 86% (106 檔), ⚠️ 處置股部位 7% (26 檔), 📦 連續囤貨 69 檔 (最長 17 天 00918, 3 檔仍 active)。 主軸: 📈 長線持有/短打型(declared)/持續進場/📦 連續囤貨。",
       "data_sufficiency": {
         "level": "full",
         "label": "充足",
@@ -67861,16 +69028,16 @@
       ],
       "disposal_holdings": {
         "trapped_count": 0,
-        "high_count": 0,
-        "watch_count": 1,
-        "bought_during_disposal_count": 0,
-        "total_exposure_wan": 472,
+        "high_count": 1,
+        "watch_count": 3,
+        "bought_during_disposal_count": 2,
+        "total_exposure_wan": 12607,
         "positions": [
           {
             "stock_code": "2367",
             "stock_name": "燿華",
-            "status": "imminent_2",
-            "risk": "watch",
+            "status": "imminent_1",
+            "risk": "high",
             "net_lots": 101,
             "net_amt_wan": 472,
             "buy_lot": 671,
@@ -67878,6 +69045,45 @@
             "buy_days": 3,
             "last_buy_date": "20261203",
             "bought_during_disposal": false
+          },
+          {
+            "stock_code": "3605",
+            "stock_name": "宏致",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 546,
+            "net_amt_wan": 6093,
+            "buy_lot": 4332,
+            "sell_lot": 3786,
+            "buy_days": 22,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": false
+          },
+          {
+            "stock_code": "8358",
+            "stock_name": "金居",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 119,
+            "net_amt_wan": 3959,
+            "buy_lot": 2208,
+            "sell_lot": 2089,
+            "buy_days": 41,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": true
+          },
+          {
+            "stock_code": "6213",
+            "stock_name": "聯茂",
+            "status": "imminent_2",
+            "risk": "watch",
+            "net_lots": 57,
+            "net_amt_wan": 2083,
+            "buy_lot": 4890,
+            "sell_lot": 4833,
+            "buy_days": 62,
+            "last_buy_date": "20261203",
+            "bought_during_disposal": true
           }
         ]
       },
@@ -68375,6 +69581,20 @@
         "bought_during_disposal": true
       },
       {
+        "master": "迷你哥/松山哥",
+        "stock_code": "2313",
+        "stock_name": "華通",
+        "status": "active",
+        "risk": "trapped",
+        "net_lots": 14932,
+        "net_amt_wan": 394462,
+        "buy_lot": 129754,
+        "sell_lot": 114822,
+        "buy_days": 120,
+        "last_buy_date": "20261203",
+        "bought_during_disposal": false
+      },
+      {
         "master": "張濬安(航海王)",
         "stock_code": "3653",
         "stock_name": "健策",
@@ -68401,6 +69621,20 @@
         "buy_days": 80,
         "last_buy_date": "20261125",
         "bought_during_disposal": true
+      },
+      {
+        "master": "陳族元",
+        "stock_code": "2313",
+        "stock_name": "華通",
+        "status": "active",
+        "risk": "trapped",
+        "net_lots": 4651,
+        "net_amt_wan": 112750,
+        "buy_lot": 88183,
+        "sell_lot": 83532,
+        "buy_days": 131,
+        "last_buy_date": "20261203",
+        "bought_during_disposal": false
       },
       {
         "master": "迷你哥/松山哥",
@@ -68431,32 +69665,18 @@
         "bought_during_disposal": true
       },
       {
-        "master": "張濬安(航海王)",
-        "stock_code": "3532",
-        "stock_name": "台勝科",
+        "master": "林滄海",
+        "stock_code": "2313",
+        "stock_name": "華通",
         "status": "active",
         "risk": "trapped",
-        "net_lots": 1586,
-        "net_amt_wan": 61760,
-        "buy_lot": 10880,
-        "sell_lot": 9294,
-        "buy_days": 67,
+        "net_lots": 2982,
+        "net_amt_wan": 71510,
+        "buy_lot": 44848,
+        "sell_lot": 41866,
+        "buy_days": 124,
         "last_buy_date": "20261203",
-        "bought_during_disposal": true
-      },
-      {
-        "master": "優式資本",
-        "stock_code": "3532",
-        "stock_name": "台勝科",
-        "status": "active",
-        "risk": "trapped",
-        "net_lots": 1386,
-        "net_amt_wan": 57108,
-        "buy_lot": 2607,
-        "sell_lot": 1221,
-        "buy_days": 24,
-        "last_buy_date": "20261104",
-        "bought_during_disposal": true
+        "bought_during_disposal": false
       },
       {
         "master": "強森",
@@ -68471,6 +69691,34 @@
         "buy_days": 119,
         "last_buy_date": "20261203",
         "bought_during_disposal": true
+      },
+      {
+        "master": "陳律師",
+        "stock_code": "2313",
+        "stock_name": "華通",
+        "status": "active",
+        "risk": "trapped",
+        "net_lots": 1415,
+        "net_amt_wan": 28276,
+        "buy_lot": 23034,
+        "sell_lot": 21619,
+        "buy_days": 117,
+        "last_buy_date": "20261203",
+        "bought_during_disposal": false
+      },
+      {
+        "master": "迷你哥/松山哥",
+        "stock_code": "7717",
+        "stock_name": "萊德光電-KY",
+        "status": "active",
+        "risk": "trapped",
+        "net_lots": 298,
+        "net_amt_wan": 24836,
+        "buy_lot": 304,
+        "sell_lot": 6,
+        "buy_days": 3,
+        "last_buy_date": "20261001",
+        "bought_during_disposal": false
       },
       {
         "master": "布哥/n_nchang",
@@ -68501,18 +69749,32 @@
         "bought_during_disposal": false
       },
       {
-        "master": "蔣承翰",
-        "stock_code": "3532",
-        "stock_name": "台勝科",
+        "master": "優式資本",
+        "stock_code": "2313",
+        "stock_name": "華通",
         "status": "active",
         "risk": "trapped",
-        "net_lots": 600,
-        "net_amt_wan": 18896,
-        "buy_lot": 4913,
-        "sell_lot": 4313,
-        "buy_days": 63,
-        "last_buy_date": "20261130",
-        "bought_during_disposal": true
+        "net_lots": 1370,
+        "net_amt_wan": 18598,
+        "buy_lot": 19244,
+        "sell_lot": 17874,
+        "buy_days": 59,
+        "last_buy_date": "20261203",
+        "bought_during_disposal": false
+      },
+      {
+        "master": "志誠資本",
+        "stock_code": "2313",
+        "stock_name": "華通",
+        "status": "active",
+        "risk": "trapped",
+        "net_lots": 557,
+        "net_amt_wan": 14257,
+        "buy_lot": 2418,
+        "sell_lot": 1861,
+        "buy_days": 56,
+        "last_buy_date": "20261203",
+        "bought_during_disposal": false
       },
       {
         "master": "巨人傑",
@@ -68599,6 +69861,20 @@
         "bought_during_disposal": true
       },
       {
+        "master": "張濬安(航海王)",
+        "stock_code": "7717",
+        "stock_name": "萊德光電-KY",
+        "status": "active",
+        "risk": "trapped",
+        "net_lots": 41,
+        "net_amt_wan": 9470,
+        "buy_lot": 703,
+        "sell_lot": 662,
+        "buy_days": 19,
+        "last_buy_date": "20261203",
+        "bought_during_disposal": true
+      },
+      {
         "master": "陳律師",
         "stock_code": "3653",
         "stock_name": "健策",
@@ -68611,6 +69887,20 @@
         "buy_days": 115,
         "last_buy_date": "20261203",
         "bought_during_disposal": true
+      },
+      {
+        "master": "巨人傑",
+        "stock_code": "2313",
+        "stock_name": "華通",
+        "status": "active",
+        "risk": "trapped",
+        "net_lots": 110,
+        "net_amt_wan": 9065,
+        "buy_lot": 13361,
+        "sell_lot": 13251,
+        "buy_days": 111,
+        "last_buy_date": "20261203",
+        "bought_during_disposal": false
       },
       {
         "master": "張濬安(航海王)",
@@ -68641,6 +69931,20 @@
         "bought_during_disposal": true
       },
       {
+        "master": "竹科主力分點",
+        "stock_code": "7717",
+        "stock_name": "萊德光電-KY",
+        "status": "active",
+        "risk": "trapped",
+        "net_lots": 92,
+        "net_amt_wan": 5784,
+        "buy_lot": 141,
+        "sell_lot": 49,
+        "buy_days": 7,
+        "last_buy_date": "20261118",
+        "bought_during_disposal": true
+      },
+      {
         "master": "Krenz(再多一位數本人)",
         "stock_code": "7856",
         "stock_name": "漢測",
@@ -68655,119 +69959,21 @@
         "bought_during_disposal": true
       },
       {
-        "master": "呂金發",
-        "stock_code": "3653",
-        "stock_name": "健策",
-        "status": "active",
-        "risk": "trapped",
-        "net_lots": 10,
-        "net_amt_wan": 4672,
-        "buy_lot": 83,
-        "sell_lot": 73,
-        "buy_days": 43,
-        "last_buy_date": "20261130",
-        "bought_during_disposal": true
-      },
-      {
-        "master": "焦家",
-        "stock_code": "3532",
-        "stock_name": "台勝科",
-        "status": "active",
-        "risk": "trapped",
-        "net_lots": 156,
-        "net_amt_wan": 4552,
-        "buy_lot": 816,
-        "sell_lot": 660,
-        "buy_days": 38,
-        "last_buy_date": "20261203",
-        "bought_during_disposal": true
-      },
-      {
-        "master": "巨人傑",
-        "stock_code": "3532",
-        "stock_name": "台勝科",
-        "status": "active",
-        "risk": "trapped",
-        "net_lots": 121,
-        "net_amt_wan": 3626,
-        "buy_lot": 1307,
-        "sell_lot": 1186,
-        "buy_days": 49,
-        "last_buy_date": "20261203",
-        "bought_during_disposal": true
-      },
-      {
-        "master": "強森",
-        "stock_code": "3532",
-        "stock_name": "台勝科",
+        "master": "民哥",
+        "stock_code": "2313",
+        "stock_name": "華通",
         "status": "active",
         "risk": "trapped",
         "net_lots": 107,
-        "net_amt_wan": 3579,
-        "buy_lot": 2728,
-        "sell_lot": 2621,
-        "buy_days": 81,
+        "net_amt_wan": 5263,
+        "buy_lot": 9997,
+        "sell_lot": 9890,
+        "buy_days": 105,
         "last_buy_date": "20261203",
-        "bought_during_disposal": true
-      },
-      {
-        "master": "謝孟恭(股癌)",
-        "stock_code": "3532",
-        "stock_name": "台勝科",
-        "status": "active",
-        "risk": "trapped",
-        "net_lots": 117,
-        "net_amt_wan": 2820,
-        "buy_lot": 751,
-        "sell_lot": 634,
-        "buy_days": 18,
-        "last_buy_date": "20261130",
-        "bought_during_disposal": true
-      },
-      {
-        "master": "蔣承翰",
-        "stock_code": "3691",
-        "stock_name": "碩禾",
-        "status": "active",
-        "risk": "trapped",
-        "net_lots": 47,
-        "net_amt_wan": 2786,
-        "buy_lot": 1930,
-        "sell_lot": 1883,
-        "buy_days": 20,
-        "last_buy_date": "20261203",
-        "bought_during_disposal": true
-      },
-      {
-        "master": "東億資本",
-        "stock_code": "7856",
-        "stock_name": "漢測",
-        "status": "active",
-        "risk": "trapped",
-        "net_lots": 6,
-        "net_amt_wan": 2734,
-        "buy_lot": 13,
-        "sell_lot": 7,
-        "buy_days": 10,
-        "last_buy_date": "20261126",
-        "bought_during_disposal": true
-      },
-      {
-        "master": "江士勳",
-        "stock_code": "6697",
-        "stock_name": "東捷資訊",
-        "status": "active",
-        "risk": "trapped",
-        "net_lots": 410,
-        "net_amt_wan": 2297,
-        "buy_lot": 474,
-        "sell_lot": 64,
-        "buy_days": 6,
-        "last_buy_date": "20261203",
-        "bought_during_disposal": true
+        "bought_during_disposal": false
       }
     ],
-    "masters_with_exposure": 27,
+    "masters_with_exposure": 31,
     "snapshot_days": 77,
     "note": "持倉 = 窗口內可見淨累積 (TWSE Top30 榜 + 跨券商賣出盲點, 非真實庫存) — 大額命中才列入, 買/賣組成可人眼複核"
   },
@@ -69040,11 +70246,11 @@
           "count": 29
         },
         {
-          "code": "6223",
+          "code": "3711",
           "count": 29
         },
         {
-          "code": "3711",
+          "code": "6223",
           "count": 29
         },
         {
@@ -70422,11 +71628,11 @@
           "count": 51
         },
         {
-          "code": "00929",
+          "code": "009816",
           "count": 50
         },
         {
-          "code": "009816",
+          "code": "00929",
           "count": 50
         }
       ]
