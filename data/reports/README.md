@@ -32,7 +32,7 @@ Excel 抓取法依 master 切換:
 
 | 日期 | 檔案 | 大小 |
 |------|------|------|
-| 2026-12 | [chip_radar_2026-12.xlsx](./chip_radar_2026-12.xlsx) | 97.6 KB |
+| 2026-12 | [chip_radar_2026-12.xlsx](./chip_radar_2026-12.xlsx) | 138.3 KB |
 | 2026-11 | [chip_radar_2026-11.xlsx](./chip_radar_2026-11.xlsx) | 856.3 KB |
 | 2026-10 | [chip_radar_2026-10.xlsx](./chip_radar_2026-10.xlsx) | 776.2 KB |
 | 2026-09 | [chip_radar_2026-09.xlsx](./chip_radar_2026-09.xlsx) | 728.0 KB |
@@ -43,4 +43,4 @@ Excel 抓取法依 master 切換:
 
 ---
 
-*Updated: 2026-12-02 14:54*
+*Updated: 2026-12-03 13:40*
