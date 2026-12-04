@@ -5,6 +5,14 @@ name: 6. TDCC Weekly Holdings (集保大戶週頻)
 # - 每週只跑一次即可 (資料量小 ~2.3MB CSV → ~600KB JSON)
 # - 失敗自動重試 (workflow_dispatch 可手動補)
 # - 寫 data/tdcc_holdings.json + data/tdcc_history/YYYYMMDD.json (歷史快照供 vs_prev_week)
+#
+# 2026-12-04: 沒抓到要會響 (負責人 12/04「好，接著做」)
+# - 11/14 起雲端抓集保都逾時 (GitHub 排程常延到台北 18:00 後才跑, 18:00 後抓不到; 是否唯一原因待確認),
+#   抓取步驟 continue-on-error → 整個 run 綠燈, 11/13～11/27 三週沒進來也沒人知道
+# - 現在: push 3 次都失敗 → 紅燈; 看 data/tdcc_history 最新一週, 超過 7 天 → 紅燈 + 開 Issue 指派負責人
+#   (同標題已開就只留言); 新週進來後自動留言並關閉
+# - 筆電每週六、日存官方開放資料檔; 雲端抓不到時用 AI_HANDOFF/perishable_20261204/tdcc_to_site.py 補,
+#   推 main 由負責人做
 
 on:
   schedule:
@@ -22,6 +30,7 @@ on:
 
 permissions:
   contents: write
+  issues: write             # 沒抓到時開告警 Issue
 
 jobs:
   fetch-tdcc:
@@ -44,15 +53,18 @@ jobs:
         run: pip install requests
 
       - name: Fetch TDCC holdings
+        id: fetch
         run: |
           FORCE_ARG=""
           if [ "${{ github.event.inputs.force }}" = "true" ]; then
             FORCE_ARG="--force"
           fi
           python tdcc_holdings.py $FORCE_ARG
+        # 當週快照已存在也會 exit 1, 所以不在這裡判斷成敗; 下面看 main 最新一週
         continue-on-error: true
 
       - name: Commit and push
+        id: push
         run: |
           git config --local user.email "actions@github.com"
           git config --local user.name "GitHub Actions Bot"
@@ -65,9 +77,11 @@ jobs:
 
           git commit -m "🏦 [TDCC] Weekly holdings $(TZ=Asia/Taipei date +%Y-%m-%d)"
 
+          pushed=0
           for i in 1 2 3; do
             if git push; then
               echo "✅ Push success on attempt $i"
+              pushed=1
               break
             else
               echo "⚠️ Push attempt $i failed, retry..."
@@ -75,3 +89,92 @@ jobs:
               sleep $((i * 5))
             fi
           done
+          if [ "$pushed" != "1" ]; then
+            echo "::error title=TDCC push failed::push 3 次都失敗, 這週的集保沒有進 main"
+            exit 1
+          fi
+
+      - name: Check the newest week
+        id: fresh
+        if: always()
+        env:
+          FETCH: ${{ steps.fetch.outcome }}
+          PUSH: ${{ steps.push.outcome }}
+        run: |
+          NEWEST=$(ls data/tdcc_history | grep -E '^[0-9]{8}\.json$' | sort | tail -n 1 | cut -c1-8)
+          TODAY=$(TZ=Asia/Taipei date +%Y%m%d)
+          AGE=$(( ( $(date -u -d "$TODAY" +%s) - $(date -u -d "${NEWEST:-19700101}" +%s) ) / 86400 ))
+          # 資料日是週五, 週六應該已有; 超過 7 天 = 這週沒進來. push 失敗時本機有檔但 main 沒有, 也算
+          STALE=0
+          if [ "$AGE" -gt 7 ] || [ "$PUSH" = "failure" ]; then STALE=1; fi
+          echo "newest=$NEWEST" >> "$GITHUB_OUTPUT"
+          echo "age=$AGE" >> "$GITHUB_OUTPUT"
+          echo "stale=$STALE" >> "$GITHUB_OUTPUT"
+          echo "抓取 $FETCH | 推送 $PUSH | 最新一週 $NEWEST ($AGE 天前) | stale=$STALE"
+
+      - name: Open or update the alert Issue
+        if: always() && steps.fresh.outputs.stale == '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          NEWEST: ${{ steps.fresh.outputs.newest }}
+          AGE: ${{ steps.fresh.outputs.age }}
+          FETCH: ${{ steps.fetch.outcome }}
+          PUSH: ${{ steps.push.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          TITLE="🏦 集保週資料沒進來 (tdcc-weekly)"
+          NOW="$(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')"
+          {
+            echo "@DRwillychiu 集保股權分散表這週沒有進 main: 最新一週仍是 **$NEWEST** ($AGE 天前)。"
+            echo ""
+            echo "- 檢查時間 $NOW (台北) | 抓取步驟 $FETCH | 推送步驟 $PUSH"
+            echo "- 抓取步驟 failure 也可能只是當週檔已存在; 這張只看最新一週是不是在 7 天內"
+            echo "- 已知 (12/04 查): 11/14 起 GitHub 排程常延到台北 18:00 後才跑, 18:00 後雲端抓集保都逾時 (是否唯一原因待確認)"
+            echo "- 補救 1: Actions 頁手動 Run workflow 再抓一次 (台北 18:00 前)"
+            echo "- 補救 2: 筆電每週六、日存官方開放資料檔 (CHIP_RADAR_LOCAL/official_raw/tdcc_opendata);"
+            echo "  用 AI_HANDOFF/perishable_20261204/tdcc_to_site.py 轉成網站檔, 推 main 由負責人做"
+            echo "- 連假集保沒公布時, 這張可直接關掉"
+            echo ""
+            echo "Run: $RUN_URL"
+            echo ""
+            echo "> 由 tdcc-weekly.yml 自動建立; 新週進 main 後會自動留言並關閉。"
+          } > "$RUNNER_TEMP/tdcc_issue.md"
+
+          # 標題完全相同才算同一張 (不用搜尋, 中文斷詞不可靠)
+          EXISTING=$(gh issue list --state open --limit 100 --json number,title \
+            --jq ".[] | select(.title == \"$TITLE\") | .number" | head -n 1)
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body "@DRwillychiu 再檢查一次仍沒有新週: 最新 $NEWEST ($AGE 天前, $NOW 台北)。Run: $RUN_URL"
+            echo "::notice::已有告警 Issue #$EXISTING, 補一則留言"
+          else
+            # 指派失敗 (權限 / 帳號問題) 就開不指派的, 一定要開得出來
+            gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/tdcc_issue.md" --assignee DRwillychiu \
+              || gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/tdcc_issue.md"
+            echo "::notice::已開告警 Issue"
+          fi
+
+      - name: Close the alert Issue when the week is in
+        if: always() && steps.fresh.outputs.stale == '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          NEWEST: ${{ steps.fresh.outputs.newest }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          TITLE="🏦 集保週資料沒進來 (tdcc-weekly)"
+          for N in $(gh issue list --state open --limit 100 --json number,title \
+                       --jq ".[] | select(.title == \"$TITLE\") | .number"); do
+            gh issue comment "$N" --body "已恢復: 最新一週 $NEWEST 已在 main。Run: $RUN_URL"
+            gh issue close "$N"
+            echo "::notice::已關閉告警 Issue #$N"
+          done
+
+      - name: Fail the run when the week is missing
+        if: always() && steps.fresh.outputs.stale == '1'
+        env:
+          NEWEST: ${{ steps.fresh.outputs.newest }}
+          AGE: ${{ steps.fresh.outputs.age }}
+        run: |
+          echo "::error title=TDCC week missing::最新一週 $NEWEST ($AGE 天前), 這週的集保沒有進 main"
+          exit 1
