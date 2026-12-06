@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-11-29T21:34:31.017984",
-  "days_analyzed": 27,
+  "updated_at": "2026-12-06T21:37:48.690817",
+  "days_analyzed": 26,
   "summary": {
-    "mild_only_pct": 80.26315789473685,
-    "both_overlap_pct_of_quad": 20.0,
+    "mild_only_pct": 78.57142857142857,
+    "both_overlap_pct_of_quad": 23.4375,
     "verdict": "雙層獨立 — mild_up 大部分非 quad subset, 維持雙層 sub-banner 合理"
   },
   "buckets": {
     "quad_only": {
-      "n": 60,
-      "hits": 35,
-      "hit_rate": 0.5833333333333334,
-      "mean_change": 1.7333333333333336,
-      "median_change": 1.48
+      "n": 49,
+      "hits": 32,
+      "hit_rate": 0.6530612244897959,
+      "mean_change": 2.4055102040816334,
+      "median_change": 2.82
     },
     "both": {
       "n": 15,
@@ -22,67 +22,40 @@
       "median_change": 4.71
     },
     "mild_up_only": {
-      "n": 61,
-      "hits": 23,
-      "hit_rate": 0.3770491803278688,
-      "mean_change": -0.9695081967213119,
-      "median_change": -0.67
+      "n": 55,
+      "hits": 26,
+      "hit_rate": 0.4727272727272727,
+      "mean_change": -0.14509090909090885,
+      "median_change": -0.1
     }
   },
   "per_day": [
     {
-      "date": "20260831",
-      "next_date": "20260901",
-      "quad_n": 0,
-      "mild_n": 0,
-      "intersection": 0,
-      "quad_only": 0,
-      "mild_only": 0
-    },
-    {
-      "date": "20260901",
-      "next_date": "20260902",
-      "quad_n": 11,
-      "mild_n": 0,
-      "intersection": 0,
-      "quad_only": 11,
-      "mild_only": 0
-    },
-    {
-      "date": "20260904",
-      "next_date": "20260907",
-      "quad_n": 0,
-      "mild_n": 3,
-      "intersection": 0,
-      "quad_only": 0,
-      "mild_only": 3
-    },
-    {
       "date": "20260907",
       "next_date": "20260908",
       "quad_n": 0,
-      "mild_n": 2,
+      "mild_n": 0,
       "intersection": 0,
       "quad_only": 0,
-      "mild_only": 2
+      "mild_only": 0
     },
     {
       "date": "20260908",
       "next_date": "20260909",
       "quad_n": 0,
-      "mild_n": 4,
+      "mild_n": 0,
       "intersection": 0,
       "quad_only": 0,
-      "mild_only": 4
+      "mild_only": 0
     },
     {
       "date": "20260909",
       "next_date": "20260910",
       "quad_n": 0,
-      "mild_n": 4,
+      "mild_n": 0,
       "intersection": 0,
       "quad_only": 0,
-      "mild_only": 4
+      "mild_only": 0
     },
     {
       "date": "20260914",
@@ -272,6 +245,24 @@
       "intersection": 0,
       "quad_only": 0,
       "mild_only": 8
+    },
+    {
+      "date": "20261130",
+      "next_date": "20261201",
+      "quad_n": 0,
+      "mild_n": 0,
+      "intersection": 0,
+      "quad_only": 0,
+      "mild_only": 0
+    },
+    {
+      "date": "20261202",
+      "next_date": "20261203",
+      "quad_n": 0,
+      "mild_n": 7,
+      "intersection": 0,
+      "quad_only": 0,
+      "mild_only": 7
     }
   ]
 }
