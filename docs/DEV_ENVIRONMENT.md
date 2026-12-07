@@ -16,7 +16,7 @@
 | 寫回雲端 | commit 資料、上傳資料庫、開 Issue | **全部不做** |
 | 信件 | 正式日報 | 主旨與內文第一段標「🧪【測試】」，附件 Excel 的 Dashboard 標題也標測試 |
 | 排隊群組 | `daily-full-crawl` | `daily-full-test`，不會讓正式排程排隊、延遲或被取消 |
-| 雲端自動測試（tests.yml） | 每次 push | 每次 push（不碰富邦，只跑測試） |
+| 雲端自動測試（tests.yml） | 每次 push。ubuntu-24.04 與 windows-latest 都要綠；只有 Linux 綠不算 | 同左 |
 
 手動觸發 main 時勾 `test_run`，也會用測試模式跑（不寫回，同樣受時段限制）。任何不是 main 的分支觸發 daily-full，一律是測試模式。
 

@@ -1,5 +1,7 @@
 # Chip Radar TW · 7 天上手指南
 
+> **2026-12-07**：Day 1 的安裝與驗證已改成 `python tests/run_all.py`。Day 2 以後的路徑、版號、分鐘數已過期。代理的完成條件以根目錄 `AGENTS.md` 為準。不要為了驗證去跑 `python crawler.py`，那會打外部網站。
+
 > **目的**:讓「接手這個 repo 的另一個工程師」在 1 週內能獨立修 bug + 發版本。
 > **前置知識**:Python 基礎、git 基礎、會用瀏覽器 DevTools。**不需要**台股知識(邊用邊學)。
 > **配套**:讀本檔前 / 同時請翻 `ARCHITECTURE.md`(系統設計)。
@@ -33,41 +35,23 @@ Production clone path 慣例:`C:/tmp/chip_radar_v327_4/`(歷史命名,別改名,
 
 ### 1.3 裝依賴
 
-`requirements.txt` 目前**只列 `requests`**(技術債,v3.31+ 補完),其他要手動裝:
+以 `requirements.txt` 為準。不要另裝檔案裡沒有的套件。
 
 ```powershell
-pip install requests cryptography openpyxl beautifulsoup4 lxml
+pip install -r requirements.txt
+$env:PYTHONIOENCODING = "utf-8"
+$env:PYTHONUTF8 = "1"
 ```
 
-完整套件清單(實際使用):
-- `requests` — HTTP
-- `cryptography` — AES-256-GCM + PBKDF2
-- `openpyxl` — Excel 寫入
-- `beautifulsoup4` + `lxml` — TWSE HTML 分點頁面 parse
+`CHIP_RADAR_PASSWORD` 只在「這個視窗」需要解密時才設。不要寫進 Windows 使用者環境變數，以免蓋掉正式密碼。全套測試不需要這組密碼。
 
-### 1.4 環境變數
+### 1.4 第一個驗證
 
 ```powershell
-# 測試用密碼(production 不同!)
-$env:CHIP_RADAR_PASSWORD = "testpass123"
-$env:PYTHONIOENCODING = "utf-8"        # 避免 cp950 中文錯誤
+python tests/run_all.py
 ```
 
-permanently 設(可選):
-```powershell
-[Environment]::SetEnvironmentVariable("CHIP_RADAR_PASSWORD", "testpass123", "User")
-[Environment]::SetEnvironmentVariable("PYTHONIOENCODING", "utf-8", "User")
-```
-
-### 1.5 第一個 smoke test
-
-跑一個獨立測試確認 cryptography 裝對:
-
-```powershell
-python test_v3301_gzip_encrypt.py
-```
-
-期望輸出:`整體: ✅ ALL PASS`(5 case)。如果失敗 → 看「Day 6 故障排除」。
+退出碼 0，最後一行是 `Summary:` 而且 failed 為 0。也可以在專案根目錄執行 `verify.cmd`，它跑同一套。根目錄沒有 `test_v3301_gzip_encrypt.py`，不要再打那行舊指令。
 
 ---
 

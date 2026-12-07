@@ -1,0 +1,13 @@
+# Same checks as tests/test_guardrails.py. CI runs them on windows-latest.
+# One-time install on Willy's Windows machine, from the repo root:
+#   pip install pre-commit
+#   pre-commit install
+repos:
+  - repo: local
+    hooks:
+      - id: check-guardrails
+        name: chip radar guardrails
+        entry: python scripts/check_guardrails.py
+        language: system
+        pass_filenames: false
+        always_run: true

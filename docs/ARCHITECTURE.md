@@ -135,14 +135,15 @@ Root 從 110+ .py 重整為 7 個 entry points + `src/` 8 大類:
 - 依賴方向: crawler.py → pipeline → output (加密), crawler.py → fetch (無循環)
 - main() 1000 行編排邏輯留在 crawler.py (sequential orchestration, 拆 stage 是 Phase 2)
 
-### 2.6 測試(Test · 15 套件 / 159 case)
+### 2.6 測試
 
-所有測試獨立可跑,不用 pytest framework:
+離線測試不用 pytest。完成條件是退出碼 0：
+
 ```bash
-python test_v3301_gzip_encrypt.py     # exit 0 = PASS
+python tests/run_all.py
 ```
 
-完整列表見 `README.md` 或 memory.md。
+套件數以 `tests/test_*.py` 為準，不要抄舊文件上的個數。雲端工作流程是 `.github/workflows/tests.yml`，必須含 `windows-latest`。
 
 ---
 

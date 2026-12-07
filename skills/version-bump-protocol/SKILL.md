@@ -4,7 +4,8 @@ description: |
   Chip Radar 專屬 — 每次版本升級（3.14 → 3.14.1 或 → 3.15）必須同步完成的所有步驟清單。
   Use when 修改 crawler.py 版號、新增大型功能、準備 HOTFIX 交付、或用戶明確說「升到 vX.Y.Z」。
   NOT for 臨時測試修改或未提交的實驗性改動。
-  防止版號改了但 HOTFIX_GUIDE 沒寫、或語法錯誤沒驗證就交付。
+  防止版號改了但 HOTFIX_GUIDE 沒寫、README 沒跟著改、或語法錯誤沒驗證就交付。
+  衛生改動不是升版。驗證指令是 python tests/run_all.py，而且要在 Windows 上過。
 ---
 
 # Chip Radar 版號升級 Protocol
@@ -17,6 +18,16 @@ Chip Radar 每個版本號升級都需要同步一系列動作。過去曾發生
 - 交付時 JS 語法還有 bug
 
 這個 skill 確保每次升版**檢查清單完整**。
+
+## 現況（蓋過下面的舊指令）
+
+下面 Step 3 以後的 `python3`、`grep -P`、`/tmp`、`/home/claude/chip-radar-v3` 是舊環境的例子，在 Willy 的 Windows 上不能跑，不要照抄。
+
+真的在改版號時，完成條件是：
+
+1. 在 Windows 執行 `python tests/run_all.py`，退出碼 0。
+2. README 開頭的「當前版本」改成這次要發的版號，並在版本歷程加一條。漏更新 README 是 v3.17.5 被抓包的原因。
+3. 沒有 Willy 的同意，不要改 `crawler.py` 裡的 `"version"`。這兩處和 README 目前對不齊，數字在 `缺點.md`。衛生改動、測試、文件，都不算升版。
 
 ## When to Use
 
