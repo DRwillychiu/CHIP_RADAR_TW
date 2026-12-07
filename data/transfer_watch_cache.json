@@ -2,30 +2,6 @@
  "about": "Fubon date-pinned branch pages (zgb0 e=f=date), only the cells of the transfer-watch Excel sheet (src/exports/transfer_watch.py). pages[bno][YYYYMMDD].rows[code]: amt = [buy, sell] thousand TWD, lots = [buy, sell]; null = stock not on that page. Never refetched.",
  "pages": {
   "585b": {
-   "20261022": {
-    "fetched_at": "2026-10-22T21:35:22+08:00",
-    "rows": {
-     "1605": null,
-     "2344": null,
-     "2492": null,
-     "3049": null,
-     "4919": null,
-     "5469": null,
-     "6116": null,
-     "6173": {
-      "amt": [
-       138,
-       943
-      ],
-      "lots": null,
-      "region": "sell"
-     },
-     "6191": null,
-     "6284": null,
-     "8110": null,
-     "8183": null
-    }
-   },
    "20261027": {
     "fetched_at": "2026-10-27T21:34:39+08:00",
     "rows": {
@@ -840,53 +816,43 @@
      "8110": null,
      "8183": null
     }
-   }
-  },
-  "984K": {
-   "20261022": {
-    "fetched_at": "2026-10-22T21:35:14+08:00",
+   },
+   "20261207": {
+    "fetched_at": "2026-12-07T21:44:03+08:00",
     "rows": {
      "1605": null,
      "2344": {
       "amt": [
-       4281,
-       81604
+       903,
+       223
       ],
-      "lots": [
-       27,
-       518
-      ],
-      "region": "sell"
+      "lots": null,
+      "region": "buy"
      },
-     "2492": {
+     "2492": null,
+     "3049": null,
+     "4919": {
       "amt": [
-       49893,
-       39441
+       4195,
+       0
       ],
       "lots": [
-       127,
-       105
+       40,
+       0
       ],
       "region": "buy"
      },
-     "3049": null,
-     "4919": null,
      "5469": null,
      "6116": null,
-     "6173": {
-      "amt": [
-       8163,
-       11254
-      ],
-      "lots": null,
-      "region": "sell"
-     },
+     "6173": null,
      "6191": null,
      "6284": null,
      "8110": null,
      "8183": null
     }
-   },
+   }
+  },
+  "984K": {
    "20261027": {
     "fetched_at": "2026-10-27T21:34:31+08:00",
     "rows": {
@@ -2306,53 +2272,46 @@
      "8110": null,
      "8183": null
     }
-   }
-  },
-  "989N": {
-   "20261022": {
-    "fetched_at": "2026-10-22T21:35:19+08:00",
+   },
+   "20261207": {
+    "fetched_at": "2026-12-07T21:43:53+08:00",
     "rows": {
-     "1605": null,
-     "2344": {
+     "1605": {
       "amt": [
-       15481,
-       4486
+       344,
+       24560
       ],
       "lots": [
-       99,
-       29
+       12,
+       863
       ],
-      "region": "buy"
+      "region": "sell"
      },
+     "2344": null,
      "2492": {
       "amt": [
-       28264,
-       11757
+       3081,
+       6215
       ],
       "lots": [
-       73,
-       31
+       13,
+       26
       ],
-      "region": "buy"
+      "region": "sell"
      },
      "3049": null,
      "4919": null,
      "5469": null,
      "6116": null,
-     "6173": {
-      "amt": [
-       4349,
-       7707
-      ],
-      "lots": null,
-      "region": "sell"
-     },
+     "6173": null,
      "6191": null,
      "6284": null,
      "8110": null,
      "8183": null
     }
-   },
+   }
+  },
+  "989N": {
    "20261027": {
     "fetched_at": "2026-10-27T21:34:35+08:00",
     "rows": {
@@ -3458,6 +3417,33 @@
       "lots": null,
       "region": "buy"
      },
+     "6191": null,
+     "6284": null,
+     "8110": null,
+     "8183": null
+    }
+   },
+   "20261207": {
+    "fetched_at": "2026-12-07T21:43:59+08:00",
+    "rows": {
+     "1605": null,
+     "2344": null,
+     "2492": null,
+     "3049": null,
+     "4919": {
+      "amt": [
+       5749,
+       1310
+      ],
+      "lots": [
+       55,
+       13
+      ],
+      "region": "buy"
+     },
+     "5469": null,
+     "6116": null,
+     "6173": null,
      "6191": null,
      "6284": null,
      "8110": null,
