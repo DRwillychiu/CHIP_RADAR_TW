@@ -2,33 +2,6 @@
  "about": "Fubon date-pinned branch pages (zgb0 e=f=date), only the cells of the transfer-watch Excel sheet (src/exports/transfer_watch.py). pages[bno][YYYYMMDD].rows[code]: amt = [buy, sell] thousand TWD, lots = [buy, sell]; null = stock not on that page. Never refetched.",
  "pages": {
   "585b": {
-   "20261027": {
-    "fetched_at": "2026-10-27T21:34:39+08:00",
-    "rows": {
-     "1605": null,
-     "2344": {
-      "amt": [
-       801,
-       3303
-      ],
-      "lots": [
-       5,
-       20
-      ],
-      "region": "sell"
-     },
-     "2492": null,
-     "3049": null,
-     "4919": null,
-     "5469": null,
-     "6116": null,
-     "6173": null,
-     "6191": null,
-     "6284": null,
-     "8110": null,
-     "8183": null
-    }
-   },
    "20261028": {
     "fetched_at": "2026-10-28T21:36:18+08:00",
     "rows": {
@@ -850,34 +823,35 @@
      "8110": null,
      "8183": null
     }
-   }
-  },
-  "984K": {
-   "20261027": {
-    "fetched_at": "2026-10-27T21:34:31+08:00",
+   },
+   "20261208": {
+    "fetched_at": "2026-12-08T21:45:58+08:00",
     "rows": {
      "1605": null,
      "2344": {
       "amt": [
-       11957,
-       7144
+       1914,
+       144
       ],
       "lots": [
-       74,
-       45
+       17,
+       1
       ],
       "region": "buy"
      },
-     "2492": {
+     "2492": null,
+     "3049": null,
+     "4919": {
       "amt": [
-       6855,
-       8395
+       625,
+       3150
       ],
-      "lots": null,
+      "lots": [
+       6,
+       30
+      ],
       "region": "sell"
      },
-     "3049": null,
-     "4919": null,
      "5469": null,
      "6116": null,
      "6173": null,
@@ -886,7 +860,9 @@
      "8110": null,
      "8183": null
     }
-   },
+   }
+  },
+  "984K": {
    "20261028": {
     "fetched_at": "2026-10-28T21:36:10+08:00",
     "rows": {
@@ -2309,60 +2285,53 @@
      "8110": null,
      "8183": null
     }
-   }
-  },
-  "989N": {
-   "20261027": {
-    "fetched_at": "2026-10-27T21:34:35+08:00",
+   },
+   "20261208": {
+    "fetched_at": "2026-12-08T21:45:50+08:00",
     "rows": {
-     "1605": null,
-     "2344": {
-      "amt": [
-       3190,
-       12710
-      ],
+     "1605": {
+      "amt": null,
       "lots": [
-       20,
-       79
+       32,
+       47
       ],
       "region": "sell"
      },
-     "2492": {
+     "2344": {
       "amt": [
-       9011,
-       6134
+       5071,
+       3981
       ],
-      "lots": null,
+      "lots": [
+       45,
+       36
+      ],
       "region": "buy"
      },
+     "2492": null,
      "3049": null,
-     "4919": {
+     "4919": null,
+     "5469": {
       "amt": [
-       3009,
-       161
+       12208,
+       137
       ],
       "lots": [
-       22,
-       1
+       178,
+       2
       ],
       "region": "buy"
      },
-     "5469": null,
-     "6116": {
-      "amt": null,
-      "lots": [
-       31,
-       0
-      ],
-      "region": "buy"
-     },
+     "6116": null,
      "6173": null,
      "6191": null,
      "6284": null,
      "8110": null,
      "8183": null
     }
-   },
+   }
+  },
+  "989N": {
    "20261028": {
     "fetched_at": "2026-10-28T21:36:15+08:00",
     "rows": {
@@ -3442,6 +3411,60 @@
       "region": "buy"
      },
      "5469": null,
+     "6116": null,
+     "6173": null,
+     "6191": null,
+     "6284": null,
+     "8110": null,
+     "8183": null
+    }
+   },
+   "20261208": {
+    "fetched_at": "2026-12-08T21:45:54+08:00",
+    "rows": {
+     "1605": {
+      "amt": [
+       1652,
+       117
+      ],
+      "lots": [
+       57,
+       4
+      ],
+      "region": "buy"
+     },
+     "2344": {
+      "amt": [
+       17887,
+       15673
+      ],
+      "lots": [
+       160,
+       142
+      ],
+      "region": "buy"
+     },
+     "2492": {
+      "amt": [
+       4000,
+       1931
+      ],
+      "lots": null,
+      "region": "buy"
+     },
+     "3049": null,
+     "4919": null,
+     "5469": {
+      "amt": [
+       215,
+       2132
+      ],
+      "lots": [
+       3,
+       30
+      ],
+      "region": "sell"
+     },
      "6116": null,
      "6173": null,
      "6191": null,

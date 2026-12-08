@@ -152,7 +152,7 @@
    "ex_date": "20261210",
    "name": "元大台灣價值高息",
    "type": "息",
-   "cash_dividend": null,
+   "cash_dividend": 0.06,
    "stock_dividend_pct": 0.0
   },
   "00943": {
@@ -302,6 +302,13 @@
    "cash_dividend": 1.9,
    "stock_dividend_pct": 0.0
   },
+  "1727": {
+   "ex_date": "20261222",
+   "name": "中華化",
+   "type": "權",
+   "cash_dividend": 0.0,
+   "stock_dividend_pct": 0.0
+  },
   "1817": {
    "ex_date": "20261221",
    "name": "凱撒衛",
@@ -323,13 +330,6 @@
    "cash_dividend": 7.000001,
    "stock_dividend_pct": 0.0
   },
-  "2345": {
-   "ex_date": "20261204",
-   "name": "智邦",
-   "type": "權",
-   "cash_dividend": 0.0,
-   "stock_dividend_pct": 0.0
-  },
   "2646": {
    "ex_date": "20261207",
    "name": "星宇航空",
@@ -344,18 +344,18 @@
    "cash_dividend": 3.5,
    "stock_dividend_pct": 0.0
   },
-  "3701": {
-   "ex_date": "20261204",
-   "name": "大眾控",
-   "type": "息",
-   "cash_dividend": 0.199892,
-   "stock_dividend_pct": 0.0
-  },
   "4414": {
    "ex_date": "20261208",
    "name": "如興",
    "type": "息",
    "cash_dividend": 0.00915,
+   "stock_dividend_pct": 0.0
+  },
+  "4562": {
+   "ex_date": "20261222",
+   "name": "穎漢",
+   "type": "權",
+   "cash_dividend": 0.0,
    "stock_dividend_pct": 0.0
   },
   "4912": {
@@ -393,18 +393,18 @@
    "cash_dividend": 0.0,
    "stock_dividend_pct": 0.0
   },
+  "6924": {
+   "ex_date": "20261222",
+   "name": "榮惠-KY創",
+   "type": "權",
+   "cash_dividend": 0.0,
+   "stock_dividend_pct": 0.0
+  },
   "6994": {
    "ex_date": "20261211",
    "name": "富威電力",
    "type": "息",
    "cash_dividend": 0.6067,
-   "stock_dividend_pct": 0.0
-  },
-  "7780": {
-   "ex_date": "20261204",
-   "name": "大研生醫*",
-   "type": "息",
-   "cash_dividend": 0.141372,
    "stock_dividend_pct": 0.0
   },
   "8070": {
@@ -489,28 +489,20 @@
   "20261230": [
    "1707"
   ],
+  "20261222": [
+   "1727",
+   "4562",
+   "6924"
+  ],
   "20261211": [
    "2236",
    "6994"
-  ],
-  "20261204": [
-   "2345",
-   "3701",
-   "7780"
   ],
   "20261207": [
    "2646"
   ]
  },
  "upcoming_30d": [
-  {
-   "code": "2646",
-   "ex_date": "20261207",
-   "name": "星宇航空",
-   "type": "權",
-   "cash_dividend": 0.0,
-   "stock_dividend_pct": 0.0
-  },
   {
    "code": "00400A",
    "ex_date": "20261208",
@@ -548,7 +540,7 @@
    "ex_date": "20261210",
    "name": "元大台灣價值高息",
    "type": "息",
-   "cash_dividend": null,
+   "cash_dividend": 0.06,
    "stock_dividend_pct": 0.0
   },
   {
@@ -936,6 +928,30 @@
    "stock_dividend_pct": 0.0
   },
   {
+   "code": "1727",
+   "ex_date": "20261222",
+   "name": "中華化",
+   "type": "權",
+   "cash_dividend": 0.0,
+   "stock_dividend_pct": 0.0
+  },
+  {
+   "code": "4562",
+   "ex_date": "20261222",
+   "name": "穎漢",
+   "type": "權",
+   "cash_dividend": 0.0,
+   "stock_dividend_pct": 0.0
+  },
+  {
+   "code": "6924",
+   "ex_date": "20261222",
+   "name": "榮惠-KY創",
+   "type": "權",
+   "cash_dividend": 0.0,
+   "stock_dividend_pct": 0.0
+  },
+  {
    "code": "00907",
    "ex_date": "20261223",
    "name": "永豐優息存股",
@@ -952,6 +968,6 @@
    "stock_dividend_pct": 0.0
   }
  ],
- "fetched_at": "2026-12-07T21:45:21.747947+08:00",
+ "fetched_at": "2026-12-08T21:47:47.699786+08:00",
  "source": "https://www.twse.com.tw/exchangeReport/TWT48U?response=json"
 }
