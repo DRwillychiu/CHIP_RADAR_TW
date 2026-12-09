@@ -1,5 +1,5 @@
 {
- "count": 59,
+ "count": 61,
  "by_code": {
   "00400A": {
    "ex_date": "20261208",
@@ -117,7 +117,7 @@
    "ex_date": "20261216",
    "name": "兆豐龍頭等權重",
    "type": "息",
-   "cash_dividend": null,
+   "cash_dividend": 0.8,
    "stock_dividend_pct": 0.0
   },
   "00926": {
@@ -159,7 +159,7 @@
    "ex_date": "20261216",
    "name": "兆豐電子高息等權",
    "type": "息",
-   "cash_dividend": null,
+   "cash_dividend": 0.22,
    "stock_dividend_pct": 0.0
   },
   "00944": {
@@ -330,11 +330,18 @@
    "cash_dividend": 7.000001,
    "stock_dividend_pct": 0.0
   },
-  "2646": {
-   "ex_date": "20261207",
-   "name": "星宇航空",
-   "type": "權",
-   "cash_dividend": 0.0,
+  "2474": {
+   "ex_date": "20261223",
+   "name": "可成",
+   "type": "息",
+   "cash_dividend": 3.321435,
+   "stock_dividend_pct": 0.0
+  },
+  "2753": {
+   "ex_date": "20261223",
+   "name": "八方雲集",
+   "type": "息",
+   "cash_dividend": 4.95238,
    "stock_dividend_pct": 0.0
   },
   "3040": {
@@ -370,6 +377,13 @@
    "name": "桂盟",
    "type": "息",
    "cash_dividend": 1.247762,
+   "stock_dividend_pct": 0.0
+  },
+  "5434": {
+   "ex_date": "20261223",
+   "name": "崇越",
+   "type": "權",
+   "cash_dividend": 0.0,
    "stock_dividend_pct": 0.0
   },
   "6277": {
@@ -474,7 +488,10 @@
    "00918"
   ],
   "20261223": [
-   "00907"
+   "00907",
+   "2474",
+   "2753",
+   "5434"
   ],
   "20261215": [
    "00936",
@@ -497,44 +514,9 @@
   "20261211": [
    "2236",
    "6994"
-  ],
-  "20261207": [
-   "2646"
   ]
  },
  "upcoming_30d": [
-  {
-   "code": "00400A",
-   "ex_date": "20261208",
-   "name": "主動國泰動能高息",
-   "type": "息",
-   "cash_dividend": 0.06,
-   "stock_dividend_pct": 0.0
-  },
-  {
-   "code": "4414",
-   "ex_date": "20261208",
-   "name": "如興",
-   "type": "息",
-   "cash_dividend": 0.00915,
-   "stock_dividend_pct": 0.0
-  },
-  {
-   "code": "4912",
-   "ex_date": "20261208",
-   "name": "聯德控股-KY",
-   "type": "息",
-   "cash_dividend": 1.0,
-   "stock_dividend_pct": 0.0
-  },
-  {
-   "code": "6277",
-   "ex_date": "20261208",
-   "name": "宏正",
-   "type": "息",
-   "cash_dividend": 2.3,
-   "stock_dividend_pct": 0.0
-  },
   {
    "code": "00940",
    "ex_date": "20261210",
@@ -668,7 +650,7 @@
    "ex_date": "20261216",
    "name": "兆豐龍頭等權重",
    "type": "息",
-   "cash_dividend": null,
+   "cash_dividend": 0.8,
    "stock_dividend_pct": 0.0
   },
   {
@@ -692,7 +674,7 @@
    "ex_date": "20261216",
    "name": "兆豐電子高息等權",
    "type": "息",
-   "cash_dividend": null,
+   "cash_dividend": 0.22,
    "stock_dividend_pct": 0.0
   },
   {
@@ -960,6 +942,30 @@
    "stock_dividend_pct": 0.0
   },
   {
+   "code": "2474",
+   "ex_date": "20261223",
+   "name": "可成",
+   "type": "息",
+   "cash_dividend": 3.321435,
+   "stock_dividend_pct": 0.0
+  },
+  {
+   "code": "2753",
+   "ex_date": "20261223",
+   "name": "八方雲集",
+   "type": "息",
+   "cash_dividend": 4.95238,
+   "stock_dividend_pct": 0.0
+  },
+  {
+   "code": "5434",
+   "ex_date": "20261223",
+   "name": "崇越",
+   "type": "權",
+   "cash_dividend": 0.0,
+   "stock_dividend_pct": 0.0
+  },
+  {
    "code": "1707",
    "ex_date": "20261230",
    "name": "葡萄王",
@@ -968,6 +974,6 @@
    "stock_dividend_pct": 0.0
   }
  ],
- "fetched_at": "2026-12-08T21:47:47.699786+08:00",
+ "fetched_at": "2026-12-09T21:50:24.413795+08:00",
  "source": "https://www.twse.com.tw/exchangeReport/TWT48U?response=json"
 }

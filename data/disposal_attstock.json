@@ -1,19 +1,21 @@
 {
-  "fetched_at": "2026-12-08T22:56:41+08:00",
+  "fetched_at": "2026-12-09T21:51:15+08:00",
   "source": "attstock.tw/api/stocks/risk + /api/stocks/disposal",
-  "total_risk_count": 184,
-  "total_disposal_rows": 17,
-  "count_in_disposal": 14,
-  "count_pending_1d": 5,
+  "total_risk_count": 181,
+  "total_disposal_rows": 20,
+  "count_in_disposal": 16,
+  "count_pending_1d": 2,
   "codes_in_disposal": [
     "2313",
     "2485",
     "3441",
+    "3529",
     "3653",
     "3691",
+    "4577",
     "6213",
-    "6225",
     "6272",
+    "6690",
     "6870",
     "6908",
     "7717",
@@ -23,19 +25,9 @@
   ],
   "codes_pending_1d": [
     "3491",
-    "5490",
-    "6245",
-    "6590",
-    "6865"
+    "8155"
   ],
   "sample": [
-    {
-      "code": "6225",
-      "name": "天瀚",
-      "status": "in_disposal",
-      "start": "2026-12-02",
-      "end": "2026-12-08"
-    },
     {
       "code": "3653",
       "name": "健策",
@@ -114,10 +106,31 @@
       "end": "2026-12-14"
     },
     {
+      "code": "3529",
+      "name": "力旺",
+      "status": "in_disposal",
+      "start": "2026-12-09",
+      "end": "2026-12-15"
+    },
+    {
+      "code": "6690",
+      "name": "安碁資訊",
+      "status": "in_disposal",
+      "start": "2026-12-09",
+      "end": "2026-12-15"
+    },
+    {
       "code": "3441",
       "name": "聯一光",
       "status": "in_disposal",
       "start": "2026-12-07",
+      "end": "2026-12-15"
+    },
+    {
+      "code": "4577",
+      "name": "達航科技",
+      "status": "in_disposal",
+      "start": "2026-12-09",
       "end": "2026-12-15"
     },
     {
@@ -135,29 +148,8 @@
       "days_to_disposal": 1
     },
     {
-      "code": "6245",
-      "name": "立端",
-      "type": "2分盤",
-      "status": "pending_1d",
-      "days_to_disposal": 1
-    },
-    {
-      "code": "5490",
-      "name": "同亨",
-      "type": "2分盤",
-      "status": "pending_1d",
-      "days_to_disposal": 1
-    },
-    {
-      "code": "6590",
-      "name": "普鴻",
-      "type": "2分盤",
-      "status": "pending_1d",
-      "days_to_disposal": 1
-    },
-    {
-      "code": "6865",
-      "name": "偉康科技",
+      "code": "8155",
+      "name": "博智",
       "type": "2分盤",
       "status": "pending_1d",
       "days_to_disposal": 1
