@@ -1,5 +1,7 @@
 # 🚀 Claude 新對話接手 1-Pager
 
+> **2026-12-07**：下面的版號、行數、測試數已過期，不要照它開工。代理契約在根目錄 `AGENTS.md`（與 `CLAUDE.md` 逐字相同）。完成條件是 `python tests/run_all.py` 退出碼 0，而且 GitHub Actions「0. Tests」的 windows-latest 是綠的。已知缺口在 `缺點.md`。
+
 > 任何 Claude 新對話接手此專案,先讀完這份 (5 分鐘) → 不必重讀全 history。
 
 ## 系統現況 (2026-06-27, v3.71.12)

@@ -2,7 +2,7 @@
 
 入庫的維運腳本。歷史上這類腳本住在 Desktop（個人化路徑），v3.49.0 (運1) 移進此目錄以受 git 管控。
 
-## 📋 28 scripts 分類索引 (v3.71.9, flat structure)
+## 📋 scripts 分類索引 (flat structure)
 
 > 為避免 break workflow yml path + internal subprocess reference, 保持 flat. 命名前綴規範分類用途.
 
@@ -44,6 +44,7 @@
 - `inspect_section_a_618.py` — 一次性 debug
 
 ### 🛠️ Tools
+- `check_guardrails.py` — 秘密檔、Windows 全套測試、AGENTS.md 與 CLAUDE.md 是否仍一致。`python scripts/check_guardrails.py`，失敗退出碼 1
 - `check_ps1_syntax.ps1` — PowerShell script syntax validator (memory: M4)
 - `trigger_chip_radar.ps1` — 本機手動觸發 GitHub Actions (見下節說明)
 
