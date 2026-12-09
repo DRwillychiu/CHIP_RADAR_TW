@@ -34,3 +34,8 @@ Windows 也可以在專案根目錄執行 `verify.cmd`，它做的就是第 1 �
 ## 不要拿來當現況的舊檔
 
 `docs/CONTINUATION_GUIDE.md`、`docs/memory.md`、`docs/ONBOARDING.md` 裡的版號與路徑已經過期。以本檔和 `python tests/run_all.py` 為準。已知缺口寫在 `缺點.md`。
+
+## 共用規則（所有 AI 同一套）
+
+- 全域規則只有一份，正本是 ops-state 的 `kit/01_全域_CLAUDE.md`（https://github.com/DRwillychiu/ops-state/blob/main/kit/01_全域_CLAUDE.md）。Claude Code、Codex、Gemini 在筆電分別讀 `~/.claude/CLAUDE.md`、`~/.codex/AGENTS.md`、`~/.gemini/GEMINI.md`，內容同源。
+- 本檔只寫這個 repo 專屬的完成條件與禁區，不複製全域規則。兩邊衝突時，採較嚴格的一條。
