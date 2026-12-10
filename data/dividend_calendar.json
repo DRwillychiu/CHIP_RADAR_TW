@@ -1,18 +1,11 @@
 {
- "count": 61,
+ "count": 58,
  "by_code": {
-  "00400A": {
-   "ex_date": "20261208",
-   "name": "主動國泰動能高息",
-   "type": "息",
-   "cash_dividend": 0.06,
-   "stock_dividend_pct": 0.0
-  },
   "00401A": {
    "ex_date": "20261214",
    "name": "主動摩根台灣鑫收",
    "type": "息",
-   "cash_dividend": null,
+   "cash_dividend": 0.133,
    "stock_dividend_pct": 0.0
   },
   "00404A": {
@@ -351,25 +344,11 @@
    "cash_dividend": 3.5,
    "stock_dividend_pct": 0.0
   },
-  "4414": {
-   "ex_date": "20261208",
-   "name": "如興",
-   "type": "息",
-   "cash_dividend": 0.00915,
-   "stock_dividend_pct": 0.0
-  },
   "4562": {
    "ex_date": "20261222",
    "name": "穎漢",
    "type": "權",
    "cash_dividend": 0.0,
-   "stock_dividend_pct": 0.0
-  },
-  "4912": {
-   "ex_date": "20261208",
-   "name": "聯德控股-KY",
-   "type": "息",
-   "cash_dividend": 1.0,
    "stock_dividend_pct": 0.0
   },
   "5306": {
@@ -384,13 +363,6 @@
    "name": "崇越",
    "type": "權",
    "cash_dividend": 0.0,
-   "stock_dividend_pct": 0.0
-  },
-  "6277": {
-   "ex_date": "20261208",
-   "name": "宏正",
-   "type": "息",
-   "cash_dividend": 2.3,
    "stock_dividend_pct": 0.0
   },
   "6438": {
@@ -421,6 +393,13 @@
    "cash_dividend": 0.6067,
    "stock_dividend_pct": 0.0
   },
+  "7631": {
+   "ex_date": "20261230",
+   "name": "聚賢研發-創",
+   "type": "息",
+   "cash_dividend": 1.986552,
+   "stock_dividend_pct": 0.0
+  },
   "8070": {
    "ex_date": "20261217",
    "name": "長華*",
@@ -430,12 +409,6 @@
   }
  },
  "by_date": {
-  "20261208": [
-   "00400A",
-   "4414",
-   "4912",
-   "6277"
-  ],
   "20261214": [
    "00401A"
   ],
@@ -504,7 +477,8 @@
    "6657"
   ],
   "20261230": [
-   "1707"
+   "1707",
+   "7631"
   ],
   "20261222": [
    "1727",
@@ -570,7 +544,7 @@
    "ex_date": "20261214",
    "name": "主動摩根台灣鑫收",
    "type": "息",
-   "cash_dividend": null,
+   "cash_dividend": 0.133,
    "stock_dividend_pct": 0.0
   },
   {
@@ -972,8 +946,16 @@
    "type": "息",
    "cash_dividend": 1.9,
    "stock_dividend_pct": 0.0
+  },
+  {
+   "code": "7631",
+   "ex_date": "20261230",
+   "name": "聚賢研發-創",
+   "type": "息",
+   "cash_dividend": 1.986552,
+   "stock_dividend_pct": 0.0
   }
  ],
- "fetched_at": "2026-12-09T21:50:24.413795+08:00",
+ "fetched_at": "2026-12-10T22:56:28.765509+08:00",
  "source": "https://www.twse.com.tw/exchangeReport/TWT48U?response=json"
 }
