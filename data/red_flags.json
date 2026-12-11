@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T21:37:00.197607+08:00",
+  "generated_at": "2026-12-11T22:52:51.212687+08:00",
   "trade_date": "20261211",
   "pump_suspicion": [],
   "wash_trade": [
@@ -516,81 +516,6 @@
   ],
   "distribution": [
     {
-      "stock_code": "2374",
-      "stock_name": "佳能",
-      "branch_code": "9216",
-      "branch_name": "凱基-信義",
-      "master": "林滄海",
-      "sell_lot": 150,
-      "sell_amt_wan": 812,
-      "avg_30d_sell_lot": 30.0,
-      "sell_vs_avg_x": 5.0,
-      "recent_5d_limit_up_count": 21,
-      "rule": "C_distribution",
-      "severity": "medium",
-      "reasoning": "當日賣 150 張 (30 天均 30 張 × 5.0) + 近 5 天漲停 21 次"
-    },
-    {
-      "stock_code": "3105",
-      "stock_name": "穩懋",
-      "branch_code": "9B2n",
-      "branch_name": "台新-西松",
-      "master": "巨人傑",
-      "sell_lot": 542,
-      "sell_amt_wan": 27607,
-      "avg_30d_sell_lot": 99.5,
-      "sell_vs_avg_x": 5.4,
-      "recent_5d_limit_up_count": 98,
-      "rule": "C_distribution",
-      "severity": "medium",
-      "reasoning": "當日賣 542 張 (30 天均 100 張 × 5.4) + 近 5 天漲停 98 次"
-    },
-    {
-      "stock_code": "5475",
-      "stock_name": "德宏",
-      "branch_code": "9647",
-      "branch_name": "富邦-新竹",
-      "master": "竹科主力分點",
-      "sell_lot": 115,
-      "sell_amt_wan": 1760,
-      "avg_30d_sell_lot": 23.0,
-      "sell_vs_avg_x": 5.0,
-      "recent_5d_limit_up_count": 16,
-      "rule": "C_distribution",
-      "severity": "medium",
-      "reasoning": "當日賣 115 張 (30 天均 23 張 × 5.0) + 近 5 天漲停 16 次"
-    },
-    {
-      "stock_code": "7765",
-      "stock_name": "中華資安",
-      "branch_code": "913Y",
-      "branch_name": "群益金鼎-館前",
-      "master": "江士勳",
-      "sell_lot": 188,
-      "sell_amt_wan": 7836,
-      "avg_30d_sell_lot": 22.7,
-      "sell_vs_avg_x": 8.3,
-      "recent_5d_limit_up_count": 27,
-      "rule": "C_distribution",
-      "severity": "medium",
-      "reasoning": "當日賣 188 張 (30 天均 23 張 × 8.3) + 近 5 天漲停 27 次"
-    },
-    {
-      "stock_code": "2359",
-      "stock_name": "所羅門",
-      "branch_code": "9692",
-      "branch_name": "富邦-嘉義",
-      "master": "嘉義幫",
-      "sell_lot": 214,
-      "sell_amt_wan": 2166,
-      "avg_30d_sell_lot": 20.0,
-      "sell_vs_avg_x": 10.7,
-      "recent_5d_limit_up_count": 9,
-      "rule": "C_distribution",
-      "severity": "high",
-      "reasoning": "當日賣 214 張 (30 天均 20 張 × 10.7) + 近 5 天漲停 9 次"
-    },
-    {
       "stock_code": "2345",
       "stock_name": "智邦",
       "branch_code": "5380",
@@ -598,34 +523,19 @@
       "master": "兩年確認分點(第一金)",
       "sell_lot": 140,
       "sell_amt_wan": 21773,
-      "avg_30d_sell_lot": 11.9,
-      "sell_vs_avg_x": 11.8,
+      "avg_30d_sell_lot": 24.9,
+      "sell_vs_avg_x": 5.6,
       "recent_5d_limit_up_count": 84,
       "rule": "C_distribution",
-      "severity": "high",
-      "reasoning": "當日賣 140 張 (30 天均 12 張 × 11.8) + 近 5 天漲停 84 次"
-    },
-    {
-      "stock_code": "3491",
-      "stock_name": "昇達科",
-      "branch_code": "8960",
-      "branch_name": "香港上海匯豐",
-      "master": "匯豐 HSBC",
-      "sell_lot": 55,
-      "sell_amt_wan": 7810,
-      "avg_30d_sell_lot": 9.0,
-      "sell_vs_avg_x": 6.1,
-      "recent_5d_limit_up_count": 66,
-      "rule": "C_distribution",
       "severity": "medium",
-      "reasoning": "當日賣 55 張 (30 天均 9 張 × 6.1) + 近 5 天漲停 66 次"
+      "reasoning": "當日賣 140 張 (30 天均 25 張 × 5.6) + 近 5 天漲停 84 次"
     }
   ],
   "summary": {
     "pump_count": 0,
     "wash_count": 30,
-    "distribution_count": 7,
-    "total": 37
+    "distribution_count": 1,
+    "total": 31
   },
   "disclaimer": "本模組僅標嫌疑 flag, 非定罪. 結果不代表實際違法行為 (合法策略也可能觸發). 任何後續行動由用戶自負."
 }
