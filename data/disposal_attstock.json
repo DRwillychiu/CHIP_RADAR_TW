@@ -1,14 +1,13 @@
 {
-  "fetched_at": "2026-12-11T16:16:52+08:00",
+  "fetched_at": "2026-12-11T21:40:52+08:00",
   "source": "attstock.tw/api/stocks/risk + /api/stocks/disposal",
-  "total_risk_count": 183,
-  "total_disposal_rows": 15,
-  "count_in_disposal": 15,
-  "count_pending_1d": 0,
+  "total_risk_count": 186,
+  "total_disposal_rows": 16,
+  "count_in_disposal": 14,
+  "count_pending_1d": 3,
   "codes_in_disposal": [
     "2485",
     "3441",
-    "3529",
     "4577",
     "5490",
     "6213",
@@ -22,7 +21,11 @@
     "8466",
     "8996"
   ],
-  "codes_pending_1d": [],
+  "codes_pending_1d": [
+    "1591",
+    "1799",
+    "4174"
+  ],
   "sample": [
     {
       "code": "8996",
@@ -60,22 +63,8 @@
       "end": "2026-12-14"
     },
     {
-      "code": "3529",
-      "name": "力旺",
-      "status": "in_disposal",
-      "start": "2026-12-09",
-      "end": "2026-12-15"
-    },
-    {
       "code": "6690",
       "name": "安碁資訊",
-      "status": "in_disposal",
-      "start": "2026-12-09",
-      "end": "2026-12-15"
-    },
-    {
-      "code": "4577",
-      "name": "達航科技",
       "status": "in_disposal",
       "start": "2026-12-09",
       "end": "2026-12-15"
@@ -85,6 +74,13 @@
       "name": "聯一光",
       "status": "in_disposal",
       "start": "2026-12-07",
+      "end": "2026-12-15"
+    },
+    {
+      "code": "4577",
+      "name": "達航科技",
+      "status": "in_disposal",
+      "start": "2026-12-09",
       "end": "2026-12-15"
     },
     {
@@ -128,6 +124,27 @@
       "status": "in_disposal",
       "start": "2026-12-10",
       "end": "2026-12-18"
+    },
+    {
+      "code": "4174",
+      "name": "浩鼎",
+      "type": "2分盤",
+      "status": "pending_1d",
+      "days_to_disposal": 1
+    },
+    {
+      "code": "1799",
+      "name": "易威",
+      "type": "2分盤",
+      "status": "pending_1d",
+      "days_to_disposal": 1
+    },
+    {
+      "code": "1591",
+      "name": "駿吉-KY",
+      "type": "2分盤",
+      "status": "pending_1d",
+      "days_to_disposal": 1
     }
   ]
 }
