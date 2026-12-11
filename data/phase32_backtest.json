@@ -2,19 +2,19 @@
   "summary": {
     "baseline": {
       "n": 931,
-      "hits": 389,
-      "hit_rate": 0.4178302900107411,
-      "mean_change": -0.8328356605800221,
-      "median_change": -0.62,
+      "hits": 376,
+      "hit_rate": 0.4038668098818475,
+      "mean_change": -0.9648227712137494,
+      "median_change": -0.77,
       "days": 59,
       "desc": "全部共識股 (對照)"
     },
     "e_anomaly_only": {
       "n": 921,
-      "hits": 385,
-      "hit_rate": 0.4180238870792617,
-      "mean_change": -0.82813246471227,
-      "median_change": -0.62,
+      "hits": 372,
+      "hit_rate": 0.40390879478827363,
+      "mean_change": -0.9615526601520095,
+      "median_change": -0.77,
       "days": 59,
       "desc": "共識 ∩ ≥1 master 異常 (vol_spike OR new_stocks)"
     },
@@ -29,19 +29,19 @@
     },
     "e_new_stocks_only": {
       "n": 921,
-      "hits": 385,
-      "hit_rate": 0.4180238870792617,
-      "mean_change": -0.82813246471227,
-      "median_change": -0.62,
+      "hits": 372,
+      "hit_rate": 0.40390879478827363,
+      "mean_change": -0.9615526601520095,
+      "median_change": -0.77,
       "days": 59,
       "desc": "共識 ∩ ≥1 master new_stocks"
     },
     "e_anomaly_q5_bull": {
       "n": 377,
-      "hits": 174,
-      "hit_rate": 0.46153846153846156,
-      "mean_change": -0.5738196286472147,
-      "median_change": -0.33,
+      "hits": 161,
+      "hit_rate": 0.4270557029177719,
+      "mean_change": -0.899761273209549,
+      "median_change": -0.77,
       "days": 26,
       "desc": "共識 ∩ Q5 偏多 ∩ ≥1 master 異常 (3 訊號)"
     },
@@ -56,10 +56,10 @@
     },
     "q5_bull_only": {
       "n": 381,
-      "hits": 177,
-      "hit_rate": 0.4645669291338583,
-      "mean_change": -0.5558792650918633,
-      "median_change": -0.31,
+      "hits": 164,
+      "hit_rate": 0.4304461942257218,
+      "mean_change": -0.8783989501312335,
+      "median_change": -0.68,
       "days": 26,
       "desc": "共識 ∩ Q5 偏多 (Phase 3.1 對比)"
     }
@@ -656,10 +656,10 @@
       "q5": "偏多",
       "vol_spike_masters": 0,
       "new_stocks_masters": 6,
-      "e_hits": 14
+      "e_hits": 1
     }
   ],
-  "updated_at": "2026-12-11T07:36:07.365878",
+  "updated_at": "2026-12-11T08:18:07.182677",
   "window_days": 59,
   "thresholds": {
     "anomaly_sigma": 2.0,
