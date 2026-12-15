@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T19:20:02.910040+08:00",
+  "generated_at": "2026-12-15T21:56:58.387101+08:00",
   "trade_date": "20261215",
   "pump_suspicion": [
     {
@@ -545,58 +545,12 @@
       "reasoning": "8847 買 235 張 vs 9300 賣 180 張 (匹配 77%)"
     }
   ],
-  "distribution": [
-    {
-      "stock_code": "3044",
-      "stock_name": "健鼎",
-      "branch_code": "9A8F",
-      "branch_name": "永豐金-敦南",
-      "master": "布哥/n_nchang",
-      "sell_lot": 50,
-      "sell_amt_wan": 2342,
-      "avg_30d_sell_lot": 9.7,
-      "sell_vs_avg_x": 5.2,
-      "recent_5d_limit_up_count": 60,
-      "rule": "C_distribution",
-      "severity": "medium",
-      "reasoning": "當日賣 50 張 (30 天均 10 張 × 5.2) + 近 5 天漲停 60 次"
-    },
-    {
-      "stock_code": "6416",
-      "stock_name": "瑞祺電通",
-      "branch_code": "9647",
-      "branch_name": "富邦-新竹",
-      "master": "竹科主力分點",
-      "sell_lot": 107,
-      "sell_amt_wan": 1536,
-      "avg_30d_sell_lot": 19.0,
-      "sell_vs_avg_x": 5.6,
-      "recent_5d_limit_up_count": 10,
-      "rule": "C_distribution",
-      "severity": "medium",
-      "reasoning": "當日賣 107 張 (30 天均 19 張 × 5.6) + 近 5 天漲停 10 次"
-    },
-    {
-      "stock_code": "7765",
-      "stock_name": "中華資安",
-      "branch_code": "8564",
-      "branch_name": "新光-台南",
-      "master": "全村希望資本_村長",
-      "sell_lot": 58,
-      "sell_amt_wan": 2804,
-      "avg_30d_sell_lot": 11.0,
-      "sell_vs_avg_x": 5.3,
-      "recent_5d_limit_up_count": 44,
-      "rule": "C_distribution",
-      "severity": "medium",
-      "reasoning": "當日賣 58 張 (30 天均 11 張 × 5.3) + 近 5 天漲停 44 次"
-    }
-  ],
+  "distribution": [],
   "summary": {
     "pump_count": 2,
     "wash_count": 30,
-    "distribution_count": 3,
-    "total": 35
+    "distribution_count": 0,
+    "total": 32
   },
   "disclaimer": "本模組僅標嫌疑 flag, 非定罪. 結果不代表實際違法行為 (合法策略也可能觸發). 任何後續行動由用戶自負."
 }
