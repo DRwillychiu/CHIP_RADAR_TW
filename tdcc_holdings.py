@@ -6,7 +6,7 @@ Module: tdcc_holdings.py  (v3.37.0)
 集保結算所 (TDCC) 股權分散表 — 大戶/散戶持股結構追蹤
 
 資料源 (已實證):
-  URL: https://smart.tdcc.com.tw/opendata/getOD.ashx?id=1-5
+  URL: https://opendata.tdcc.com.tw/getOD.ashx?id=1-5  (data.gov.tw 登記址; 舊 smart.tdcc.com.tw 備援)
   格式: CSV (UTF-8 BOM), 6 欄: 資料日期, 證券代號, 持股分級, 人數, 股數, 占集保庫存數比例%
   Size: ~2.3MB (全市場每檔 17 列 × ~2000 檔)
   更新: 每週六上午 (公布上週五資料)
@@ -54,7 +54,15 @@ import requests
 
 TW_TZ = timezone(timedelta(hours=8))
 
-TDCC_CSV_URL = "https://smart.tdcc.com.tw/opendata/getOD.ashx?id=1-5"
+# 2026-12-15: 11/14 起 GitHub runner 連 smart.tdcc.com.tw 都是 connect 逾時 + [Errno 101],
+# 跟台北幾點跑無關 (10/31 19:27 台北還抓得到). data.gov.tw 登記的官方下載址是
+# opendata.tdcc.com.tw (同一份 CSV, 同 6 欄), 海外連得到. 先試它, 舊網址留作備援.
+TDCC_CSV_URLS = (
+    "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5",
+    "https://smart.tdcc.com.tw/opendata/getOD.ashx?id=1-5",
+)
+TDCC_CSV_URL = TDCC_CSV_URLS[0]
+TDCC_CSV_HEADER = "資料日期,證券代號,持股分級,人數,股數,占集保庫存數比例%"
 
 # 大戶 / 散戶 / 中戶分級
 BIG_HOLDER_LEVELS = {12, 13, 14, 15}    # ≥400,001 股 = ≥400 張
@@ -65,6 +73,7 @@ MID_HOLDER_LEVELS = {9, 10, 11}          # 50,001-400,000 股 = 50-400 張
 # 抓取設定
 MAX_CSV_SIZE_MB = 50          # safe guard, TDCC 實際 ~2.3MB
 TIMEOUT_SECONDS = 60
+CONNECT_TIMEOUT_SECONDS = 15   # 連不上的主機快點換下一個, 不要每次卡 60 秒
 MAX_RETRIES = 3
 
 
@@ -84,7 +93,8 @@ def fetch_tdcc_csv(url: str = TDCC_CSV_URL,
     max_bytes = max_size_mb * 1024 * 1024
     for attempt in range(MAX_RETRIES):
         try:
-            r = requests.get(url, stream=True, timeout=timeout,
+            r = requests.get(url, stream=True,
+                              timeout=(min(CONNECT_TIMEOUT_SECONDS, timeout), timeout),
                               headers={'User-Agent': 'Mozilla/5.0 (compatible; ChipRadar/3.37)'})
             r.raise_for_status()
             total = 0
@@ -107,6 +117,21 @@ def fetch_tdcc_csv(url: str = TDCC_CSV_URL,
             if attempt < MAX_RETRIES - 1:
                 import time
                 time.sleep(5 + attempt * 5)
+    return None
+
+
+def fetch_tdcc_csv_any(urls=TDCC_CSV_URLS) -> Optional[str]:
+    """依序試每個官方網址, 回傳第一份表頭正確的 CSV. 全部失敗回 None."""
+    for url in urls:
+        print(f"  → {url}")
+        text = fetch_tdcc_csv(url)
+        if not text:
+            continue
+        first_line = text.lstrip('\ufeff').split('\n', 1)[0].strip()
+        if first_line != TDCC_CSV_HEADER:
+            print(f"  ⚠️ 表頭不對, 換下一個網址: {first_line[:80]}", file=sys.stderr)
+            continue
+        return text
     return None
 
 
@@ -268,7 +293,7 @@ def main_fetch(data_dir: str = 'data',
 
     # 1. fetch
     print("[TDCC] 抓取股權分散表 CSV...")
-    csv_text = fetch_tdcc_csv()
+    csv_text = fetch_tdcc_csv_any()
     if not csv_text:
         print("[TDCC] ❌ CSV 抓取失敗")
         return None
