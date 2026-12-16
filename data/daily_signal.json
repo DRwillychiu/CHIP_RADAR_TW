@@ -1,11 +1,11 @@
 {
   "date": "20261215",
-  "generated_at": "2026-12-15T14:58:03.328371",
+  "generated_at": "2026-12-16T07:34:47.864427",
   "generator": "signal_engine v3.29 MVP (Phase A backtest based)",
-  "headline": "籌碼偏向偏多 (強度+0.26, 非預測訊號) · 3 檔個股關注",
+  "headline": "籌碼偏向偏多 (強度+0.22, 非預測訊號) · 3 檔個股關注",
   "market_direction": {
     "direction": "偏多",
-    "confidence_pct": 75.6,
+    "confidence_pct": 72.3,
     "confidence_is_measured_alpha": false,
     "alpha_verdict": {
       "verdict": "no_measurable_edge",
@@ -36,7 +36,7 @@
       ],
       "doc": "docs/TEMPERATURE_GAUGE_FINAL_VERDICT.md"
     },
-    "net_weight": 0.256,
+    "net_weight": 0.223,
     "contributing": [
       {
         "name": "分點漲停",
@@ -55,18 +55,12 @@
         "level": "extreme-bear",
         "weight": -0.056,
         "sign": "bear"
-      },
-      {
-        "name": "結算日壓力",
-        "level": "extreme-bull",
-        "weight": 0.033,
-        "sign": "bull"
       }
     ],
     "ignored": [
       "外資現貨",
       "外資期貨",
-      "P/C Ratio"
+      "結算日壓力"
     ]
   },
   "top_focus_stocks": [
