@@ -1,10 +1,10 @@
 {
-  "fetched_at": "2026-12-16T16:05:44+08:00",
+  "fetched_at": "2026-12-16T23:54:42+08:00",
   "source": "attstock.tw/api/stocks/risk + /api/stocks/disposal",
-  "total_risk_count": 189,
-  "total_disposal_rows": 12,
+  "total_risk_count": 194,
+  "total_disposal_rows": 14,
   "count_in_disposal": 12,
-  "count_pending_1d": 0,
+  "count_pending_1d": 5,
   "codes_in_disposal": [
     "1799",
     "3051",
@@ -19,7 +19,13 @@
     "8046",
     "8155"
   ],
-  "codes_pending_1d": [],
+  "codes_pending_1d": [
+    "1795",
+    "4979",
+    "6241",
+    "7717",
+    "8272"
+  ],
   "sample": [
     {
       "code": "6213",
@@ -64,15 +70,15 @@
       "end": "2026-12-18"
     },
     {
-      "code": "4174",
-      "name": "浩鼎",
+      "code": "6590",
+      "name": "普鴻",
       "status": "in_disposal",
       "start": "2026-12-15",
       "end": "2026-12-21"
     },
     {
-      "code": "6590",
-      "name": "普鴻",
+      "code": "4174",
+      "name": "浩鼎",
       "status": "in_disposal",
       "start": "2026-12-15",
       "end": "2026-12-21"
@@ -92,6 +98,13 @@
       "end": "2026-12-21"
     },
     {
+      "code": "8046",
+      "name": "南電",
+      "status": "in_disposal",
+      "start": "2026-12-16",
+      "end": "2026-12-22"
+    },
+    {
       "code": "6274",
       "name": "台燿",
       "status": "in_disposal",
@@ -99,11 +112,39 @@
       "end": "2026-12-22"
     },
     {
-      "code": "8046",
-      "name": "南電",
-      "status": "in_disposal",
-      "start": "2026-12-16",
-      "end": "2026-12-22"
+      "code": "7717",
+      "name": "萊德光電-KY",
+      "type": "2分盤",
+      "status": "pending_1d",
+      "days_to_disposal": 1
+    },
+    {
+      "code": "4979",
+      "name": "華星光",
+      "type": "2分盤",
+      "status": "pending_1d",
+      "days_to_disposal": 1
+    },
+    {
+      "code": "1795",
+      "name": "美時",
+      "type": "2分盤",
+      "status": "pending_1d",
+      "days_to_disposal": 1
+    },
+    {
+      "code": "8272",
+      "name": "全景軟體",
+      "type": "2分盤",
+      "status": "pending_1d",
+      "days_to_disposal": 1
+    },
+    {
+      "code": "6241",
+      "name": "鑫永洋",
+      "type": "2分盤",
+      "status": "pending_1d",
+      "days_to_disposal": 1
     }
   ]
 }
