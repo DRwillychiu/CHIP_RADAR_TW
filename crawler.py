@@ -66,7 +66,7 @@ from crawler_fetch import (
     TOP_N, DELAY_MIN, DELAY_MAX, COOL_DOWN_EVERY, COOL_DOWN_SECONDS,
     URL_TPL, HOME_URL, UA_POOL, ROW_PATTERN,
     parse_region, fetch_branch_mode, fetch_branch_combined,
-    FETCH_STATS, pause as _fetch_pause, polite_gap,
+    FETCH_STATS, pause as _fetch_pause, polite_gap, prefetch_parallel,
 )
 from phase_timer import PhaseTimer   # v3.80.27 crawl timing
 from crawler_pipeline import (
@@ -553,12 +553,16 @@ def main():
     success_count = 0
     fail_count = 0
     empty_count = 0
+    # 2026-12-16: one lane per host (Fubon + 3 MoneyDJ mirrors, each as polite as before) ->
+    # the branch phase takes ~1/4 of the time. CRAWL_LANES=0 = the old single loop.
+    _pre = (prefetch_parallel([b["code"] for b in unique_branches])
+            if os.environ.get("CRAWL_LANES", "1") != "0" else {})
     
     for i, branch in enumerate(unique_branches):
         code = branch["code"]
         print(f"  [{i+1}/{len(unique_branches)}] {branch['master']} | {branch['name']} ({code}) ", end="", flush=True)
         
-        data = fetch_branch_combined(code)
+        data = _pre.get(code) or fetch_branch_combined(code)
         
         if data["error"]:
             print(f"❌ {data['error']}")
@@ -599,7 +603,7 @@ def main():
             "error": data["error"],
         })
         
-        if i < len(unique_branches) - 1:
+        if i < len(unique_branches) - 1 and not _pre:
             if (i + 1) % COOL_DOWN_EVERY == 0:
                 print(f"    ⏸  休息 {COOL_DOWN_SECONDS} 秒...")
                 _fetch_pause(COOL_DOWN_SECONDS)

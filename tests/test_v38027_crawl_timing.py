@@ -80,6 +80,9 @@ class DeadSession:
         raise requests.exceptions.ConnectionError('down')
 try:
     requests.Session = DeadSession
+    # 2026-12-16 host failover: this block counts one host's retries, so pin a single host
+    cf.HOSTS[:] = cf.HOSTS[:1]
+    cf.HOST_STATE.update(i=0, fails=0, total_fails=0, bad_pages=0, dead=False)
     for k in cf.FETCH_STATS:
         cf.FETCH_STATS[k] = 0 if k in ('requests', 'retries') else 0.0
     r = cf.fetch_branch_mode('9A9g', 'B', max_retries=3)
