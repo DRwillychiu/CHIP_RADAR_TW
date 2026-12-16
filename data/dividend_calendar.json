@@ -1,13 +1,6 @@
 {
  "count": 55,
  "by_code": {
-  "00401A": {
-   "ex_date": "20261214",
-   "name": "主動摩根台灣鑫收",
-   "type": "息",
-   "cash_dividend": 0.133,
-   "stock_dividend_pct": 0.0
-  },
   "00404A": {
    "ex_date": "20261216",
    "name": "主動聯博動能50",
@@ -148,6 +141,13 @@
    "cash_dividend": 0.12,
    "stock_dividend_pct": 0.0
   },
+  "00939": {
+   "ex_date": "20270104",
+   "name": "統一台灣高息動能",
+   "type": "息",
+   "cash_dividend": null,
+   "stock_dividend_pct": 0.0
+  },
   "00943": {
    "ex_date": "20261216",
    "name": "兆豐電子高息等權",
@@ -267,6 +267,13 @@
    "cash_dividend": 0.061,
    "stock_dividend_pct": 0.0
   },
+  "00984D": {
+   "ex_date": "20270104",
+   "name": "主動聯博全球非投",
+   "type": "息",
+   "cash_dividend": null,
+   "stock_dividend_pct": 0.0
+  },
   "00991B": {
    "ex_date": "20261216",
    "name": "貝萊德A級公司債",
@@ -351,16 +358,16 @@
    "cash_dividend": 1.247762,
    "stock_dividend_pct": 0.0
   },
-  "5434": {
-   "ex_date": "20261223",
-   "name": "崇越",
+  "6831": {
+   "ex_date": "20261230",
+   "name": "邁科",
    "type": "權",
    "cash_dividend": 0.0,
    "stock_dividend_pct": 0.0
   },
-  "6831": {
-   "ex_date": "20261230",
-   "name": "邁科",
+  "6885": {
+   "ex_date": "20261231",
+   "name": "全福生技",
    "type": "權",
    "cash_dividend": 0.0,
    "stock_dividend_pct": 0.0
@@ -388,9 +395,6 @@
   }
  },
  "by_date": {
-  "20261214": [
-   "00401A"
-  ],
   "20261216": [
    "00404A",
    "00730",
@@ -422,7 +426,9 @@
    "00999A"
   ],
   "20270104": [
-   "00406A"
+   "00406A",
+   "00939",
+   "00984D"
   ],
   "20261217": [
    "00710B",
@@ -445,8 +451,7 @@
   "20261223": [
    "00907",
    "2474",
-   "2753",
-   "5434"
+   "2753"
   ],
   "20261215": [
    "00936",
@@ -462,6 +467,9 @@
    "1727",
    "4562",
    "6924"
+  ],
+  "20261231": [
+   "6885"
   ]
  },
  "upcoming_30d": [
@@ -834,14 +842,6 @@
    "stock_dividend_pct": 0.0
   },
   {
-   "code": "5434",
-   "ex_date": "20261223",
-   "name": "崇越",
-   "type": "權",
-   "cash_dividend": 0.0,
-   "stock_dividend_pct": 0.0
-  },
-  {
    "code": "1707",
    "ex_date": "20261230",
    "name": "葡萄王",
@@ -874,14 +874,38 @@
    "stock_dividend_pct": 0.0
   },
   {
+   "code": "6885",
+   "ex_date": "20261231",
+   "name": "全福生技",
+   "type": "權",
+   "cash_dividend": 0.0,
+   "stock_dividend_pct": 0.0
+  },
+  {
    "code": "00406A",
    "ex_date": "20270104",
    "name": "主動中信台灣收益",
    "type": "息",
    "cash_dividend": null,
    "stock_dividend_pct": 0.0
+  },
+  {
+   "code": "00939",
+   "ex_date": "20270104",
+   "name": "統一台灣高息動能",
+   "type": "息",
+   "cash_dividend": null,
+   "stock_dividend_pct": 0.0
+  },
+  {
+   "code": "00984D",
+   "ex_date": "20270104",
+   "name": "主動聯博全球非投",
+   "type": "息",
+   "cash_dividend": null,
+   "stock_dividend_pct": 0.0
   }
  ],
- "fetched_at": "2026-12-16T15:36:31.633486+08:00",
+ "fetched_at": "2026-12-16T16:04:48.622559+08:00",
  "source": "https://www.twse.com.tw/exchangeReport/TWT48U?response=json"
 }
