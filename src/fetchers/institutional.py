@@ -580,32 +580,34 @@ def fetch_all_public_data(trade_date: str, priority_codes=None, prev_close_map=N
     """
     print("[公開資訊] 抓取三大法人 + 收盤行情 (v3.14.2 增強版限流處理)...")
 
-    # 三大法人
-    print("  [1/4] TWSE 上市三大法人 (T86)...")
-    twse_insti = fetch_twse_t86(trade_date)
-    print(f"    ✓ {len(twse_insti)} 檔")
-    time.sleep(5)
+    # 2026-12-16: TWSE and TPEx are two different sites -> one thread each (each site still gets
+    # its two requests one after the other with the 5 s gap); the phase took 3-11 min in a row.
+    from concurrent.futures import ThreadPoolExecutor
 
-    print("  [2/4] TPEx 上櫃三大法人...")
-    tpex_insti = fetch_tpex_3insti()
-    print(f"    ✓ {len(tpex_insti)} 檔")
-    time.sleep(5)
+    def _twse():
+        print("  [1/4] TWSE 上市三大法人 (T86)...")
+        insti = fetch_twse_t86(trade_date)
+        print(f"    ✓ TWSE 三大法人 {len(insti)} 檔")
+        time.sleep(5)
+        print("  [3/4] TWSE 上市收盤行情...")
+        q = fetch_twse_daily_quotes(expected_trade_date=trade_date, prev_close_map=prev_close_map)
+        print(f"    ✓ TWSE 收盤 {len(q)} 檔")
+        return insti, q
 
-    # 收盤行情 (v3.27.3: 偵 stale / v3.28: 傳 prev_close_map 取代 close-change 反推)
-    print("  [3/4] TWSE 上市收盤行情...")
-    twse_quotes = fetch_twse_daily_quotes(
-        expected_trade_date=trade_date,
-        prev_close_map=prev_close_map,
-    )
-    print(f"    ✓ {len(twse_quotes)} 檔")
-    time.sleep(5)
+    def _tpex():
+        print("  [2/4] TPEx 上櫃三大法人...")
+        insti = fetch_tpex_3insti()
+        print(f"    ✓ TPEx 三大法人 {len(insti)} 檔")
+        time.sleep(5)
+        print("  [4/4] TPEx 上櫃收盤行情...")
+        q = fetch_tpex_daily_quotes(expected_trade_date=trade_date, prev_close_map=prev_close_map)
+        print(f"    ✓ TPEx 收盤 {len(q)} 檔")
+        return insti, q
 
-    print("  [4/4] TPEx 上櫃收盤行情...")
-    tpex_quotes = fetch_tpex_daily_quotes(
-        expected_trade_date=trade_date,
-        prev_close_map=prev_close_map,
-    )
-    print(f"    ✓ {len(tpex_quotes)} 檔")
+    with ThreadPoolExecutor(max_workers=2) as ex:
+        f_twse, f_tpex = ex.submit(_twse), ex.submit(_tpex)
+        twse_insti, twse_quotes = f_twse.result()
+        tpex_insti, tpex_quotes = f_tpex.result()
 
     # 合併(上櫃優先級較低，上市會覆蓋)
     institutional = {**tpex_insti, **twse_insti}
