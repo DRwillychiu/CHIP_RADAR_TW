@@ -276,6 +276,36 @@ def _yyyymmdd_to_roc(yyyymmdd: str) -> str:
     return f"{y:03d}{yyyymmdd[4:]}"
 
 
+TWSE_MI_INDEX_URL = "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date={d}&type=ALLBUT0999&response=json"
+
+
+def _twse_mi_index_items(yyyymmdd, timeout=90):
+    """the official site's same-day close table as OpenAPI STOCK_DAY_ALL items (Code, ClosingPrice, ...); [] if not out"""
+    try:
+        r = requests.get(TWSE_MI_INDEX_URL.format(d=yyyymmdd), timeout=timeout, headers=DEFAULT_HEADERS)
+        r.raise_for_status()
+        d = r.json()
+    except Exception as e:                                  # noqa: BLE001 - any failure -> MIS fallback
+        print(f"  ⚠️ MI_INDEX 失敗: {e}")
+        return []
+    if d.get("stat") != "OK" or str(d.get("date")) != yyyymmdd:
+        return []
+    for t in d.get("tables") or []:
+        f = t.get("fields") or []
+        if "證券代號" in f and "收盤價" in f and len(t.get("data") or []) > 500:
+            ix = {k: f.index(k) for k in f}
+            out = []
+            for row in t["data"]:
+                sign = -1 if "-" in str(row[ix["漲跌(+/-)"]]) else 1
+                chg = _safe_float(str(row[ix["漲跌價差"]]).replace(",", ""))
+                g = lambda k: str(row[ix[k]]).replace(",", "")
+                out.append({"Code": g("證券代號").strip(), "ClosingPrice": g("收盤價"), "OpeningPrice": g("開盤價"),
+                            "HighestPrice": g("最高價"), "LowestPrice": g("最低價"), "TradeVolume": g("成交股數"),
+                            "Change": sign * chg})
+            return out
+    return []
+
+
 def fetch_twse_daily_quotes(expected_trade_date: str = None,
                              prev_close_map: Dict[str, float] = None,
                              timeout=30, retries=3) -> Dict[str, dict]:
@@ -324,8 +354,16 @@ def fetch_twse_daily_quotes(expected_trade_date: str = None,
                 response_date = (data[0].get('Date') or '').strip()
             if expected_roc and response_date and response_date != expected_roc:
                 print(f"  ⚠️ TWSE STOCK_DAY_ALL stale: 回傳 Date={response_date} ≠ 預期 {expected_roc} "
-                      f"(today {expected_trade_date}) → 回傳 {{}} 觸發 MIS fallback")
-                return {}
+                      f"(today {expected_trade_date}) → 改抓證交所官網當日收盤 (MI_INDEX)")
+                # 2026-12-17: the OpenAPI still had 12/15 at 23:35 on 12/16; the official site's same-day
+                # table (MI_INDEX ALLBUT0999) had 12/16. One request; MIS fallback only if this fails too
+                time.sleep(5)
+                data = _twse_mi_index_items(expected_trade_date, timeout=90)
+                if not data:
+                    print("  ⚠️ MI_INDEX 也沒有當日資料 → 回傳 {} 觸發 MIS fallback")
+                    return {}
+                response_date = expected_roc
+                print(f"    ✓ MI_INDEX 當日收盤 {len(data)} 檔")
 
             result = {}
             for item in data:
