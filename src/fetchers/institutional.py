@@ -276,6 +276,36 @@ def _yyyymmdd_to_roc(yyyymmdd: str) -> str:
     return f"{y:03d}{yyyymmdd[4:]}"
 
 
+TWSE_MI_INDEX_URL = "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date={d}&type=ALLBUT0999&response=json"
+
+
+def _twse_mi_index_items(yyyymmdd, timeout=90):
+    """the official site's same-day close table as OpenAPI STOCK_DAY_ALL items (Code, ClosingPrice, ...); [] if not out"""
+    try:
+        r = requests.get(TWSE_MI_INDEX_URL.format(d=yyyymmdd), timeout=timeout, headers=DEFAULT_HEADERS)
+        r.raise_for_status()
+        d = r.json()
+    except Exception as e:                                  # noqa: BLE001 - any failure -> MIS fallback
+        print(f"  ⚠️ MI_INDEX 失敗: {e}")
+        return []
+    if d.get("stat") != "OK" or str(d.get("date")) != yyyymmdd:
+        return []
+    for t in d.get("tables") or []:
+        f = t.get("fields") or []
+        if "證券代號" in f and "收盤價" in f and len(t.get("data") or []) > 500:
+            ix = {k: f.index(k) for k in f}
+            out = []
+            for row in t["data"]:
+                sign = -1 if "-" in str(row[ix["漲跌(+/-)"]]) else 1
+                chg = _safe_float(str(row[ix["漲跌價差"]]).replace(",", ""))
+                g = lambda k: str(row[ix[k]]).replace(",", "")
+                out.append({"Code": g("證券代號").strip(), "ClosingPrice": g("收盤價"), "OpeningPrice": g("開盤價"),
+                            "HighestPrice": g("最高價"), "LowestPrice": g("最低價"), "TradeVolume": g("成交股數"),
+                            "Change": sign * chg})
+            return out
+    return []
+
+
 def fetch_twse_daily_quotes(expected_trade_date: str = None,
                              prev_close_map: Dict[str, float] = None,
                              timeout=30, retries=3) -> Dict[str, dict]:
@@ -324,8 +354,16 @@ def fetch_twse_daily_quotes(expected_trade_date: str = None,
                 response_date = (data[0].get('Date') or '').strip()
             if expected_roc and response_date and response_date != expected_roc:
                 print(f"  ⚠️ TWSE STOCK_DAY_ALL stale: 回傳 Date={response_date} ≠ 預期 {expected_roc} "
-                      f"(today {expected_trade_date}) → 回傳 {{}} 觸發 MIS fallback")
-                return {}
+                      f"(today {expected_trade_date}) → 改抓證交所官網當日收盤 (MI_INDEX)")
+                # 2026-12-17: the OpenAPI still had 12/15 at 23:35 on 12/16; the official site's same-day
+                # table (MI_INDEX ALLBUT0999) had 12/16. One request; MIS fallback only if this fails too
+                time.sleep(5)
+                data = _twse_mi_index_items(expected_trade_date, timeout=90)
+                if not data:
+                    print("  ⚠️ MI_INDEX 也沒有當日資料 → 回傳 {} 觸發 MIS fallback")
+                    return {}
+                response_date = expected_roc
+                print(f"    ✓ MI_INDEX 當日收盤 {len(data)} 檔")
 
             result = {}
             for item in data:
@@ -580,32 +618,34 @@ def fetch_all_public_data(trade_date: str, priority_codes=None, prev_close_map=N
     """
     print("[公開資訊] 抓取三大法人 + 收盤行情 (v3.14.2 增強版限流處理)...")
 
-    # 三大法人
-    print("  [1/4] TWSE 上市三大法人 (T86)...")
-    twse_insti = fetch_twse_t86(trade_date)
-    print(f"    ✓ {len(twse_insti)} 檔")
-    time.sleep(5)
+    # 2026-12-16: TWSE and TPEx are two different sites -> one thread each (each site still gets
+    # its two requests one after the other with the 5 s gap); the phase took 3-11 min in a row.
+    from concurrent.futures import ThreadPoolExecutor
 
-    print("  [2/4] TPEx 上櫃三大法人...")
-    tpex_insti = fetch_tpex_3insti()
-    print(f"    ✓ {len(tpex_insti)} 檔")
-    time.sleep(5)
+    def _twse():
+        print("  [1/4] TWSE 上市三大法人 (T86)...")
+        insti = fetch_twse_t86(trade_date)
+        print(f"    ✓ TWSE 三大法人 {len(insti)} 檔")
+        time.sleep(5)
+        print("  [3/4] TWSE 上市收盤行情...")
+        q = fetch_twse_daily_quotes(expected_trade_date=trade_date, prev_close_map=prev_close_map)
+        print(f"    ✓ TWSE 收盤 {len(q)} 檔")
+        return insti, q
 
-    # 收盤行情 (v3.27.3: 偵 stale / v3.28: 傳 prev_close_map 取代 close-change 反推)
-    print("  [3/4] TWSE 上市收盤行情...")
-    twse_quotes = fetch_twse_daily_quotes(
-        expected_trade_date=trade_date,
-        prev_close_map=prev_close_map,
-    )
-    print(f"    ✓ {len(twse_quotes)} 檔")
-    time.sleep(5)
+    def _tpex():
+        print("  [2/4] TPEx 上櫃三大法人...")
+        insti = fetch_tpex_3insti()
+        print(f"    ✓ TPEx 三大法人 {len(insti)} 檔")
+        time.sleep(5)
+        print("  [4/4] TPEx 上櫃收盤行情...")
+        q = fetch_tpex_daily_quotes(expected_trade_date=trade_date, prev_close_map=prev_close_map)
+        print(f"    ✓ TPEx 收盤 {len(q)} 檔")
+        return insti, q
 
-    print("  [4/4] TPEx 上櫃收盤行情...")
-    tpex_quotes = fetch_tpex_daily_quotes(
-        expected_trade_date=trade_date,
-        prev_close_map=prev_close_map,
-    )
-    print(f"    ✓ {len(tpex_quotes)} 檔")
+    with ThreadPoolExecutor(max_workers=2) as ex:
+        f_twse, f_tpex = ex.submit(_twse), ex.submit(_tpex)
+        twse_insti, twse_quotes = f_twse.result()
+        tpex_insti, tpex_quotes = f_tpex.result()
 
     # 合併(上櫃優先級較低，上市會覆蓋)
     institutional = {**tpex_insti, **twse_insti}

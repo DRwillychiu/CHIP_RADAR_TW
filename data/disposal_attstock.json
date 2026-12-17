@@ -1,33 +1,34 @@
 {
-  "fetched_at": "2026-12-16T16:05:44+08:00",
+  "fetched_at": "2026-12-17T22:51:59+08:00",
   "source": "attstock.tw/api/stocks/risk + /api/stocks/disposal",
-  "total_risk_count": 189,
-  "total_disposal_rows": 12,
-  "count_in_disposal": 12,
-  "count_pending_1d": 0,
+  "total_risk_count": 188,
+  "total_disposal_rows": 16,
+  "count_in_disposal": 13,
+  "count_pending_1d": 6,
   "codes_in_disposal": [
     "1799",
     "3051",
     "3529",
+    "3564",
     "4174",
     "5490",
-    "6213",
     "6245",
     "6274",
+    "6423",
     "6590",
     "6865",
     "8046",
     "8155"
   ],
-  "codes_pending_1d": [],
+  "codes_pending_1d": [
+    "2033",
+    "2221",
+    "6614",
+    "7767",
+    "8272",
+    "8932"
+  ],
   "sample": [
-    {
-      "code": "6213",
-      "name": "聯茂",
-      "status": "in_disposal",
-      "start": "2026-12-08",
-      "end": "2026-12-16"
-    },
     {
       "code": "8155",
       "name": "博智",
@@ -64,13 +65,6 @@
       "end": "2026-12-18"
     },
     {
-      "code": "4174",
-      "name": "浩鼎",
-      "status": "in_disposal",
-      "start": "2026-12-15",
-      "end": "2026-12-21"
-    },
-    {
       "code": "6590",
       "name": "普鴻",
       "status": "in_disposal",
@@ -78,8 +72,8 @@
       "end": "2026-12-21"
     },
     {
-      "code": "1799",
-      "name": "易威",
+      "code": "4174",
+      "name": "浩鼎",
       "status": "in_disposal",
       "start": "2026-12-15",
       "end": "2026-12-21"
@@ -92,11 +86,11 @@
       "end": "2026-12-21"
     },
     {
-      "code": "6274",
-      "name": "台燿",
+      "code": "1799",
+      "name": "易威",
       "status": "in_disposal",
-      "start": "2026-12-16",
-      "end": "2026-12-22"
+      "start": "2026-12-15",
+      "end": "2026-12-21"
     },
     {
       "code": "8046",
@@ -104,6 +98,69 @@
       "status": "in_disposal",
       "start": "2026-12-16",
       "end": "2026-12-22"
+    },
+    {
+      "code": "6274",
+      "name": "台燿",
+      "status": "in_disposal",
+      "start": "2026-12-16",
+      "end": "2026-12-22"
+    },
+    {
+      "code": "6423",
+      "name": "億而得",
+      "status": "in_disposal",
+      "start": "2026-12-17",
+      "end": "2026-12-23"
+    },
+    {
+      "code": "3564",
+      "name": "其陽",
+      "status": "in_disposal",
+      "start": "2026-12-17",
+      "end": "2026-12-28"
+    },
+    {
+      "code": "6614",
+      "name": "資拓宏宇",
+      "type": "2分盤",
+      "status": "pending_1d",
+      "days_to_disposal": 1
+    },
+    {
+      "code": "2221",
+      "name": "大甲",
+      "type": "2分盤",
+      "status": "pending_1d",
+      "days_to_disposal": 1
+    },
+    {
+      "code": "8932",
+      "name": "智通*",
+      "type": "2分盤",
+      "status": "pending_1d",
+      "days_to_disposal": 1
+    },
+    {
+      "code": "8272",
+      "name": "全景軟體",
+      "type": "2分盤",
+      "status": "pending_1d",
+      "days_to_disposal": 1
+    },
+    {
+      "code": "7767",
+      "name": "仁大資訊",
+      "type": "2分盤",
+      "status": "pending_1d",
+      "days_to_disposal": 1
+    },
+    {
+      "code": "2033",
+      "name": "佳大",
+      "type": "2分盤",
+      "status": "pending_1d",
+      "days_to_disposal": 1
     }
   ]
 }

@@ -59,8 +59,14 @@ else:
     for day, row in ((load(D / "stock_history.json")["stocks"].get(code) or {}).get("daily") or {}).items():
         if row.get("close"):
             days.setdefault(day, row["close"])
+    # 12/16: the page is built once a night; price files keep updating after it
+    # (12/16 the page held 12/10's close for December, stock_history got 12/15 the next day) ->
+    # the build month is still moving, so it is left out; every finished month must match exactly
+    built = str(doc.get("generated_at", ""))[:7].replace("-", "")
     want = [days[max(d for d in days if d[:6] == m)] if any(d[:6] == m for d in days) else None for m in M]
-    check("月收盤 = 該月最後一個交易日收盤", st["close"] == want, [(m, a, b) for m, a, b in zip(M, st["close"], want) if a != b][:3])
+    pairs = [(m, a, b) for m, a, b in zip(M, st["close"], want) if m < built or not built]
+    check("月收盤 = 該月最後一個交易日收盤（已結束的月份）", all(a == b for _, a, b in pairs) and len(pairs) >= len(M) - 1,
+          [p for p in pairs if p[1] != p[2]][:3])
     # insider months = person rows with any market / other change; sums in shares
     exp = {}
     for pf in sorted((D / "insider_people").glob("*.json")):

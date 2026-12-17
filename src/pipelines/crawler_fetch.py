@@ -10,6 +10,8 @@ trade_style 判定 (daytrade/partial/overnight) 在 merge_rows 內 —
 import re
 import time
 import random
+import threading
+from concurrent.futures import ThreadPoolExecutor
 
 import requests
 
@@ -54,6 +56,75 @@ URL_TPL = "https://fubon-ebrokerdj.fbs.com.tw/z/zg/zgb/zgb0.djhtm?a={code}&b={co
 # 2026-09-25: a plain 9A9g request was served as 9A9G -> used as an identity check.
 IDENTITY_RE = re.compile(r"\('([0-9A-Za-z]+)','([0-9A-Za-z]+)','frm'\)")
 HOME_URL = "https://fubon-ebrokerdj.fbs.com.tw/"
+# 2026-12-16: Fubon timed out all evening while the MoneyDJ mirrors served the same
+# zgb0 page (same layout, identity marker and data date). After FAILOVER_AFTER
+# consecutive network/5xx failures the rest of the run moves to the next host.
+HOSTS = ["fubon-ebrokerdj.fbs.com.tw", "5850web.moneydj.com", "concords.moneydj.com",
+         "moneydj.emega.com.tw"]
+FAILOVER_AFTER = 2
+HOST_STATE = {"i": 0, "fails": 0, "total_fails": 0, "bad_pages": 0, "dead": False}
+# a flapping host (fails 1 page in 3, never twice in a row) also moves on after this many failures
+FAILOVER_TOTAL = 6
+# 12/16 stress test: with every host down a run took ~5 h of timeouts (job limit 75 min, no
+# output, no alarm). After DEAD_AFTER failed pages in a row the rest of the run fails fast.
+DEAD_AFTER = 8
+
+
+# 2026-12-16 parallel lanes: each worker thread is pinned to one host (_LANE.host); a pinned
+# lane never moves the shared failover state, its failed pages go to the sequential retry pass.
+_LANE = threading.local()
+LANE_GIVE_UP = 3
+# 12/16 23:0x live test: emega answered 403 to a lane -> lanes use these three only; emega stays
+# a last-resort failover host. A 403/429 means "stop": that host is dropped for the rest of the run.
+LANE_HOSTS = HOSTS[:3]
+REFUSED = set()          # a lane whose host fails this many branches in a row hands the rest back
+
+
+def current_host():
+    return getattr(_LANE, "host", None) or HOSTS[HOST_STATE["i"]]
+
+
+def _pinned():
+    return getattr(_LANE, "host", None) is not None
+
+
+def note_host_result(ok):
+    """Count consecutive network/5xx failures; switch to the next host after FAILOVER_AFTER."""
+    if _pinned():
+        return False
+    if ok:
+        HOST_STATE["fails"] = 0
+        return False
+    HOST_STATE["fails"] += 1
+    HOST_STATE["total_fails"] += 1
+    if ((HOST_STATE["fails"] >= FAILOVER_AFTER or HOST_STATE["total_fails"] >= FAILOVER_TOTAL)
+            and HOST_STATE["i"] < len(HOSTS) - 1):
+        old = current_host()
+        HOST_STATE["i"] += 1
+        while HOSTS[HOST_STATE["i"]] in REFUSED and HOST_STATE["i"] < len(HOSTS) - 1:
+            HOST_STATE["i"] += 1
+        HOST_STATE["fails"] = 0
+        HOST_STATE["total_fails"] = 0
+        FETCH_STATS["host"] = current_host()
+        return True
+        print(f"\n::warning::branch pages: {old} failed {FAILOVER_AFTER} times in a row, "
+              f"switching to {current_host()}")
+    return False
+
+
+def note_page_result(ok):
+    """Circuit breaker: DEAD_AFTER failed pages in a row -> every later page fails at once."""
+    if _pinned():
+        return
+    if ok:
+        HOST_STATE["bad_pages"] = 0
+        return
+    HOST_STATE["bad_pages"] += 1
+    if HOST_STATE["bad_pages"] >= DEAD_AFTER and not HOST_STATE["dead"]:
+        HOST_STATE["dead"] = True
+        FETCH_STATS["dead"] = True
+        print(f"\n::error::branch pages: {DEAD_AFTER} pages in a row failed on every host "
+              f"(last {current_host()}); the rest of this run is skipped")
 
 UA_POOL = [
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
@@ -123,12 +194,24 @@ def fetch_branch_mode(branch_code, mode, max_retries=3, top_n=TOP_N):
     """爬取指定分點的指定模式 (mode='B' 金額, mode='E' 張數)
     top_n=None 保留整頁 (v3.80.1: 張數頁給 merge 查表用)"""
     sent = fubon_bno(branch_code)
-    url = URL_TPL.format(code=sent, mode=mode)
+    if HOST_STATE["dead"] and not _pinned():
+        return {"date": None, "buys": [], "sells": [], "error": "skipped: every host failing (circuit breaker)"}
+    r = _fetch_branch_mode(sent, branch_code, mode, max_retries, top_n)
+    note_page_result(not r.get("error"))
+    return r
+
+
+def _fetch_branch_mode(sent, branch_code, mode, max_retries, top_n):
     last_err = None
-    for attempt in range(max_retries):
+    budget, attempt = max_retries, 0
+    while attempt < budget:
+        if attempt >= max_retries + len(HOSTS) * FAILOVER_AFTER:
+            break
         if attempt:
             FETCH_STATS["retries"] += 1
             slow_down()
+        host = current_host()
+        url = URL_TPL.format(code=sent, mode=mode).replace(HOSTS[0], host)
         try:
             s = requests.Session()
             s.headers.update({
@@ -136,31 +219,50 @@ def fetch_branch_mode(branch_code, mode, max_retries=3, top_n=TOP_N):
                 "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
                 "Accept-Language": "zh-TW,zh;q=0.9,en;q=0.8",
                 "Accept-Encoding": "gzip, deflate",
-                "Referer": HOME_URL,
+                "Referer": f"https://{host}/",
                 "Connection": "keep-alive",
             })
             FETCH_STATS["requests"] += 1
             t_req = time.monotonic()
-            note_request()          # v3.85.6: measured gap -> data/fubon_pacing_log.json
+            if host == HOSTS[0]:
+                note_request()      # v3.85.6 (Fubon only: the mirrors are other sites): measured gap -> data/fubon_pacing_log.json
             try:
                 r = s.get(url, timeout=20)
             finally:
                 FETCH_STATS["net_s"] += time.monotonic() - t_req
+            if r.status_code in (403, 429):
+                REFUSED.add(host)           # polite-fetch rule: a refusal is never retried
+                print(f"\n::warning::{host} answered HTTP {r.status_code}: dropped for this run")
+                last_err = f"HTTP {r.status_code} from {host}"
+                if _pinned():
+                    break
+                note_host_result(False)
+                note_host_result(False)     # two strikes at once: move on now
+                attempt += 1
+                continue
             if r.status_code != 200:
                 last_err = f"HTTP {r.status_code}"
+                if r.status_code >= 500 and note_host_result(False):
+                    budget = max(budget + 1, attempt + 1 + FAILOVER_AFTER)             # a host switch earns this page one more try
                 pause(3 + attempt * 3)
+                attempt += 1
                 continue
             html = decode_fubon(r.content)     # v3.85.8: cp950, not big5 (立碁 8111)
             if len(html) < 5000:
                 last_err = f"頁面過小 ({len(html)}b)"
+                if note_host_result(False):   # an empty page is a broken host, like a 5xx
+                    budget = max(budget + 1, attempt + 1 + FAILOVER_AFTER)
                 pause(5 + attempt * 3)
+                attempt += 1
                 continue
+            note_host_result(True)
             
             # v3.80.2: 頁面自報的分點 != 我們要的 → 別的分點的資料, 寧可失敗也不收
             id_m = IDENTITY_RE.search(html)
             if id_m and id_m.group(2) != sent:
                 last_err = f"identity mismatch: sent {sent}, page is {id_m.group(2)}"
                 pause(3 + attempt * 3)
+                attempt += 1
                 continue
             identity = "verified" if id_m else "unverified"
             if not id_m:
@@ -177,9 +279,16 @@ def fetch_branch_mode(branch_code, mode, max_retries=3, top_n=TOP_N):
             buys = parse_region(html[buy_idx:sell_idx])[:top_n]
             sells = parse_region(html[sell_idx:])[:top_n]
             return {"date": date, "buys": buys, "sells": sells, "error": None, "identity": identity}
+        except requests.RequestException as e:
+            last_err = f"{host}: {e}"
+            if note_host_result(False):
+                budget = max(budget + 1, attempt + 1 + FAILOVER_AFTER)
+            pause(3 + attempt * 3)
+            attempt += 1
         except Exception as e:
             last_err = str(e)
             pause(3 + attempt * 3)
+            attempt += 1
     return {"date": None, "buys": [], "sells": [], "error": last_err}
 
 
@@ -323,4 +432,41 @@ def fetch_branch_combined(branch_code):
         "sells": merge_rows(amt_result["sells"], lot_result["sells"]),
         "error": None,
     }
+
+
+def _lane(host, codes, out):
+    """One host, its share of branches, one request at a time with the usual polite gaps."""
+    _LANE.host = host
+    bad = 0
+    try:
+        for j, code in enumerate(codes):
+            if bad >= LANE_GIVE_UP or host in REFUSED:
+                out[code] = {"date": None, "buys": [], "sells": [], "error": f"lane {host} gave up", "host": host}
+                continue
+            d = fetch_branch_combined(code)
+            d["host"] = host
+            out[code] = d
+            bad = bad + 1 if d.get("error") else 0
+            if j < len(codes) - 1:
+                pause(COOL_DOWN_SECONDS if (j + 1) % COOL_DOWN_EVERY == 0 else polite_gap())
+    finally:
+        _LANE.host = None
+
+
+def prefetch_parallel(codes, hosts=None):
+    """Fetch every branch across the hosts at once (one lane per host, each lane as polite as
+    the old single loop). Returns {code: data}; errors are left for the sequential retry pass."""
+    hosts = list(hosts or LANE_HOSTS)
+    out = {}
+    lanes = [(h, codes[k::len(hosts)]) for k, h in enumerate(hosts)]
+    with ThreadPoolExecutor(max_workers=len(hosts)) as ex:
+        futs = [ex.submit(_lane, h, cs, out) for h, cs in lanes if cs]
+        for f in futs:
+            f.result()
+    by_host = {}
+    for d in out.values():
+        k = (d.get("host"), "ok" if not d.get("error") else "fail")
+        by_host[k] = by_host.get(k, 0) + 1
+    print(f"  parallel lanes: {sorted(by_host.items(), key=str)}")
+    return out
 
