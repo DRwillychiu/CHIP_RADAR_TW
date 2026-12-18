@@ -330,7 +330,9 @@ check("9666 原始頁自報別的分點 → 該分點 UNVERIFIED, 不算 MISMATC
       d2['status'] == 'incomplete' and d2['verdicts']['MISMATCH'] == 0 and d2['verdicts']['UNVERIFIED'] == 1
       and [b['bno'] for b in d2['unverified_branches']] == ['9666']
       and 'identity mismatch' in d2['unverified_branches'][0]['reason'], (d2['status'], d2['verdicts'], d2['unverified_branches']))
-check("身分不符會重試一次 (9666 金額頁 2 次)", sum(1 for u in CALLS if 'a=9666&' in u) == 2)
+check("身分不符會重試一次 (9666 金額頁 2 次)", sum(1 for u in CALLS if 'a=9666&' in u and 'fubon' in u) == 2)
+# 2026-12-18: then one try on each MoneyDJ mirror (same date-pinned page), still UNVERIFIED when they disagree too
+check("富邦失敗後兩個鏡像各試一次", sum(1 for u in CALLS if 'a=9666&' in u and 'moneydj' in u) == 2)
 
 crawl_bad = json.loads(json.dumps(PAGES))
 crawl_bad['779W']['E']['buy'] = [crawl_bad['779W']['E']['buy'][0]]          # crawl-time lots page cut short

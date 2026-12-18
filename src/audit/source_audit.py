@@ -81,6 +81,10 @@ FUBON_GAP_S = FUBON_MIN_GAP_S   # pause between two Fubon requests
 FUBON_TIMEOUT_S = 20       # per request (crawler uses 20 too)
 CLOSE_TIMEOUT_S = 20
 PAGE_ATTEMPTS = 2          # one retry per page while the budget lasts
+# 2026-12-18: 12/17 21:46 36 branches went UNVERIFIED while Fubon timed out. The MoneyDJ mirrors serve the
+# identical date-pinned page (same bytes, checked on 9B25 12/10): after the Fubon attempts, one try on each
+MIRRORS = ("5850web.moneydj.com", "concords.moneydj.com")
+MIRROR_GAP_S = 3.0         # project rule: MoneyDJ / mirror >= 3 s
 BUDGET_S = 480             # whole audit; later branches become UNVERIFIED
 MAX_MISMATCHES = 50        # listed in the json (the count is always complete)
 
@@ -457,6 +461,22 @@ def fetch_branch_pages(branch_code, trade_date, get, pacer):
                 break
             except SourceError as e:
                 last = str(e)
+        for host in (MIRRORS if mode not in pages else ()):
+            pacer.before_request()
+            pacer.sleep(MIRROR_GAP_S)
+            try:
+                status, body = get(url.replace("fubon-ebrokerdj.fbs.com.tw", host), FUBON_HEADERS, FUBON_TIMEOUT_S)
+                if status != 200:
+                    last = f"{host} HTTP {status}"
+                    if status in (403, 429):
+                        break               # refused: stop asking (project rule)
+                    continue
+                html = decode_fubon(body) if isinstance(body, bytes) else body
+                pages[mode] = page_maps(parse_fubon_page(html, sent, trade_date))
+            except SourceError as e:
+                last = f"{host}: {e}"
+            except Exception as e:      # noqa: BLE001 - next mirror
+                last = f"{host} {type(e).__name__}: {e}"
         if mode not in pages:
             raise SourceError(f"{'amount' if mode == 'B' else 'lots'} page: {last}")
     return pages

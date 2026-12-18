@@ -417,6 +417,30 @@ def fetch_twse_daily_quotes(expected_trade_date: str = None,
 #  TPEx 上櫃收盤行情
 # ════════════════════════════════════════════════════════════════════
 
+TPEX_DATED_URL = "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date={y}%2F{m}%2F{d}&id=&response=json"
+
+
+def _tpex_dated_items(yyyymmdd, timeout=60):
+    """TPEx close table pinned to one date, as OpenAPI items (SecuritiesCompanyCode, Close, ...); [] if not out"""
+    try:
+        r = requests.get(TPEX_DATED_URL.format(y=yyyymmdd[:4], m=yyyymmdd[4:6], d=yyyymmdd[6:]),
+                         timeout=timeout, headers=DEFAULT_HEADERS)
+        r.raise_for_status()
+        d = r.json()
+    except Exception as e:                                  # noqa: BLE001 - any failure -> MIS fallback
+        print(f"  ⚠️ 櫃買指定日期失敗: {e}")
+        return []
+    if str(d.get("stat")).lower() != "ok" or str(d.get("date")) != yyyymmdd:
+        return []
+    for t in d.get("tables") or []:
+        rows = t.get("data") or []
+        if len(rows) > 500 and len(rows[0]) >= 9:
+            c = lambda v: str(v).replace(",", "").strip()
+            return [{"SecuritiesCompanyCode": c(x[0]), "Close": c(x[2]), "Change": c(x[3]), "Open": c(x[4]),
+                     "High": c(x[5]), "Low": c(x[6]), "TradingShares": c(x[8])} for x in rows]
+    return []
+
+
 def fetch_tpex_daily_quotes(expected_trade_date: str = None,
                              prev_close_map: Dict[str, float] = None,
                              timeout=30, retries=3) -> Dict[str, dict]:
@@ -450,8 +474,16 @@ def fetch_tpex_daily_quotes(expected_trade_date: str = None,
                 response_date = (data[0].get('Date') or '').strip()
             if expected_roc and response_date and response_date != expected_roc:
                 print(f"  ⚠️ TPEx daily_quotes stale: 回傳 Date={response_date} ≠ 預期 {expected_roc} "
-                      f"(today {expected_trade_date}) → 回傳 {{}} 觸發 MIS fallback")
-                return {}
+                      f"(today {expected_trade_date}) → 改抓櫃買官網指定日期收盤")
+                # 2026-12-18: a run the next afternoon got the NEXT day here, fell to real-time MIS and wrote
+                # 12/10's sheet with 12/11 closes (151 wrong lot estimates, Issue #15). The dated table is exact.
+                time.sleep(5)
+                data = _tpex_dated_items(expected_trade_date, timeout=60)
+                if not data:
+                    print("  ⚠️ 櫃買指定日期也沒有資料 → 回傳 {} 觸發 MIS fallback")
+                    return {}
+                response_date = expected_roc
+                print(f"    ✓ 櫃買指定日期收盤 {len(data)} 檔")
 
             result = {}
             for item in data:
@@ -654,6 +686,13 @@ def fetch_all_public_data(trade_date: str, priority_codes=None, prev_close_map=N
     # v3.27.3: 偵測 stale → 強制全量 MIS fallback (用 priority_codes 補)
     twse_stale = (len(twse_quotes) == 0)  # 回傳 {} 可能是 fetch 失敗或 stale
     tpex_stale = (len(tpex_quotes) == 0)
+    # 2026-12-18: MIS is real time - for a past trade date (a late run the next day) it returns the wrong day
+    from datetime import datetime as _dt, timedelta as _td, timezone as _tz
+    _today = _dt.now(_tz(_td(hours=8))).strftime("%Y%m%d")
+    if trade_date != _today and (twse_stale or tpex_stale or priority_codes):
+        if twse_stale or tpex_stale:
+            print(f"  🚨 {trade_date} 不是今天 ({_today}): 不用即時報價 MIS 補 (會是錯的那一天), 缺的收盤留空")
+        priority_codes = None
     if (twse_stale or tpex_stale) and priority_codes:
         print(f"  ⚠️ v3.27.3 stale 偵測:TWSE={'STALE' if twse_stale else 'OK'} / "
               f"TPEx={'STALE' if tpex_stale else 'OK'}")
