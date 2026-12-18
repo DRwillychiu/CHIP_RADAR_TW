@@ -269,6 +269,12 @@
    ],
    "rows": [
     {
+     "date": "20261218",
+     "unique_stocks": 188,
+     "buy_k": 3512026,
+     "pnl_wan": 3035.99
+    },
+    {
      "date": "20261217",
      "unique_stocks": 176,
      "buy_k": 7801522,
@@ -621,17 +627,11 @@
      "unique_stocks": 195,
      "buy_k": 4622738,
      "pnl_wan": -1040.22
-    },
-    {
-     "date": "20260918",
-     "unique_stocks": 177,
-     "buy_k": 5629498,
-     "pnl_wan": -76.91999999999999
     }
    ],
    "row_count": 60,
    "truncated": false,
-   "elapsed_s": 0.02
+   "elapsed_s": 0.01
   },
   "3": {
    "title": "累積買進金額 Top 10 trader",
@@ -644,58 +644,58 @@
    "rows": [
     {
      "name": "高盛",
-     "total_buy_wan": 559093284,
-     "active_days": 133
+     "total_buy_wan": 562733238,
+     "active_days": 134
     },
     {
      "name": "摩根士丹利",
-     "total_buy_wan": 539350772,
-     "active_days": 133
+     "total_buy_wan": 545142000,
+     "active_days": 134
     },
     {
      "name": "凱基台北(當沖高手聚集)",
-     "total_buy_wan": 506617833,
-     "active_days": 133
+     "total_buy_wan": 511031214,
+     "active_days": 134
     },
     {
      "name": "摩根大通",
-     "total_buy_wan": 432458116,
-     "active_days": 133
+     "total_buy_wan": 436143676,
+     "active_days": 134
     },
     {
      "name": "瑞銀",
-     "total_buy_wan": 411940708,
-     "active_days": 133
+     "total_buy_wan": 415553314,
+     "active_days": 134
     },
     {
      "name": "兩年確認分點(元大證券)",
-     "total_buy_wan": 300420552,
-     "active_days": 46
+     "total_buy_wan": 308901219,
+     "active_days": 47
     },
     {
      "name": "迷你哥/松山哥",
-     "total_buy_wan": 266509319,
-     "active_days": 133
+     "total_buy_wan": 270260504,
+     "active_days": 134
     },
     {
      "name": "美林",
-     "total_buy_wan": 258578762,
-     "active_days": 133
+     "total_buy_wan": 262307324,
+     "active_days": 134
     },
     {
      "name": "富邦證券",
-     "total_buy_wan": 248970534,
-     "active_days": 133
+     "total_buy_wan": 251938027,
+     "active_days": 134
     },
     {
      "name": "張濬安(航海王)",
-     "total_buy_wan": 242728292,
-     "active_days": 133
+     "total_buy_wan": 244863105,
+     "active_days": 134
     }
    ],
    "row_count": 10,
    "truncated": false,
-   "elapsed_s": 0.35
+   "elapsed_s": 0.24
   },
   "4": {
    "title": "鴻海 (2317) 累積被誰買最多",
@@ -708,13 +708,18 @@
    "rows": [
     {
      "name": "兩年確認分點(元大證券)",
-     "cum_net_lots": 35304,
-     "cum_net_wan": 839716
+     "cum_net_lots": 37300,
+     "cum_net_wan": 883630
+    },
+    {
+     "name": "張濬安(航海王)",
+     "cum_net_lots": 17157,
+     "cum_net_wan": 385450
     },
     {
      "name": "迷你哥/松山哥",
-     "cum_net_lots": 14800,
-     "cum_net_wan": 440248
+     "cum_net_lots": 13919,
+     "cum_net_wan": 420735
     },
     {
      "name": "富邦證券",
@@ -728,33 +733,28 @@
     },
     {
      "name": "凱基證券",
-     "cum_net_lots": 10325,
-     "cum_net_wan": 278363
-    },
-    {
-     "name": "張濬安(航海王)",
-     "cum_net_lots": 6422,
-     "cum_net_wan": 147453
-    },
-    {
-     "name": "國泰敦南(散戶混合)",
-     "cum_net_lots": 4619,
-     "cum_net_wan": 111806
+     "cum_net_lots": 9456,
+     "cum_net_wan": 259136
     },
     {
      "name": "陳族元",
-     "cum_net_lots": 3376,
-     "cum_net_wan": 87795
+     "cum_net_lots": 5121,
+     "cum_net_wan": 125785
     },
     {
-     "name": "兆豐證券",
-     "cum_net_lots": 2919,
-     "cum_net_wan": 60389
+     "name": "國泰敦南(散戶混合)",
+     "cum_net_lots": 4318,
+     "cum_net_wan": 105162
     },
     {
      "name": "花旗環球",
-     "cum_net_lots": 2769,
-     "cum_net_wan": 52425
+     "cum_net_lots": 3224,
+     "cum_net_wan": 62344
+    },
+    {
+     "name": "兆豐證券",
+     "cum_net_lots": 3023,
+     "cum_net_wan": 62693
     },
     {
      "name": "永豐匯立(台燿賣壓)",
@@ -763,58 +763,53 @@
     },
     {
      "name": "民哥",
-     "cum_net_lots": 1220,
-     "cum_net_wan": 30167
+     "cum_net_lots": 1160,
+     "cum_net_wan": 28858
     },
     {
      "name": "巨人傑",
-     "cum_net_lots": 1119,
-     "cum_net_wan": 31205
+     "cum_net_lots": 1099,
+     "cum_net_wan": 30778
     },
     {
      "name": "Krenz(再多一位數本人)",
-     "cum_net_lots": 841,
-     "cum_net_wan": 19932
+     "cum_net_lots": 803,
+     "cum_net_wan": 19092
     },
     {
      "name": "東億資本",
-     "cum_net_lots": 815,
-     "cum_net_wan": 19209
+     "cum_net_lots": 793,
+     "cum_net_wan": 18723
     },
     {
      "name": "丁凌全",
-     "cum_net_lots": 710,
-     "cum_net_wan": 17609
+     "cum_net_lots": 667,
+     "cum_net_wan": 16659
     },
     {
      "name": "嘉義幫",
-     "cum_net_lots": 652,
-     "cum_net_wan": 15360
+     "cum_net_lots": 597,
+     "cum_net_wan": 14159
     },
     {
      "name": "謝孟恭(股癌)",
-     "cum_net_lots": 594,
-     "cum_net_wan": 13566
+     "cum_net_lots": 562,
+     "cum_net_wan": 12847
     },
     {
      "name": "A級內部人分點(群益金鼎-古亭)",
-     "cum_net_lots": 572,
-     "cum_net_wan": 12993
+     "cum_net_lots": 555,
+     "cum_net_wan": 12617
     },
     {
      "name": "蔣承翰",
-     "cum_net_lots": 469,
-     "cum_net_wan": 11044
-    },
-    {
-     "name": "強森",
-     "cum_net_lots": 444,
-     "cum_net_wan": 15802
+     "cum_net_lots": 410,
+     "cum_net_wan": 9748
     },
     {
      "name": "群益北高雄(強勢地緣)",
-     "cum_net_lots": 423,
-     "cum_net_wan": 10633
+     "cum_net_lots": 409,
+     "cum_net_wan": 10318
     },
     {
      "name": "兆豐北高雄(強勢地緣)",
@@ -823,8 +818,8 @@
     },
     {
      "name": "布哥/n_nchang",
-     "cum_net_lots": 391,
-     "cum_net_wan": 9047
+     "cum_net_lots": 372,
+     "cum_net_wan": 8630
     },
     {
      "name": "志誠資本",
@@ -832,34 +827,39 @@
      "cum_net_wan": 8594
     },
     {
-     "name": "江士勳",
-     "cum_net_lots": 351,
-     "cum_net_wan": 8681
-    },
-    {
-     "name": "全村希望資本_村長",
-     "cum_net_lots": 301,
-     "cum_net_wan": 4695
-    },
-    {
-     "name": "謝明彧大哥(華南永昌)",
-     "cum_net_lots": 277,
-     "cum_net_wan": 6032
-    },
-    {
      "name": "陳光裕",
      "cum_net_lots": 270,
      "cum_net_wan": 6438
     },
     {
+     "name": "謝明彧大哥(華南永昌)",
+     "cum_net_lots": 249,
+     "cum_net_wan": 5414
+    },
+    {
      "name": "凱基三多(波段千金股)",
-     "cum_net_lots": 251,
-     "cum_net_wan": 6219
+     "cum_net_lots": 245,
+     "cum_net_wan": 6087
+    },
+    {
+     "name": "強森",
+     "cum_net_lots": 232,
+     "cum_net_wan": 11147
+    },
+    {
+     "name": "全村希望資本_村長",
+     "cum_net_lots": 211,
+     "cum_net_wan": 2679
+    },
+    {
+     "name": "永豐天母(老錢)",
+     "cum_net_lots": 203,
+     "cum_net_wan": 4026
     }
    ],
    "row_count": 30,
    "truncated": false,
-   "elapsed_s": 0.02
+   "elapsed_s": 0.01
   },
   "5": {
    "title": "漲停命中最多 Top 10 trader",
@@ -872,58 +872,58 @@
    "rows": [
     {
      "name": "張濬安(航海王)",
-     "limit_up_hits": 4888,
-     "lu_buy_wan": 33422765
+     "limit_up_hits": 4908,
+     "lu_buy_wan": 33534124
     },
     {
      "name": "強森",
-     "limit_up_hits": 4796,
-     "lu_buy_wan": 4977597
+     "limit_up_hits": 4817,
+     "lu_buy_wan": 4984436
     },
     {
      "name": "陳族元",
-     "limit_up_hits": 3849,
-     "lu_buy_wan": 29037733
+     "limit_up_hits": 3867,
+     "lu_buy_wan": 29111708
     },
     {
      "name": "林滄海",
-     "limit_up_hits": 2861,
-     "lu_buy_wan": 15754704
+     "limit_up_hits": 2874,
+     "lu_buy_wan": 15812567
     },
     {
      "name": "蔣承翰",
-     "limit_up_hits": 2762,
-     "lu_buy_wan": 23027185
+     "limit_up_hits": 2779,
+     "lu_buy_wan": 23107317
     },
     {
      "name": "陳律師",
-     "limit_up_hits": 2629,
-     "lu_buy_wan": 6879734
+     "limit_up_hits": 2644,
+     "lu_buy_wan": 6888568
     },
     {
      "name": "民哥",
-     "limit_up_hits": 2327,
-     "lu_buy_wan": 3940256
+     "limit_up_hits": 2339,
+     "lu_buy_wan": 3955501
     },
     {
      "name": "巨人傑",
-     "limit_up_hits": 2225,
-     "lu_buy_wan": 3766677
+     "limit_up_hits": 2233,
+     "lu_buy_wan": 3767844
     },
     {
      "name": "江士勳",
-     "limit_up_hits": 1754,
-     "lu_buy_wan": 3621313
+     "limit_up_hits": 1759,
+     "lu_buy_wan": 3623122
     },
     {
      "name": "迷你哥/松山哥",
-     "limit_up_hits": 1671,
-     "lu_buy_wan": 43404434
+     "limit_up_hits": 1682,
+     "lu_buy_wan": 43561112
     }
    ],
    "row_count": 10,
    "truncated": false,
-   "elapsed_s": 0.23
+   "elapsed_s": 0.15
   },
   "6": {
    "title": "最熱門個股 Top 10 (淨買金額)",
@@ -938,67 +938,67 @@
     {
      "code": "3105",
      "name": "穩懋",
-     "cum_net_wan": 3389395,
+     "cum_net_wan": 3355732,
      "distinct_traders": 82
     },
     {
      "code": "2412",
      "name": "中華電",
-     "cum_net_wan": 2939784,
+     "cum_net_wan": 2908204,
      "distinct_traders": 82
     },
     {
      "code": "2618",
      "name": "長榮航",
-     "cum_net_wan": 2845606,
+     "cum_net_wan": 2901210,
      "distinct_traders": 82
     },
     {
      "code": "2603",
      "name": "長榮",
-     "cum_net_wan": 2697845,
+     "cum_net_wan": 2744995,
      "distinct_traders": 82
     },
     {
      "code": "2609",
      "name": "陽明",
-     "cum_net_wan": 2144826,
-     "distinct_traders": 82
-    },
-    {
-     "code": "3008",
-     "name": "大立光",
-     "cum_net_wan": 2109413,
+     "cum_net_wan": 2187809,
      "distinct_traders": 82
     },
     {
      "code": "00937B",
      "name": "群益ESG投等債20",
-     "cum_net_wan": 2046504,
+     "cum_net_wan": 2062030,
      "distinct_traders": 78
+    },
+    {
+     "code": "3008",
+     "name": "大立光",
+     "cum_net_wan": 1965169,
+     "distinct_traders": 82
     },
     {
      "code": "00403A",
      "name": "主動統一升級50",
-     "cum_net_wan": 1893048,
+     "cum_net_wan": 1899888,
      "distinct_traders": 80
     },
     {
      "code": "3293",
      "name": "鈊象",
-     "cum_net_wan": 1734746,
+     "cum_net_wan": 1767658,
      "distinct_traders": 82
     },
     {
-     "code": "1802",
-     "name": "台玻",
-     "cum_net_wan": 1656098,
-     "distinct_traders": 82
+     "code": "00679B",
+     "name": "元大美債20年",
+     "cum_net_wan": 1593975,
+     "distinct_traders": 75
     }
    ],
    "row_count": 10,
    "truncated": false,
-   "elapsed_s": 2.02
+   "elapsed_s": 1.25
   },
   "7": {
    "title": "每天 daily_chips row 數",
@@ -1807,11 +1807,17 @@
      "row_count": 10668,
      "traders_active": 81,
      "branches_active": 111
+    },
+    {
+     "date": "20261218",
+     "row_count": 10650,
+     "traders_active": 81,
+     "branches_active": 111
     }
    ],
-   "row_count": 133,
+   "row_count": 134,
    "truncated": false,
-   "elapsed_s": 0.18
+   "elapsed_s": 0.12
   },
   "8": {
    "title": "跨日聯動: 連續加碼同一檔 5+ 天的 trader×stock 對",
@@ -1829,246 +1835,246 @@
      "trader": "麥格理",
      "code": "2330",
      "stock_name": "台積電",
-     "days": 133,
-     "cum_buy_wan": 26909925,
-     "cum_buy_lot": 114239
+     "days": 134,
+     "cum_buy_wan": 27530828,
+     "cum_buy_lot": 117141
     },
     {
      "trader": "迷你哥/松山哥",
      "code": "2330",
      "stock_name": "台積電",
-     "days": 133,
-     "cum_buy_wan": 25133759,
-     "cum_buy_lot": 108649
+     "days": 134,
+     "cum_buy_wan": 25305231,
+     "cum_buy_lot": 109456
     },
     {
      "trader": "張濬安(航海王)",
      "code": "2330",
      "stock_name": "台積電",
-     "days": 133,
-     "cum_buy_wan": 18773185,
-     "cum_buy_lot": 80772
+     "days": 134,
+     "cum_buy_wan": 18806842,
+     "cum_buy_lot": 80930
     },
     {
      "trader": "陳族元",
      "code": "2330",
      "stock_name": "台積電",
-     "days": 133,
-     "cum_buy_wan": 16636121,
-     "cum_buy_lot": 71384
+     "days": 134,
+     "cum_buy_wan": 16726733,
+     "cum_buy_lot": 71810
     },
     {
      "trader": "陳族元",
      "code": "2454",
      "stock_name": "聯發科",
-     "days": 133,
-     "cum_buy_wan": 11057524,
-     "cum_buy_lot": 27173
+     "days": 134,
+     "cum_buy_wan": 11085112,
+     "cum_buy_lot": 27249
     },
     {
      "trader": "國泰敦南(散戶混合)",
      "code": "00631L",
      "stock_name": "元大台灣50正2",
-     "days": 133,
-     "cum_buy_wan": 7321689,
-     "cum_buy_lot": 2299087
+     "days": 134,
+     "cum_buy_wan": 7378981,
+     "cum_buy_lot": 2322652
     },
     {
      "trader": "陳族元",
      "code": "2303",
      "stock_name": "聯電",
-     "days": 133,
-     "cum_buy_wan": 7139032,
-     "cum_buy_lot": 522549
+     "days": 134,
+     "cum_buy_wan": 7140170,
+     "cum_buy_lot": 522681
     },
     {
      "trader": "林滄海",
      "code": "2330",
      "stock_name": "台積電",
-     "days": 133,
-     "cum_buy_wan": 6745989,
-     "cum_buy_lot": 28857
+     "days": 134,
+     "cum_buy_wan": 6776909,
+     "cum_buy_lot": 29002
     },
     {
      "trader": "張濬安(航海王)",
      "code": "2408",
      "stock_name": "南亞科",
-     "days": 133,
-     "cum_buy_wan": 5803959,
-     "cum_buy_lot": 130869
+     "days": 134,
+     "cum_buy_wan": 5838658,
+     "cum_buy_lot": 132031
     },
     {
      "trader": "張濬安(航海王)",
      "code": "3037",
      "stock_name": "欣興",
-     "days": 133,
-     "cum_buy_wan": 5342225,
-     "cum_buy_lot": 60209
+     "days": 134,
+     "cum_buy_wan": 5410839,
+     "cum_buy_lot": 61292
     },
     {
      "trader": "強森",
      "code": "2330",
      "stock_name": "台積電",
-     "days": 133,
-     "cum_buy_wan": 5263384,
-     "cum_buy_lot": 22569
-    },
-    {
-     "trader": "林滄海",
-     "code": "2454",
-     "stock_name": "聯發科",
-     "days": 133,
-     "cum_buy_wan": 4853739,
-     "cum_buy_lot": 12103
+     "days": 134,
+     "cum_buy_wan": 5275394,
+     "cum_buy_lot": 22626
     },
     {
      "trader": "張濬安(航海王)",
      "code": "00631L",
      "stock_name": "元大台灣50正2",
-     "days": 133,
-     "cum_buy_wan": 4777550,
-     "cum_buy_lot": 1463082
+     "days": 134,
+     "cum_buy_wan": 4864146,
+     "cum_buy_lot": 1499239
+    },
+    {
+     "trader": "林滄海",
+     "code": "2454",
+     "stock_name": "聯發科",
+     "days": 134,
+     "cum_buy_wan": 4860205,
+     "cum_buy_lot": 12120
     },
     {
      "trader": "陳族元",
      "code": "0050",
      "stock_name": "元大台灣50",
-     "days": 133,
-     "cum_buy_wan": 4586421,
-     "cum_buy_lot": 451763
+     "days": 134,
+     "cum_buy_wan": 4604841,
+     "cum_buy_lot": 453796
     },
     {
      "trader": "陳族元",
      "code": "2308",
      "stock_name": "台達電",
-     "days": 133,
-     "cum_buy_wan": 4232082,
-     "cum_buy_lot": 26805
+     "days": 134,
+     "cum_buy_wan": 4250297,
+     "cum_buy_lot": 26977
     },
     {
      "trader": "張濬安(航海王)",
      "code": "00632R",
      "stock_name": "元大台灣50反1",
-     "days": 133,
-     "cum_buy_wan": 3671997,
-     "cum_buy_lot": 3401735
+     "days": 134,
+     "cum_buy_wan": 3708998,
+     "cum_buy_lot": 3434608
     },
     {
      "trader": "強森",
      "code": "2454",
      "stock_name": "聯發科",
-     "days": 133,
-     "cum_buy_wan": 3563728,
-     "cum_buy_lot": 8717
+     "days": 134,
+     "cum_buy_wan": 3576329,
+     "cum_buy_lot": 8752
     },
     {
      "trader": "林滄海",
      "code": "2303",
      "stock_name": "聯電",
-     "days": 133,
-     "cum_buy_wan": 3419363,
-     "cum_buy_lot": 251205
+     "days": 134,
+     "cum_buy_wan": 3422327,
+     "cum_buy_lot": 251549
     },
     {
      "trader": "張濬安(航海王)",
      "code": "00981A",
      "stock_name": "主動統一台股增長",
-     "days": 133,
-     "cum_buy_wan": 3195355,
-     "cum_buy_lot": 1221103
+     "days": 134,
+     "cum_buy_wan": 3197294,
+     "cum_buy_lot": 1222011
     },
     {
      "trader": "張濬安(航海王)",
      "code": "3017",
      "stock_name": "奇鋐",
-     "days": 133,
-     "cum_buy_wan": 3089833,
-     "cum_buy_lot": 10796
+     "days": 134,
+     "cum_buy_wan": 3095343,
+     "cum_buy_lot": 10818
     },
     {
      "trader": "巨人傑",
      "code": "2330",
      "stock_name": "台積電",
-     "days": 133,
-     "cum_buy_wan": 2757100,
-     "cum_buy_lot": 12060
+     "days": 134,
+     "cum_buy_wan": 2786156,
+     "cum_buy_lot": 12195
     },
     {
      "trader": "強森",
      "code": "2408",
      "stock_name": "南亞科",
-     "days": 133,
-     "cum_buy_wan": 2592850,
-     "cum_buy_lot": 59172
+     "days": 134,
+     "cum_buy_wan": 2605893,
+     "cum_buy_lot": 59601
     },
     {
      "trader": "張濬安(航海王)",
      "code": "009816",
      "stock_name": "凱基台灣TOP50",
-     "days": 133,
-     "cum_buy_wan": 2325678,
-     "cum_buy_lot": 1560273
+     "days": 134,
+     "cum_buy_wan": 2379642,
+     "cum_buy_lot": 1600814
     },
     {
      "trader": "陳律師",
      "code": "2330",
      "stock_name": "台積電",
-     "days": 133,
-     "cum_buy_wan": 2279791,
-     "cum_buy_lot": 9753
+     "days": 134,
+     "cum_buy_wan": 2287101,
+     "cum_buy_lot": 9787
     },
     {
      "trader": "強森",
      "code": "2327",
      "stock_name": "國巨*",
-     "days": 133,
-     "cum_buy_wan": 2141860,
-     "cum_buy_lot": 34368
+     "days": 134,
+     "cum_buy_wan": 2147846,
+     "cum_buy_lot": 34538
     },
     {
      "trader": "張濬安(航海王)",
      "code": "00403A",
      "stock_name": "主動統一升級50",
-     "days": 133,
-     "cum_buy_wan": 2102285,
-     "cum_buy_lot": 2044171
+     "days": 134,
+     "cum_buy_wan": 2103293,
+     "cum_buy_lot": 2045475
     },
     {
      "trader": "竹科主力分點",
      "code": "2454",
      "stock_name": "聯發科",
-     "days": 133,
-     "cum_buy_wan": 1501083,
-     "cum_buy_lot": 3694
+     "days": 134,
+     "cum_buy_wan": 1503857,
+     "cum_buy_lot": 3702
     },
     {
      "trader": "強森",
      "code": "2303",
      "stock_name": "聯電",
-     "days": 133,
-     "cum_buy_wan": 1395799,
-     "cum_buy_lot": 104306
+     "days": 134,
+     "cum_buy_wan": 1400050,
+     "cum_buy_lot": 104795
     },
     {
      "trader": "強森",
      "code": "0050",
      "stock_name": "元大台灣50",
-     "days": 133,
-     "cum_buy_wan": 1358337,
-     "cum_buy_lot": 136412
+     "days": 134,
+     "cum_buy_wan": 1379707,
+     "cum_buy_lot": 138771
     },
     {
      "trader": "陳族元",
      "code": "00981A",
      "stock_name": "主動統一台股增長",
-     "days": 133,
-     "cum_buy_wan": 1253707,
-     "cum_buy_lot": 497895
+     "days": 134,
+     "cum_buy_wan": 1262369,
+     "cum_buy_lot": 502014
     }
    ],
    "row_count": 30,
    "truncated": false,
-   "elapsed_s": 3.05
+   "elapsed_s": 1.87
   },
   "9": {
    "title": "派系初探: 兩 master 同檔同日買進次數 Top 20",
@@ -2083,127 +2089,127 @@
     {
      "master_a": "強森",
      "master_b": "張濬安(航海王)",
-     "co_buy_count": 174921,
-     "distinct_stocks": 938
+     "co_buy_count": 176297,
+     "distinct_stocks": 940
     },
     {
      "master_a": "強森",
      "master_b": "陳族元",
-     "co_buy_count": 139196,
-     "distinct_stocks": 810
+     "co_buy_count": 140310,
+     "distinct_stocks": 816
     },
     {
      "master_a": "陳族元",
      "master_b": "張濬安(航海王)",
-     "co_buy_count": 122266,
-     "distinct_stocks": 808
+     "co_buy_count": 123251,
+     "distinct_stocks": 814
     },
     {
      "master_a": "強森",
      "master_b": "林滄海",
-     "co_buy_count": 106783,
-     "distinct_stocks": 759
+     "co_buy_count": 107593,
+     "distinct_stocks": 762
     },
     {
      "master_a": "強森",
      "master_b": "陳律師",
-     "co_buy_count": 95368,
-     "distinct_stocks": 780
+     "co_buy_count": 96114,
+     "distinct_stocks": 782
     },
     {
      "master_a": "林滄海",
      "master_b": "張濬安(航海王)",
-     "co_buy_count": 93406,
-     "distinct_stocks": 746
+     "co_buy_count": 94070,
+     "distinct_stocks": 749
     },
     {
      "master_a": "強森",
      "master_b": "巨人傑",
-     "co_buy_count": 92504,
-     "distinct_stocks": 918
+     "co_buy_count": 93204,
+     "distinct_stocks": 922
     },
     {
      "master_a": "民哥",
      "master_b": "強森",
-     "co_buy_count": 88158,
-     "distinct_stocks": 933
+     "co_buy_count": 88830,
+     "distinct_stocks": 934
     },
     {
      "master_a": "張濬安(航海王)",
      "master_b": "陳律師",
-     "co_buy_count": 83754,
-     "distinct_stocks": 772
+     "co_buy_count": 84407,
+     "distinct_stocks": 773
     },
     {
      "master_a": "林滄海",
      "master_b": "陳族元",
-     "co_buy_count": 83180,
-     "distinct_stocks": 824
+     "co_buy_count": 83829,
+     "distinct_stocks": 831
     },
     {
      "master_a": "強森",
      "master_b": "蔣承翰",
-     "co_buy_count": 80136,
-     "distinct_stocks": 756
+     "co_buy_count": 80765,
+     "distinct_stocks": 757
     },
     {
      "master_a": "張濬安(航海王)",
      "master_b": "巨人傑",
-     "co_buy_count": 73105,
-     "distinct_stocks": 732
+     "co_buy_count": 73670,
+     "distinct_stocks": 734
     },
     {
      "master_a": "強森",
      "master_b": "迷你哥/松山哥",
-     "co_buy_count": 72730,
-     "distinct_stocks": 652
+     "co_buy_count": 73345,
+     "distinct_stocks": 656
     },
     {
      "master_a": "民哥",
      "master_b": "張濬安(航海王)",
-     "co_buy_count": 69772,
-     "distinct_stocks": 742
+     "co_buy_count": 70303,
+     "distinct_stocks": 744
     },
     {
      "master_a": "陳族元",
      "master_b": "陳律師",
-     "co_buy_count": 69698,
-     "distinct_stocks": 721
+     "co_buy_count": 70258,
+     "distinct_stocks": 725
     },
     {
      "master_a": "張濬安(航海王)",
      "master_b": "蔣承翰",
-     "co_buy_count": 69486,
-     "distinct_stocks": 742
+     "co_buy_count": 70049,
+     "distinct_stocks": 744
     },
     {
      "master_a": "強森",
      "master_b": "全村希望資本_村長",
-     "co_buy_count": 64246,
-     "distinct_stocks": 623
+     "co_buy_count": 65398,
+     "distinct_stocks": 627
     },
     {
      "master_a": "張濬安(航海王)",
      "master_b": "迷你哥/松山哥",
-     "co_buy_count": 62601,
-     "distinct_stocks": 664
+     "co_buy_count": 63131,
+     "distinct_stocks": 667
     },
     {
      "master_a": "強森",
      "master_b": "竹科主力分點",
-     "co_buy_count": 62292,
-     "distinct_stocks": 666
+     "co_buy_count": 62758,
+     "distinct_stocks": 669
     },
     {
      "master_a": "強森",
      "master_b": "江士勳",
-     "co_buy_count": 60866,
-     "distinct_stocks": 675
+     "co_buy_count": 61331,
+     "distinct_stocks": 679
     }
    ],
    "row_count": 20,
    "truncated": false,
-   "elapsed_s": 20.73
+   "elapsed_s": 13.12
   },
   "10": {
    "title": "隔日沖驗證: 昨日漲停買進 + 今日賣出 (T+1 flip)",
@@ -2220,309 +2226,309 @@
    ],
    "rows": [
     {
-     "master": "陳族元",
-     "code": "8299",
-     "stock_name": "群聯",
-     "buy_date": "20261216",
-     "buy_lots": 1,
-     "sell_date": "20261217",
-     "sell_lots": 312,
-     "flip_pct": 31200.0
-    },
-    {
-     "master": "張濬安(航海王)",
-     "code": "3260",
-     "stock_name": "威剛",
-     "buy_date": "20261216",
-     "buy_lots": 3,
-     "sell_date": "20261217",
-     "sell_lots": 722,
-     "flip_pct": 24066.7
-    },
-    {
-     "master": "陳律師",
-     "code": "3661",
-     "stock_name": "世芯-KY",
-     "buy_date": "20261216",
-     "buy_lots": 1,
-     "sell_date": "20261217",
-     "sell_lots": 232,
-     "flip_pct": 23200.0
+     "master": "迷你哥/松山哥",
+     "code": "1802",
+     "stock_name": "台玻",
+     "buy_date": "20261217",
+     "buy_lots": 2,
+     "sell_date": "20261218",
+     "sell_lots": 8716,
+     "flip_pct": 435800.0
     },
     {
      "master": "迷你哥/松山哥",
-     "code": "3661",
-     "stock_name": "世芯-KY",
-     "buy_date": "20261216",
+     "code": "1802",
+     "stock_name": "台玻",
+     "buy_date": "20261217",
      "buy_lots": 2,
-     "sell_date": "20261217",
-     "sell_lots": 364,
-     "flip_pct": 18200.0
-    },
-    {
-     "master": "陳律師",
-     "code": "3661",
-     "stock_name": "世芯-KY",
-     "buy_date": "20261216",
-     "buy_lots": 2,
-     "sell_date": "20261217",
-     "sell_lots": 232,
-     "flip_pct": 11600.0
-    },
-    {
-     "master": "陳律師",
-     "code": "3661",
-     "stock_name": "世芯-KY",
-     "buy_date": "20261216",
-     "buy_lots": 2,
-     "sell_date": "20261217",
-     "sell_lots": 232,
-     "flip_pct": 11600.0
-    },
-    {
-     "master": "陳族元",
-     "code": "8299",
-     "stock_name": "群聯",
-     "buy_date": "20261216",
-     "buy_lots": 3,
-     "sell_date": "20261217",
-     "sell_lots": 312,
-     "flip_pct": 10400.0
+     "sell_date": "20261218",
+     "sell_lots": 2779,
+     "flip_pct": 138950.0
     },
     {
      "master": "迷你哥/松山哥",
-     "code": "6669",
-     "stock_name": "緯穎",
-     "buy_date": "20261216",
-     "buy_lots": 4,
-     "sell_date": "20261217",
-     "sell_lots": 362,
-     "flip_pct": 9050.0
-    },
-    {
-     "master": "張濬安(航海王)",
-     "code": "6213",
-     "stock_name": "聯茂",
-     "buy_date": "20261216",
-     "buy_lots": 1,
-     "sell_date": "20261217",
-     "sell_lots": 83,
-     "flip_pct": 8300.0
-    },
-    {
-     "master": "張濬安(航海王)",
-     "code": "6213",
-     "stock_name": "聯茂",
-     "buy_date": "20261216",
-     "buy_lots": 1,
-     "sell_date": "20261217",
-     "sell_lots": 83,
-     "flip_pct": 8300.0
-    },
-    {
-     "master": "張濬安(航海王)",
-     "code": "6213",
-     "stock_name": "聯茂",
-     "buy_date": "20261216",
-     "buy_lots": 1,
-     "sell_date": "20261217",
-     "sell_lots": 83,
-     "flip_pct": 8300.0
-    },
-    {
-     "master": "張濬安(航海王)",
-     "code": "6669",
-     "stock_name": "緯穎",
-     "buy_date": "20261216",
-     "buy_lots": 1,
-     "sell_date": "20261217",
-     "sell_lots": 78,
-     "flip_pct": 7800.0
-    },
-    {
-     "master": "張濬安(航海王)",
-     "code": "6669",
-     "stock_name": "緯穎",
-     "buy_date": "20261216",
-     "buy_lots": 1,
-     "sell_date": "20261217",
-     "sell_lots": 78,
-     "flip_pct": 7800.0
-    },
-    {
-     "master": "林滄海",
-     "code": "6285",
-     "stock_name": "啟��",
-     "buy_date": "20261216",
-     "buy_lots": 1,
-     "sell_date": "20261217",
-     "sell_lots": 74,
-     "flip_pct": 7400.0
-    },
-    {
-     "master": "全村希望資本_村長",
-     "code": "3036",
-     "stock_name": "文曄",
-     "buy_date": "20261216",
-     "buy_lots": 1,
-     "sell_date": "20261217",
-     "sell_lots": 73,
-     "flip_pct": 7300.0
-    },
-    {
-     "master": "林滄海",
-     "code": "6285",
-     "stock_name": "啟��",
-     "buy_date": "20261216",
-     "buy_lots": 1,
-     "sell_date": "20261217",
-     "sell_lots": 69,
-     "flip_pct": 6900.0
-    },
-    {
-     "master": "麥格理",
-     "code": "3036",
-     "stock_name": "文曄",
-     "buy_date": "20261216",
-     "buy_lots": 3,
-     "sell_date": "20261217",
-     "sell_lots": 189,
-     "flip_pct": 6300.0
-    },
-    {
-     "master": "張濬安(航海王)",
-     "code": "2344",
-     "stock_name": "華邦電",
-     "buy_date": "20261216",
-     "buy_lots": 10,
-     "sell_date": "20261217",
-     "sell_lots": 620,
-     "flip_pct": 6200.0
-    },
-    {
-     "master": "張濬安(航海王)",
-     "code": "2409",
-     "stock_name": "友達",
-     "buy_date": "20261216",
-     "buy_lots": 21,
-     "sell_date": "20261217",
-     "sell_lots": 1135,
-     "flip_pct": 5404.8
-    },
-    {
-     "master": "陳族元",
-     "code": "8299",
-     "stock_name": "群聯",
-     "buy_date": "20261216",
+     "code": "1815",
+     "stock_name": "富喬",
+     "buy_date": "20261217",
      "buy_lots": 6,
-     "sell_date": "20261217",
-     "sell_lots": 312,
-     "flip_pct": 5200.0
+     "sell_date": "20261218",
+     "sell_lots": 7447,
+     "flip_pct": 124116.7
     },
     {
      "master": "張濬安(航海王)",
-     "code": "2409",
-     "stock_name": "友達",
-     "buy_date": "20261216",
-     "buy_lots": 22,
-     "sell_date": "20261217",
-     "sell_lots": 1135,
-     "flip_pct": 5159.1
+     "code": "1815",
+     "stock_name": "富喬",
+     "buy_date": "20261217",
+     "buy_lots": 3,
+     "sell_date": "20261218",
+     "sell_lots": 2837,
+     "flip_pct": 94566.7
     },
     {
      "master": "張濬安(航海王)",
-     "code": "2409",
-     "stock_name": "友達",
-     "buy_date": "20261216",
-     "buy_lots": 23,
-     "sell_date": "20261217",
-     "sell_lots": 1135,
-     "flip_pct": 4934.8
-    },
-    {
-     "master": "張濬安(航海王)",
-     "code": "3661",
-     "stock_name": "世芯-KY",
-     "buy_date": "20261216",
+     "code": "6285",
+     "stock_name": "啟��",
+     "buy_date": "20261217",
      "buy_lots": 1,
-     "sell_date": "20261217",
-     "sell_lots": 49,
-     "flip_pct": 4900.0
+     "sell_date": "20261218",
+     "sell_lots": 889,
+     "flip_pct": 88900.0
     },
     {
      "master": "張濬安(航海王)",
-     "code": "3661",
-     "stock_name": "世芯-KY",
-     "buy_date": "20261216",
-     "buy_lots": 1,
-     "sell_date": "20261217",
-     "sell_lots": 49,
-     "flip_pct": 4900.0
+     "code": "1802",
+     "stock_name": "台玻",
+     "buy_date": "20261217",
+     "buy_lots": 10,
+     "sell_date": "20261218",
+     "sell_lots": 7141,
+     "flip_pct": 71410.0
     },
     {
      "master": "蔣承翰",
-     "code": "3691",
-     "stock_name": "碩禾",
-     "buy_date": "20261216",
+     "code": "6213",
+     "stock_name": "聯茂",
+     "buy_date": "20261217",
      "buy_lots": 1,
-     "sell_date": "20261217",
-     "sell_lots": 49,
-     "flip_pct": 4900.0
+     "sell_date": "20261218",
+     "sell_lots": 663,
+     "flip_pct": 66300.0
+    },
+    {
+     "master": "林滄海",
+     "code": "2344",
+     "stock_name": "華邦電",
+     "buy_date": "20261217",
+     "buy_lots": 3,
+     "sell_date": "20261218",
+     "sell_lots": 1563,
+     "flip_pct": 52100.0
+    },
+    {
+     "master": "迷你哥/松山哥",
+     "code": "3105",
+     "stock_name": "穩懋",
+     "buy_date": "20261217",
+     "buy_lots": 8,
+     "sell_date": "20261218",
+     "sell_lots": 4129,
+     "flip_pct": 51612.5
+    },
+    {
+     "master": "迷你哥/松山哥",
+     "code": "6285",
+     "stock_name": "啟��",
+     "buy_date": "20261217",
+     "buy_lots": 6,
+     "sell_date": "20261218",
+     "sell_lots": 2935,
+     "flip_pct": 48916.7
     },
     {
      "master": "張濬安(航海王)",
-     "code": "3661",
-     "stock_name": "世芯-KY",
-     "buy_date": "20261216",
-     "buy_lots": 1,
-     "sell_date": "20261217",
-     "sell_lots": 48,
-     "flip_pct": 4800.0
+     "code": "3105",
+     "stock_name": "穩懋",
+     "buy_date": "20261217",
+     "buy_lots": 4,
+     "sell_date": "20261218",
+     "sell_lots": 1650,
+     "flip_pct": 41250.0
     },
     {
      "master": "張濬安(航海王)",
-     "code": "3661",
-     "stock_name": "世芯-KY",
-     "buy_date": "20261216",
-     "buy_lots": 1,
-     "sell_date": "20261217",
-     "sell_lots": 48,
-     "flip_pct": 4800.0
-    },
-    {
-     "master": "民哥",
-     "code": "3036",
-     "stock_name": "文曄",
-     "buy_date": "20261216",
-     "buy_lots": 1,
-     "sell_date": "20261217",
-     "sell_lots": 48,
-     "flip_pct": 4800.0
+     "code": "1815",
+     "stock_name": "富喬",
+     "buy_date": "20261217",
+     "buy_lots": 7,
+     "sell_date": "20261218",
+     "sell_lots": 2837,
+     "flip_pct": 40528.6
     },
     {
      "master": "張濬安(航海王)",
-     "code": "6614",
-     "stock_name": "資拓宏宇",
-     "buy_date": "20261216",
-     "buy_lots": 2,
-     "sell_date": "20261217",
-     "sell_lots": 90,
-     "flip_pct": 4500.0
+     "code": "1802",
+     "stock_name": "台玻",
+     "buy_date": "20261217",
+     "buy_lots": 10,
+     "sell_date": "20261218",
+     "sell_lots": 3592,
+     "flip_pct": 35920.0
+    },
+    {
+     "master": "張濬安(航海王)",
+     "code": "1815",
+     "stock_name": "富喬",
+     "buy_date": "20261217",
+     "buy_lots": 3,
+     "sell_date": "20261218",
+     "sell_lots": 1015,
+     "flip_pct": 33833.3
+    },
+    {
+     "master": "林滄海",
+     "code": "1802",
+     "stock_name": "台玻",
+     "buy_date": "20261217",
+     "buy_lots": 1,
+     "sell_date": "20261218",
+     "sell_lots": 324,
+     "flip_pct": 32400.0
+    },
+    {
+     "master": "林滄海",
+     "code": "1802",
+     "stock_name": "台玻",
+     "buy_date": "20261217",
+     "buy_lots": 1,
+     "sell_date": "20261218",
+     "sell_lots": 324,
+     "flip_pct": 32400.0
     },
     {
      "master": "陳族元",
-     "code": "2344",
-     "stock_name": "華邦電",
-     "buy_date": "20261216",
-     "buy_lots": 8,
-     "sell_date": "20261217",
-     "sell_lots": 355,
-     "flip_pct": 4437.5
+     "code": "1802",
+     "stock_name": "台玻",
+     "buy_date": "20261217",
+     "buy_lots": 1,
+     "sell_date": "20261218",
+     "sell_lots": 321,
+     "flip_pct": 32100.0
+    },
+    {
+     "master": "張濬安(航海王)",
+     "code": "6442",
+     "stock_name": "光聖",
+     "buy_date": "20261217",
+     "buy_lots": 1,
+     "sell_date": "20261218",
+     "sell_lots": 319,
+     "flip_pct": 31900.0
+    },
+    {
+     "master": "迷你哥/松山哥",
+     "code": "1303",
+     "stock_name": "南亞",
+     "buy_date": "20261217",
+     "buy_lots": 10,
+     "sell_date": "20261218",
+     "sell_lots": 3162,
+     "flip_pct": 31620.0
+    },
+    {
+     "master": "張濬安(航海王)",
+     "code": "6285",
+     "stock_name": "啟��",
+     "buy_date": "20261217",
+     "buy_lots": 3,
+     "sell_date": "20261218",
+     "sell_lots": 889,
+     "flip_pct": 29633.3
+    },
+    {
+     "master": "強森",
+     "code": "1802",
+     "stock_name": "台玻",
+     "buy_date": "20261217",
+     "buy_lots": 7,
+     "sell_date": "20261218",
+     "sell_lots": 2066,
+     "flip_pct": 29514.3
+    },
+    {
+     "master": "陳族元",
+     "code": "1303",
+     "stock_name": "南亞",
+     "buy_date": "20261217",
+     "buy_lots": 46,
+     "sell_date": "20261218",
+     "sell_lots": 12558,
+     "flip_pct": 27300.0
+    },
+    {
+     "master": "林滄海",
+     "code": "6213",
+     "stock_name": "聯茂",
+     "buy_date": "20261217",
+     "buy_lots": 2,
+     "sell_date": "20261218",
+     "sell_lots": 518,
+     "flip_pct": 25900.0
+    },
+    {
+     "master": "全村希望資本_村長",
+     "code": "1802",
+     "stock_name": "台玻",
+     "buy_date": "20261217",
+     "buy_lots": 1,
+     "sell_date": "20261218",
+     "sell_lots": 256,
+     "flip_pct": 25600.0
+    },
+    {
+     "master": "張濬安(航海王)",
+     "code": "2464",
+     "stock_name": "盟立",
+     "buy_date": "20261217",
+     "buy_lots": 1,
+     "sell_date": "20261218",
+     "sell_lots": 240,
+     "flip_pct": 24000.0
+    },
+    {
+     "master": "全村希望資本_村長",
+     "code": "1802",
+     "stock_name": "台玻",
+     "buy_date": "20261217",
+     "buy_lots": 1,
+     "sell_date": "20261218",
+     "sell_lots": 237,
+     "flip_pct": 23700.0
+    },
+    {
+     "master": "全村希望資本_村長",
+     "code": "1802",
+     "stock_name": "台玻",
+     "buy_date": "20261217",
+     "buy_lots": 1,
+     "sell_date": "20261218",
+     "sell_lots": 233,
+     "flip_pct": 23300.0
+    },
+    {
+     "master": "張濬安(航海王)",
+     "code": "1802",
+     "stock_name": "台玻",
+     "buy_date": "20261217",
+     "buy_lots": 33,
+     "sell_date": "20261218",
+     "sell_lots": 7141,
+     "flip_pct": 21639.4
+    },
+    {
+     "master": "巨人傑",
+     "code": "1802",
+     "stock_name": "台玻",
+     "buy_date": "20261217",
+     "buy_lots": 1,
+     "sell_date": "20261218",
+     "sell_lots": 208,
+     "flip_pct": 20800.0
+    },
+    {
+     "master": "張濬安(航海王)",
+     "code": "1802",
+     "stock_name": "台玻",
+     "buy_date": "20261217",
+     "buy_lots": 10,
+     "sell_date": "20261218",
+     "sell_lots": 2066,
+     "flip_pct": 20660.0
     }
    ],
    "row_count": 30,
    "truncated": false,
-   "elapsed_s": 0.03
+   "elapsed_s": 0.04
   },
   "11": {
    "title": "處置股獵手: 處置中個股累積買進 Top trader",
@@ -2739,7 +2745,7 @@
    ],
    "row_count": 25,
    "truncated": false,
-   "elapsed_s": 1.85
+   "elapsed_s": 1.15
   },
   "12": {
    "title": "Master 風格畫像: 各 master 漲停買進 vs 一般買進比",
@@ -2754,148 +2760,148 @@
    "rows": [
     {
      "master": "蔣承翰",
-     "lu_buy_wan": 23027185,
-     "normal_buy_wan": 38423417,
-     "lu_pct": 37.5,
-     "active_days": 133
+     "lu_buy_wan": 23107317,
+     "normal_buy_wan": 38694465,
+     "lu_pct": 37.4,
+     "active_days": 134
     },
     {
      "master": "台新台北(緯穎台燿主力)",
-     "lu_buy_wan": 2116793,
-     "normal_buy_wan": 5999809,
-     "lu_pct": 26.1,
-     "active_days": 47
+     "lu_buy_wan": 2166438,
+     "normal_buy_wan": 6113946,
+     "lu_pct": 26.2,
+     "active_days": 48
     },
     {
      "master": "優式資本",
-     "lu_buy_wan": 10595302,
-     "normal_buy_wan": 33946138,
-     "lu_pct": 23.8,
-     "active_days": 133
+     "lu_buy_wan": 10607034,
+     "normal_buy_wan": 34241312,
+     "lu_pct": 23.7,
+     "active_days": 134
     },
     {
      "master": "富邦證券",
-     "lu_buy_wan": 52934304,
-     "normal_buy_wan": 195373003,
-     "lu_pct": 21.3,
-     "active_days": 133
+     "lu_buy_wan": 53069373,
+     "normal_buy_wan": 198205427,
+     "lu_pct": 21.1,
+     "active_days": 134
     },
     {
      "master": "林滄海",
-     "lu_buy_wan": 15754704,
-     "normal_buy_wan": 65163914,
-     "lu_pct": 19.5,
-     "active_days": 133
+     "lu_buy_wan": 15812567,
+     "normal_buy_wan": 65619189,
+     "lu_pct": 19.4,
+     "active_days": 134
     },
     {
      "master": "竹科強勢地緣",
-     "lu_buy_wan": 2426187,
-     "normal_buy_wan": 11329185,
+     "lu_buy_wan": 2432003,
+     "normal_buy_wan": 11388614,
      "lu_pct": 17.6,
-     "active_days": 133
+     "active_days": 134
     },
     {
      "master": "Tradow",
-     "lu_buy_wan": 1518129,
-     "normal_buy_wan": 7598105,
-     "lu_pct": 16.7,
-     "active_days": 133
+     "lu_buy_wan": 1523414,
+     "normal_buy_wan": 7646867,
+     "lu_pct": 16.6,
+     "active_days": 134
     },
     {
      "master": "嘉義幫",
-     "lu_buy_wan": 3236277,
-     "normal_buy_wan": 16606825,
+     "lu_buy_wan": 3238730,
+     "normal_buy_wan": 16690696,
      "lu_pct": 16.3,
-     "active_days": 133
-    },
-    {
-     "master": "迷你哥/松山哥",
-     "lu_buy_wan": 43404434,
-     "normal_buy_wan": 222098385,
-     "lu_pct": 16.3,
-     "active_days": 133
+     "active_days": 134
     },
     {
      "master": "民哥",
-     "lu_buy_wan": 3940256,
-     "normal_buy_wan": 20339399,
+     "lu_buy_wan": 3955501,
+     "normal_buy_wan": 20459151,
      "lu_pct": 16.2,
-     "active_days": 133
+     "active_days": 134
+    },
+    {
+     "master": "迷你哥/松山哥",
+     "lu_buy_wan": 43561112,
+     "normal_buy_wan": 225692889,
+     "lu_pct": 16.2,
+     "active_days": 134
     },
     {
      "master": "A級內部人分點(永豐金-敦北)",
-     "lu_buy_wan": 556459,
-     "normal_buy_wan": 3091214,
-     "lu_pct": 15.3,
-     "active_days": 45
+     "lu_buy_wan": 557958,
+     "normal_buy_wan": 3158733,
+     "lu_pct": 15.0,
+     "active_days": 46
     },
     {
      "master": "張濬安(航海王)",
-     "lu_buy_wan": 33422765,
-     "normal_buy_wan": 208479027,
-     "lu_pct": 13.8,
-     "active_days": 133
+     "lu_buy_wan": 33534124,
+     "normal_buy_wan": 210502466,
+     "lu_pct": 13.7,
+     "active_days": 134
     },
     {
      "master": "陳族元",
-     "lu_buy_wan": 29037733,
-     "normal_buy_wan": 182904994,
-     "lu_pct": 13.7,
-     "active_days": 133
+     "lu_buy_wan": 29111708,
+     "normal_buy_wan": 185036985,
+     "lu_pct": 13.6,
+     "active_days": 134
     },
     {
      "master": "陳律師",
-     "lu_buy_wan": 6879734,
-     "normal_buy_wan": 48339849,
-     "lu_pct": 12.5,
-     "active_days": 133
+     "lu_buy_wan": 6888568,
+     "normal_buy_wan": 48796521,
+     "lu_pct": 12.4,
+     "active_days": 134
     },
     {
      "master": "統一南京(強勢未知)",
-     "lu_buy_wan": 1441249,
-     "normal_buy_wan": 10280971,
+     "lu_buy_wan": 1454615,
+     "normal_buy_wan": 10350618,
      "lu_pct": 12.3,
-     "active_days": 133
+     "active_days": 134
     },
     {
      "master": "A級內部人分點(凱基-豐中)",
-     "lu_buy_wan": 159947,
-     "normal_buy_wan": 1307160,
-     "lu_pct": 10.9,
-     "active_days": 45
+     "lu_buy_wan": 160474,
+     "normal_buy_wan": 1340020,
+     "lu_pct": 10.7,
+     "active_days": 46
     },
     {
      "master": "志誠資本",
-     "lu_buy_wan": 679081,
-     "normal_buy_wan": 5984904,
+     "lu_buy_wan": 681816,
+     "normal_buy_wan": 6018062,
      "lu_pct": 10.2,
-     "active_days": 133
+     "active_days": 134
     },
     {
      "master": "群益大安(強勢波段)",
-     "lu_buy_wan": 1255204,
-     "normal_buy_wan": 11107845,
-     "lu_pct": 10.2,
-     "active_days": 133
-    },
-    {
-     "master": "凱基永和(大立光主力賣壓)",
-     "lu_buy_wan": 100196,
-     "normal_buy_wan": 927134,
-     "lu_pct": 9.8,
-     "active_days": 47
+     "lu_buy_wan": 1255463,
+     "normal_buy_wan": 11174687,
+     "lu_pct": 10.1,
+     "active_days": 134
     },
     {
      "master": "巨人傑",
-     "lu_buy_wan": 3766677,
-     "normal_buy_wan": 34642577,
+     "lu_buy_wan": 3767844,
+     "normal_buy_wan": 34847392,
      "lu_pct": 9.8,
-     "active_days": 133
+     "active_days": 134
+    },
+    {
+     "master": "凱基永和(大立光主力賣壓)",
+     "lu_buy_wan": 100215,
+     "normal_buy_wan": 940458,
+     "lu_pct": 9.6,
+     "active_days": 48
     }
    ],
    "row_count": 20,
    "truncated": false,
-   "elapsed_s": 0.43
+   "elapsed_s": 0.28
   },
   "13": {
    "title": "每日最強 master (當日總買金額)",
@@ -2907,6 +2913,492 @@
     "row_count"
    ],
    "rows": [
+    {
+     "date": "20261218",
+     "top_master": "兩年確認分點(元大證券)",
+     "day_buy_wan": 8480667,
+     "row_count": 89
+    },
+    {
+     "date": "20261218",
+     "top_master": "摩根士丹利",
+     "day_buy_wan": 5791227,
+     "row_count": 88
+    },
+    {
+     "date": "20261218",
+     "top_master": "凱基台北(當沖高手聚集)",
+     "day_buy_wan": 4413381,
+     "row_count": 92
+    },
+    {
+     "date": "20261218",
+     "top_master": "迷你哥/松山哥",
+     "day_buy_wan": 3751182,
+     "row_count": 252
+    },
+    {
+     "date": "20261218",
+     "top_master": "美林",
+     "day_buy_wan": 3728561,
+     "row_count": 87
+    },
+    {
+     "date": "20261218",
+     "top_master": "摩根大通",
+     "day_buy_wan": 3685560,
+     "row_count": 88
+    },
+    {
+     "date": "20261218",
+     "top_master": "高盛",
+     "day_buy_wan": 3639954,
+     "row_count": 84
+    },
+    {
+     "date": "20261218",
+     "top_master": "瑞銀",
+     "day_buy_wan": 3612606,
+     "row_count": 89
+    },
+    {
+     "date": "20261218",
+     "top_master": "富邦證券",
+     "day_buy_wan": 2967492,
+     "row_count": 88
+    },
+    {
+     "date": "20261218",
+     "top_master": "陳族元",
+     "day_buy_wan": 2205966,
+     "row_count": 407
+    },
+    {
+     "date": "20261218",
+     "top_master": "張濬安(航海王)",
+     "day_buy_wan": 2134798,
+     "row_count": 493
+    },
+    {
+     "date": "20261218",
+     "top_master": "麥格理",
+     "day_buy_wan": 1773269,
+     "row_count": 71
+    },
+    {
+     "date": "20261218",
+     "top_master": "國泰敦南(散戶混合)",
+     "day_buy_wan": 1509716,
+     "row_count": 100
+    },
+    {
+     "date": "20261218",
+     "top_master": "花旗環球",
+     "day_buy_wan": 1122387,
+     "row_count": 75
+    },
+    {
+     "date": "20261218",
+     "top_master": "匯豐 HSBC",
+     "day_buy_wan": 1007939,
+     "row_count": 62
+    },
+    {
+     "date": "20261218",
+     "top_master": "凱基證券",
+     "day_buy_wan": 736630,
+     "row_count": 86
+    },
+    {
+     "date": "20261218",
+     "top_master": "永豐匯立(台燿賣壓)",
+     "day_buy_wan": 552014,
+     "row_count": 57
+    },
+    {
+     "date": "20261218",
+     "top_master": "林滄海",
+     "day_buy_wan": 513138,
+     "row_count": 295
+    },
+    {
+     "date": "20261218",
+     "top_master": "陳律師",
+     "day_buy_wan": 465506,
+     "row_count": 274
+    },
+    {
+     "date": "20261218",
+     "top_master": "兩年確認分點(玉山證券)",
+     "day_buy_wan": 445551,
+     "row_count": 79
+    },
+    {
+     "date": "20261218",
+     "top_master": "兆豐證券",
+     "day_buy_wan": 433826,
+     "row_count": 66
+    },
+    {
+     "date": "20261218",
+     "top_master": "強森",
+     "day_buy_wan": 372501,
+     "row_count": 568
+    },
+    {
+     "date": "20261218",
+     "top_master": "蔣承翰",
+     "day_buy_wan": 351179,
+     "row_count": 229
+    },
+    {
+     "date": "20261218",
+     "top_master": "優式資本",
+     "day_buy_wan": 306905,
+     "row_count": 72
+    },
+    {
+     "date": "20261218",
+     "top_master": "全村希望資本_村長",
+     "day_buy_wan": 285591,
+     "row_count": 398
+    },
+    {
+     "date": "20261218",
+     "top_master": "江士勳",
+     "day_buy_wan": 260452,
+     "row_count": 173
+    },
+    {
+     "date": "20261218",
+     "top_master": "兩年確認分點(第一金)",
+     "day_buy_wan": 210110,
+     "row_count": 70
+    },
+    {
+     "date": "20261218",
+     "top_master": "巨人傑",
+     "day_buy_wan": 205982,
+     "row_count": 239
+    },
+    {
+     "date": "20261218",
+     "top_master": "竹科主力分點",
+     "day_buy_wan": 191752,
+     "row_count": 164
+    },
+    {
+     "date": "20261218",
+     "top_master": "焦家",
+     "day_buy_wan": 172571,
+     "row_count": 243
+    },
+    {
+     "date": "20261218",
+     "top_master": "台新台北(緯穎台燿主力)",
+     "day_buy_wan": 163782,
+     "row_count": 71
+    },
+    {
+     "date": "20261218",
+     "top_master": "臺銀證券",
+     "day_buy_wan": 152185,
+     "row_count": 84
+    },
+    {
+     "date": "20261218",
+     "top_master": "謝孟恭(股癌)",
+     "day_buy_wan": 151775,
+     "row_count": 90
+    },
+    {
+     "date": "20261218",
+     "top_master": "布哥/n_nchang",
+     "day_buy_wan": 143344,
+     "row_count": 87
+    },
+    {
+     "date": "20261218",
+     "top_master": "民哥",
+     "day_buy_wan": 134997,
+     "row_count": 220
+    },
+    {
+     "date": "20261218",
+     "top_master": "大牌分析師",
+     "day_buy_wan": 112722,
+     "row_count": 85
+    },
+    {
+     "date": "20261218",
+     "top_master": "A級內部人分點(富邦-敦南)",
+     "day_buy_wan": 101600,
+     "row_count": 79
+    },
+    {
+     "date": "20261218",
+     "top_master": "丁凌全",
+     "day_buy_wan": 96888,
+     "row_count": 84
+    },
+    {
+     "date": "20261218",
+     "top_master": "謝明彧大哥(華南永昌)",
+     "day_buy_wan": 96792,
+     "row_count": 142
+    },
+    {
+     "date": "20261218",
+     "top_master": "嘉義幫",
+     "day_buy_wan": 86323,
+     "row_count": 82
+    },
+    {
+     "date": "20261218",
+     "top_master": "統一南京(強勢未知)",
+     "day_buy_wan": 83012,
+     "row_count": 74
+    },
+    {
+     "date": "20261218",
+     "top_master": "永豐中正(濾能內部人賣壓)",
+     "day_buy_wan": 75878,
+     "row_count": 83
+    },
+    {
+     "date": "20261218",
+     "top_master": "宋福祥",
+     "day_buy_wan": 72934,
+     "row_count": 76
+    },
+    {
+     "date": "20261218",
+     "top_master": "A級內部人分點(永豐金-敦北)",
+     "day_buy_wan": 69017,
+     "row_count": 83
+    },
+    {
+     "date": "20261218",
+     "top_master": "群益大安(強勢波段)",
+     "day_buy_wan": 67100,
+     "row_count": 63
+    },
+    {
+     "date": "20261218",
+     "top_master": "竹科強勢地緣",
+     "day_buy_wan": 65245,
+     "row_count": 83
+    },
+    {
+     "date": "20261218",
+     "top_master": "兩年確認分點(凱基-中山)",
+     "day_buy_wan": 63466,
+     "row_count": 79
+    },
+    {
+     "date": "20261218",
+     "top_master": "Krenz(再多一位數本人)",
+     "day_buy_wan": 60574,
+     "row_count": 81
+    },
+    {
+     "date": "20261218",
+     "top_master": "A級內部人分點(玉山-城中)",
+     "day_buy_wan": 60265,
+     "row_count": 81
+    },
+    {
+     "date": "20261218",
+     "top_master": "華南永昌中正(未知大哥)",
+     "day_buy_wan": 55337,
+     "row_count": 75
+    },
+    {
+     "date": "20261218",
+     "top_master": "Tradow",
+     "day_buy_wan": 54047,
+     "row_count": 93
+    },
+    {
+     "date": "20261218",
+     "top_master": "A級內部人分點(富邦-新板)",
+     "day_buy_wan": 51571,
+     "row_count": 76
+    },
+    {
+     "date": "20261218",
+     "top_master": "陳泊澔",
+     "day_buy_wan": 49107,
+     "row_count": 78
+    },
+    {
+     "date": "20261218",
+     "top_master": "東億資本",
+     "day_buy_wan": 48380,
+     "row_count": 81
+    },
+    {
+     "date": "20261218",
+     "top_master": "永豐天母(老錢)",
+     "day_buy_wan": 46592,
+     "row_count": 80
+    },
+    {
+     "date": "20261218",
+     "top_master": "A級內部人分點(群益金鼎-古亭)",
+     "day_buy_wan": 41590,
+     "row_count": 76
+    },
+    {
+     "date": "20261218",
+     "top_master": "A級內部人分點(兆豐-南京)",
+     "day_buy_wan": 40744,
+     "row_count": 79
+    },
+    {
+     "date": "20261218",
+     "top_master": "志誠資本",
+     "day_buy_wan": 35892,
+     "row_count": 74
+    },
+    {
+     "date": "20261218",
+     "top_master": "A級內部人分點(兆豐-城中)",
+     "day_buy_wan": 34335,
+     "row_count": 79
+    },
+    {
+     "date": "20261218",
+     "top_master": "兩年確認分點(元大-中崙)",
+     "day_buy_wan": 33522,
+     "row_count": 72
+    },
+    {
+     "date": "20261218",
+     "top_master": "A級內部人分點(凱基-豐中)",
+     "day_buy_wan": 33386,
+     "row_count": 80
+    },
+    {
+     "date": "20261218",
+     "top_master": "A級內部人分點(台新-同大)",
+     "day_buy_wan": 32146,
+     "row_count": 87
+    },
+    {
+     "date": "20261218",
+     "top_master": "A級內部人分點(凱基-科園)",
+     "day_buy_wan": 32062,
+     "row_count": 74
+    },
+    {
+     "date": "20261218",
+     "top_master": "兆豐北高雄(強勢地緣)",
+     "day_buy_wan": 29094,
+     "row_count": 85
+    },
+    {
+     "date": "20261218",
+     "top_master": "劉子豪",
+     "day_buy_wan": 28815,
+     "row_count": 81
+    },
+    {
+     "date": "20261218",
+     "top_master": "兩年確認分點(元大-信義)",
+     "day_buy_wan": 28560,
+     "row_count": 73
+    },
+    {
+     "date": "20261218",
+     "top_master": "A級內部人分點(元大-竹南)",
+     "day_buy_wan": 27353,
+     "row_count": 76
+    },
+    {
+     "date": "20261218",
+     "top_master": "元大路竹(建通內部人賣壓)",
+     "day_buy_wan": 26495,
+     "row_count": 84
+    },
+    {
+     "date": "20261218",
+     "top_master": "何莎",
+     "day_buy_wan": 24953,
+     "row_count": 65
+    },
+    {
+     "date": "20261218",
+     "top_master": "A級內部人分點(元大-松山)",
+     "day_buy_wan": 24163,
+     "row_count": 72
+    },
+    {
+     "date": "20261218",
+     "top_master": "A級內部人分點(陽信)",
+     "day_buy_wan": 22472,
+     "row_count": 67
+    },
+    {
+     "date": "20261218",
+     "top_master": "陳光裕",
+     "day_buy_wan": 22335,
+     "row_count": 80
+    },
+    {
+     "date": "20261218",
+     "top_master": "林適中",
+     "day_buy_wan": 21214,
+     "row_count": 76
+    },
+    {
+     "date": "20261218",
+     "top_master": "群益北高雄(強勢地緣)",
+     "day_buy_wan": 20261,
+     "row_count": 79
+    },
+    {
+     "date": "20261218",
+     "top_master": "台新新竹(碩禾內部人賣壓)",
+     "day_buy_wan": 19107,
+     "row_count": 75
+    },
+    {
+     "date": "20261218",
+     "top_master": "呂金發",
+     "day_buy_wan": 18357,
+     "row_count": 73
+    },
+    {
+     "date": "20261218",
+     "top_master": "台新府城(可成主力買)",
+     "day_buy_wan": 16756,
+     "row_count": 71
+    },
+    {
+     "date": "20261218",
+     "top_master": "台新三重(金山電地緣賣壓)",
+     "day_buy_wan": 15997,
+     "row_count": 68
+    },
+    {
+     "date": "20261218",
+     "top_master": "A級內部人分點(兆豐-岡山)",
+     "day_buy_wan": 15433,
+     "row_count": 80
+    },
+    {
+     "date": "20261218",
+     "top_master": "凱基三多(波段千金股)",
+     "day_buy_wan": 14204,
+     "row_count": 73
+    },
+    {
+     "date": "20261218",
+     "top_master": "凱基永和(大立光主力賣壓)",
+     "day_buy_wan": 13342,
+     "row_count": 67
+    },
     {
      "date": "20261217",
      "top_master": "兩年確認分點(元大證券)",
@@ -2960,497 +3452,11 @@
      "top_master": "張濬安(航海王)",
      "day_buy_wan": 1898951,
      "row_count": 494
-    },
-    {
-     "date": "20261217",
-     "top_master": "美林",
-     "day_buy_wan": 1630490,
-     "row_count": 87
-    },
-    {
-     "date": "20261217",
-     "top_master": "陳族元",
-     "day_buy_wan": 1446502,
-     "row_count": 377
-    },
-    {
-     "date": "20261217",
-     "top_master": "國泰敦南(散戶混合)",
-     "day_buy_wan": 894031,
-     "row_count": 92
-    },
-    {
-     "date": "20261217",
-     "top_master": "麥格理",
-     "day_buy_wan": 835865,
-     "row_count": 60
-    },
-    {
-     "date": "20261217",
-     "top_master": "陳律師",
-     "day_buy_wan": 821914,
-     "row_count": 254
-    },
-    {
-     "date": "20261217",
-     "top_master": "蔣承翰",
-     "day_buy_wan": 780152,
-     "row_count": 236
-    },
-    {
-     "date": "20261217",
-     "top_master": "凱基證券",
-     "day_buy_wan": 651409,
-     "row_count": 88
-    },
-    {
-     "date": "20261217",
-     "top_master": "兆豐證券",
-     "day_buy_wan": 609553,
-     "row_count": 61
-    },
-    {
-     "date": "20261217",
-     "top_master": "花旗環球",
-     "day_buy_wan": 558949,
-     "row_count": 75
-    },
-    {
-     "date": "20261217",
-     "top_master": "優式資本",
-     "day_buy_wan": 504323,
-     "row_count": 65
-    },
-    {
-     "date": "20261217",
-     "top_master": "永豐匯立(台燿賣壓)",
-     "day_buy_wan": 457905,
-     "row_count": 62
-    },
-    {
-     "date": "20261217",
-     "top_master": "林滄海",
-     "day_buy_wan": 407828,
-     "row_count": 286
-    },
-    {
-     "date": "20261217",
-     "top_master": "兩年確認分點(玉山證券)",
-     "day_buy_wan": 306313,
-     "row_count": 78
-    },
-    {
-     "date": "20261217",
-     "top_master": "強森",
-     "day_buy_wan": 260049,
-     "row_count": 558
-    },
-    {
-     "date": "20261217",
-     "top_master": "全村希望資本_村長",
-     "day_buy_wan": 254084,
-     "row_count": 402
-    },
-    {
-     "date": "20261217",
-     "top_master": "江士勳",
-     "day_buy_wan": 242979,
-     "row_count": 168
-    },
-    {
-     "date": "20261217",
-     "top_master": "匯豐 HSBC",
-     "day_buy_wan": 169532,
-     "row_count": 47
-    },
-    {
-     "date": "20261217",
-     "top_master": "兩年確認分點(第一金)",
-     "day_buy_wan": 134500,
-     "row_count": 68
-    },
-    {
-     "date": "20261217",
-     "top_master": "民哥",
-     "day_buy_wan": 127931,
-     "row_count": 217
-    },
-    {
-     "date": "20261217",
-     "top_master": "焦家",
-     "day_buy_wan": 123403,
-     "row_count": 219
-    },
-    {
-     "date": "20261217",
-     "top_master": "巨人傑",
-     "day_buy_wan": 121445,
-     "row_count": 236
-    },
-    {
-     "date": "20261217",
-     "top_master": "竹科主力分點",
-     "day_buy_wan": 114587,
-     "row_count": 166
-    },
-    {
-     "date": "20261217",
-     "top_master": "台新台北(緯穎台燿主力)",
-     "day_buy_wan": 109616,
-     "row_count": 64
-    },
-    {
-     "date": "20261217",
-     "top_master": "謝孟恭(股癌)",
-     "day_buy_wan": 108793,
-     "row_count": 83
-    },
-    {
-     "date": "20261217",
-     "top_master": "大牌分析師",
-     "day_buy_wan": 93716,
-     "row_count": 88
-    },
-    {
-     "date": "20261217",
-     "top_master": "臺銀證券",
-     "day_buy_wan": 90832,
-     "row_count": 81
-    },
-    {
-     "date": "20261217",
-     "top_master": "布哥/n_nchang",
-     "day_buy_wan": 89578,
-     "row_count": 91
-    },
-    {
-     "date": "20261217",
-     "top_master": "丁凌全",
-     "day_buy_wan": 87773,
-     "row_count": 81
-    },
-    {
-     "date": "20261217",
-     "top_master": "兩年確認分點(凱基-中山)",
-     "day_buy_wan": 87257,
-     "row_count": 77
-    },
-    {
-     "date": "20261217",
-     "top_master": "竹科強勢地緣",
-     "day_buy_wan": 82621,
-     "row_count": 80
-    },
-    {
-     "date": "20261217",
-     "top_master": "統一南京(強勢未知)",
-     "day_buy_wan": 82572,
-     "row_count": 79
-    },
-    {
-     "date": "20261217",
-     "top_master": "群益大安(強勢波段)",
-     "day_buy_wan": 75566,
-     "row_count": 59
-    },
-    {
-     "date": "20261217",
-     "top_master": "A級內部人分點(富邦-敦南)",
-     "day_buy_wan": 71850,
-     "row_count": 79
-    },
-    {
-     "date": "20261217",
-     "top_master": "永豐中正(濾能內部人賣壓)",
-     "day_buy_wan": 59523,
-     "row_count": 82
-    },
-    {
-     "date": "20261217",
-     "top_master": "嘉義幫",
-     "day_buy_wan": 58004,
-     "row_count": 91
-    },
-    {
-     "date": "20261217",
-     "top_master": "謝明彧大哥(華南永昌)",
-     "day_buy_wan": 57962,
-     "row_count": 149
-    },
-    {
-     "date": "20261217",
-     "top_master": "A級內部人分點(玉山-城中)",
-     "day_buy_wan": 57229,
-     "row_count": 90
-    },
-    {
-     "date": "20261217",
-     "top_master": "Tradow",
-     "day_buy_wan": 56262,
-     "row_count": 85
-    },
-    {
-     "date": "20261217",
-     "top_master": "凱基永和(大立光主力賣壓)",
-     "day_buy_wan": 49709,
-     "row_count": 67
-    },
-    {
-     "date": "20261217",
-     "top_master": "陳泊澔",
-     "day_buy_wan": 49616,
-     "row_count": 81
-    },
-    {
-     "date": "20261217",
-     "top_master": "A級內部人分點(群益金鼎-古亭)",
-     "day_buy_wan": 48434,
-     "row_count": 71
-    },
-    {
-     "date": "20261217",
-     "top_master": "東億資本",
-     "day_buy_wan": 44568,
-     "row_count": 88
-    },
-    {
-     "date": "20261217",
-     "top_master": "永豐天母(老錢)",
-     "day_buy_wan": 43437,
-     "row_count": 82
-    },
-    {
-     "date": "20261217",
-     "top_master": "華南永昌中正(未知大哥)",
-     "day_buy_wan": 41357,
-     "row_count": 82
-    },
-    {
-     "date": "20261217",
-     "top_master": "A級內部人分點(永豐金-敦北)",
-     "day_buy_wan": 38886,
-     "row_count": 77
-    },
-    {
-     "date": "20261217",
-     "top_master": "A級內部人分點(凱基-豐中)",
-     "day_buy_wan": 38677,
-     "row_count": 79
-    },
-    {
-     "date": "20261217",
-     "top_master": "Krenz(再多一位數本人)",
-     "day_buy_wan": 37189,
-     "row_count": 86
-    },
-    {
-     "date": "20261217",
-     "top_master": "A級內部人分點(兆豐-城中)",
-     "day_buy_wan": 32080,
-     "row_count": 73
-    },
-    {
-     "date": "20261217",
-     "top_master": "A級內部人分點(富邦-新板)",
-     "day_buy_wan": 32068,
-     "row_count": 85
-    },
-    {
-     "date": "20261217",
-     "top_master": "志誠資本",
-     "day_buy_wan": 30306,
-     "row_count": 76
-    },
-    {
-     "date": "20261217",
-     "top_master": "兩年確認分點(元大-信義)",
-     "day_buy_wan": 27019,
-     "row_count": 79
-    },
-    {
-     "date": "20261217",
-     "top_master": "A級內部人分點(元大-松山)",
-     "day_buy_wan": 26277,
-     "row_count": 71
-    },
-    {
-     "date": "20261217",
-     "top_master": "群益北高雄(強勢地緣)",
-     "day_buy_wan": 24765,
-     "row_count": 74
-    },
-    {
-     "date": "20261217",
-     "top_master": "何莎",
-     "day_buy_wan": 21493,
-     "row_count": 62
-    },
-    {
-     "date": "20261217",
-     "top_master": "宋福祥",
-     "day_buy_wan": 21373,
-     "row_count": 71
-    },
-    {
-     "date": "20261217",
-     "top_master": "兆豐北高雄(強勢地緣)",
-     "day_buy_wan": 21252,
-     "row_count": 80
-    },
-    {
-     "date": "20261217",
-     "top_master": "A級內部人分點(凱基-科園)",
-     "day_buy_wan": 21152,
-     "row_count": 69
-    },
-    {
-     "date": "20261217",
-     "top_master": "兩年確認分點(元大-中崙)",
-     "day_buy_wan": 20691,
-     "row_count": 73
-    },
-    {
-     "date": "20261217",
-     "top_master": "劉子豪",
-     "day_buy_wan": 19122,
-     "row_count": 77
-    },
-    {
-     "date": "20261217",
-     "top_master": "A級內部人分點(陽信)",
-     "day_buy_wan": 18403,
-     "row_count": 66
-    },
-    {
-     "date": "20261217",
-     "top_master": "A級內部人分點(元大-竹南)",
-     "day_buy_wan": 17925,
-     "row_count": 77
-    },
-    {
-     "date": "20261217",
-     "top_master": "元大路竹(建通內部人賣壓)",
-     "day_buy_wan": 17493,
-     "row_count": 79
-    },
-    {
-     "date": "20261217",
-     "top_master": "陳光裕",
-     "day_buy_wan": 17122,
-     "row_count": 77
-    },
-    {
-     "date": "20261217",
-     "top_master": "A級內部人分點(台新-同大)",
-     "day_buy_wan": 16794,
-     "row_count": 78
-    },
-    {
-     "date": "20261217",
-     "top_master": "A級內部人分點(兆豐-南京)",
-     "day_buy_wan": 15882,
-     "row_count": 70
-    },
-    {
-     "date": "20261217",
-     "top_master": "林適中",
-     "day_buy_wan": 15842,
-     "row_count": 72
-    },
-    {
-     "date": "20261217",
-     "top_master": "A級內部人分點(兆豐-岡山)",
-     "day_buy_wan": 12221,
-     "row_count": 72
-    },
-    {
-     "date": "20261217",
-     "top_master": "呂金發",
-     "day_buy_wan": 11539,
-     "row_count": 64
-    },
-    {
-     "date": "20261217",
-     "top_master": "台新三重(金山電地緣賣壓)",
-     "day_buy_wan": 10862,
-     "row_count": 73
-    },
-    {
-     "date": "20261217",
-     "top_master": "台新府城(可成主力買)",
-     "day_buy_wan": 9814,
-     "row_count": 66
-    },
-    {
-     "date": "20261217",
-     "top_master": "凱基三多(波段千金股)",
-     "day_buy_wan": 9591,
-     "row_count": 65
-    },
-    {
-     "date": "20261217",
-     "top_master": "台新新竹(碩禾內部人賣壓)",
-     "day_buy_wan": 8923,
-     "row_count": 73
-    },
-    {
-     "date": "20261216",
-     "top_master": "兩年確認分點(元大證券)",
-     "day_buy_wan": 7294266,
-     "row_count": 92
-    },
-    {
-     "date": "20261216",
-     "top_master": "高盛",
-     "day_buy_wan": 3556827,
-     "row_count": 89
-    },
-    {
-     "date": "20261216",
-     "top_master": "摩根士丹利",
-     "day_buy_wan": 3423597,
-     "row_count": 90
-    },
-    {
-     "date": "20261216",
-     "top_master": "凱基台北(當沖高手聚集)",
-     "day_buy_wan": 3387986,
-     "row_count": 101
-    },
-    {
-     "date": "20261216",
-     "top_master": "摩根大通",
-     "day_buy_wan": 2677975,
-     "row_count": 88
-    },
-    {
-     "date": "20261216",
-     "top_master": "瑞銀",
-     "day_buy_wan": 2609322,
-     "row_count": 97
-    },
-    {
-     "date": "20261216",
-     "top_master": "迷你哥/松山哥",
-     "day_buy_wan": 2404798,
-     "row_count": 245
-    },
-    {
-     "date": "20261216",
-     "top_master": "張濬安(航海王)",
-     "day_buy_wan": 1964643,
-     "row_count": 474
-    },
-    {
-     "date": "20261216",
-     "top_master": "美林",
-     "day_buy_wan": 1749587,
-     "row_count": 82
     }
    ],
    "row_count": 90,
    "truncated": false,
-   "elapsed_s": 0.35
+   "elapsed_s": 0.23
   },
   "14": {
    "title": "個股觀察: 過去 30 天交易 master 數最多 Top 20",
@@ -3469,186 +3475,186 @@
      "code": "0050",
      "stock_name": "元大台灣50",
      "distinct_masters": 82,
-     "buy_wan": 80997372,
-     "sell_wan": 94406521,
-     "net_wan": -13409149,
-     "days_active": 133
+     "buy_wan": 81755816,
+     "sell_wan": 94924507,
+     "net_wan": -13168691,
+     "days_active": 134
     },
     {
      "code": "00981A",
      "stock_name": "主動統一台股增長",
      "distinct_masters": 82,
-     "buy_wan": 43984393,
-     "sell_wan": 45707498,
-     "net_wan": -1723104,
-     "days_active": 133
+     "buy_wan": 44293099,
+     "sell_wan": 46005633,
+     "net_wan": -1712534,
+     "days_active": 134
     },
     {
      "code": "1101",
      "stock_name": "台泥",
      "distinct_masters": 82,
-     "buy_wan": 5238143,
-     "sell_wan": 5578772,
-     "net_wan": -340629,
-     "days_active": 133
+     "buy_wan": 5290939,
+     "sell_wan": 5610803,
+     "net_wan": -319864,
+     "days_active": 134
     },
     {
      "code": "1301",
      "stock_name": "台塑",
      "distinct_masters": 82,
-     "buy_wan": 12205300,
-     "sell_wan": 11372003,
-     "net_wan": 833297,
-     "days_active": 133
+     "buy_wan": 13047496,
+     "sell_wan": 12187505,
+     "net_wan": 859990,
+     "days_active": 134
     },
     {
      "code": "1303",
      "stock_name": "南亞",
      "distinct_masters": 82,
-     "buy_wan": 107678404,
-     "sell_wan": 114820976,
-     "net_wan": -7142572,
-     "days_active": 133
+     "buy_wan": 109002031,
+     "sell_wan": 116443373,
+     "net_wan": -7441341,
+     "days_active": 134
     },
     {
      "code": "1326",
      "stock_name": "台化",
      "distinct_masters": 82,
-     "buy_wan": 9274752,
-     "sell_wan": 8549046,
-     "net_wan": 725706,
-     "days_active": 133
+     "buy_wan": 9296630,
+     "sell_wan": 8561865,
+     "net_wan": 734765,
+     "days_active": 134
     },
     {
      "code": "1605",
      "stock_name": "華新",
      "distinct_masters": 82,
-     "buy_wan": 3636555,
-     "sell_wan": 3546154,
-     "net_wan": 90401,
-     "days_active": 133
+     "buy_wan": 3640066,
+     "sell_wan": 3552953,
+     "net_wan": 87113,
+     "days_active": 134
     },
     {
      "code": "1802",
      "stock_name": "台玻",
      "distinct_masters": 82,
-     "buy_wan": 27997498,
-     "sell_wan": 26341400,
-     "net_wan": 1656098,
-     "days_active": 133
+     "buy_wan": 28404089,
+     "sell_wan": 27044937,
+     "net_wan": 1359152,
+     "days_active": 134
     },
     {
      "code": "1815",
      "stock_name": "富喬",
      "distinct_masters": 82,
-     "buy_wan": 30983209,
-     "sell_wan": 30025604,
-     "net_wan": 957605,
-     "days_active": 132
+     "buy_wan": 31103436,
+     "sell_wan": 30326923,
+     "net_wan": 776513,
+     "days_active": 133
     },
     {
      "code": "2303",
      "stock_name": "聯電",
      "distinct_masters": 82,
-     "buy_wan": 139576451,
-     "sell_wan": 145194028,
-     "net_wan": -5617576,
-     "days_active": 133
+     "buy_wan": 140556318,
+     "sell_wan": 145938372,
+     "net_wan": -5382053,
+     "days_active": 134
     },
     {
      "code": "2308",
      "stock_name": "台達電",
      "distinct_masters": 82,
-     "buy_wan": 158497708,
-     "sell_wan": 175527830,
-     "net_wan": -17030122,
-     "days_active": 133
+     "buy_wan": 159345737,
+     "sell_wan": 176241565,
+     "net_wan": -16895827,
+     "days_active": 134
     },
     {
      "code": "2317",
      "stock_name": "鴻海",
      "distinct_masters": 82,
-     "buy_wan": 71375336,
-     "sell_wan": 77738534,
-     "net_wan": -6363197,
-     "days_active": 133
+     "buy_wan": 72187031,
+     "sell_wan": 78260018,
+     "net_wan": -6072987,
+     "days_active": 134
     },
     {
      "code": "2324",
      "stock_name": "仁寶",
      "distinct_masters": 82,
-     "buy_wan": 10144876,
-     "sell_wan": 10851335,
-     "net_wan": -706458,
-     "days_active": 133
+     "buy_wan": 10214221,
+     "sell_wan": 10931687,
+     "net_wan": -717466,
+     "days_active": 134
     },
     {
      "code": "2327",
      "stock_name": "國巨*",
      "distinct_masters": 82,
-     "buy_wan": 166679578,
-     "sell_wan": 176032961,
-     "net_wan": -9353383,
-     "days_active": 133
+     "buy_wan": 167211686,
+     "sell_wan": 176574242,
+     "net_wan": -9362556,
+     "days_active": 134
     },
     {
      "code": "2330",
      "stock_name": "台積電",
      "distinct_masters": 82,
-     "buy_wan": 609129281,
-     "sell_wan": 697932585,
-     "net_wan": -88803304,
-     "days_active": 133
+     "buy_wan": 618111623,
+     "sell_wan": 707117708,
+     "net_wan": -89006084,
+     "days_active": 134
     },
     {
      "code": "2344",
      "stock_name": "華邦電",
      "distinct_masters": 82,
-     "buy_wan": 106031436,
-     "sell_wan": 112544464,
-     "net_wan": -6513028,
-     "days_active": 133
+     "buy_wan": 106468012,
+     "sell_wan": 113311579,
+     "net_wan": -6843567,
+     "days_active": 134
     },
     {
      "code": "2345",
      "stock_name": "智邦",
      "distinct_masters": 82,
-     "buy_wan": 51534356,
-     "sell_wan": 53276910,
-     "net_wan": -1742553,
-     "days_active": 133
+     "buy_wan": 52543964,
+     "sell_wan": 54138194,
+     "net_wan": -1594229,
+     "days_active": 134
+    },
+    {
+     "code": "2357",
+     "stock_name": "華碩",
+     "distinct_masters": 82,
+     "buy_wan": 18409325,
+     "sell_wan": 17216776,
+     "net_wan": 1192549,
+     "days_active": 134
     },
     {
      "code": "2368",
      "stock_name": "金像電",
      "distinct_masters": 82,
-     "buy_wan": 51635995,
-     "sell_wan": 54257935,
-     "net_wan": -2621939,
-     "days_active": 133
+     "buy_wan": 52266686,
+     "sell_wan": 54981210,
+     "net_wan": -2714524,
+     "days_active": 134
     },
     {
      "code": "2382",
      "stock_name": "廣達",
      "distinct_masters": 82,
-     "buy_wan": 34109121,
-     "sell_wan": 37677213,
-     "net_wan": -3568092,
-     "days_active": 133
-    },
-    {
-     "code": "2383",
-     "stock_name": "台光電",
-     "distinct_masters": 82,
-     "buy_wan": 102597723,
-     "sell_wan": 105635227,
-     "net_wan": -3037504,
-     "days_active": 133
+     "buy_wan": 35782307,
+     "sell_wan": 38694410,
+     "net_wan": -2912103,
+     "days_active": 134
     }
    ],
    "row_count": 20,
    "truncated": false,
-   "elapsed_s": 2.19
+   "elapsed_s": 1.33
   },
   "15": {
    "title": "活躍天數分布: 每位 master 出手天數 + 平均單日金額",
@@ -3662,193 +3668,193 @@
    "rows": [
     {
      "master": "Krenz(再多一位數本人)",
-     "active_days": 133,
-     "avg_day_wan": 73727.0,
-     "total_wan": 9805648
+     "active_days": 134,
+     "avg_day_wan": 73629.0,
+     "total_wan": 9866222
     },
     {
      "master": "Tradow",
-     "active_days": 133,
-     "avg_day_wan": 68543.0,
-     "total_wan": 9116235
+     "active_days": 134,
+     "avg_day_wan": 68435.0,
+     "total_wan": 9170282
     },
     {
      "master": "丁凌全",
-     "active_days": 133,
-     "avg_day_wan": 108977.0,
-     "total_wan": 14493962
+     "active_days": 134,
+     "avg_day_wan": 108887.0,
+     "total_wan": 14590851
     },
     {
      "master": "何莎",
-     "active_days": 133,
-     "avg_day_wan": 36632.0,
-     "total_wan": 4872039
+     "active_days": 134,
+     "avg_day_wan": 36545.0,
+     "total_wan": 4896992
     },
     {
      "master": "優式資本",
-     "active_days": 133,
-     "avg_day_wan": 334898.0,
-     "total_wan": 44541441
+     "active_days": 134,
+     "avg_day_wan": 334689.0,
+     "total_wan": 44848346
     },
     {
      "master": "兆豐北高雄(強勢地緣)",
-     "active_days": 133,
-     "avg_day_wan": 83492.0,
-     "total_wan": 11104381
+     "active_days": 134,
+     "avg_day_wan": 83086.0,
+     "total_wan": 11133475
     },
     {
      "master": "兆豐證券",
-     "active_days": 133,
-     "avg_day_wan": 330648.0,
-     "total_wan": 43976124
+     "active_days": 134,
+     "avg_day_wan": 331418.0,
+     "total_wan": 44409951
     },
     {
      "master": "凱基三多(波段千金股)",
-     "active_days": 133,
-     "avg_day_wan": 34915.0,
-     "total_wan": 4643662
+     "active_days": 134,
+     "avg_day_wan": 34760.0,
+     "total_wan": 4657866
     },
     {
      "master": "凱基台北(當沖高手聚集)",
-     "active_days": 133,
-     "avg_day_wan": 3799545.0,
-     "total_wan": 505339542
+     "active_days": 134,
+     "avg_day_wan": 3804126.0,
+     "total_wan": 509752923
     },
     {
      "master": "凱基證券",
-     "active_days": 133,
-     "avg_day_wan": 903623.0,
-     "total_wan": 120181819
+     "active_days": 134,
+     "avg_day_wan": 902376.0,
+     "total_wan": 120918450
     },
     {
      "master": "劉子豪",
-     "active_days": 133,
-     "avg_day_wan": 46349.0,
-     "total_wan": 6164356
+     "active_days": 134,
+     "avg_day_wan": 46218.0,
+     "total_wan": 6193171
     },
     {
      "master": "匯豐 HSBC",
-     "active_days": 133,
-     "avg_day_wan": 283092.0,
-     "total_wan": 37651198
+     "active_days": 134,
+     "avg_day_wan": 288501.0,
+     "total_wan": 38659138
     },
     {
      "master": "呂金發",
-     "active_days": 133,
-     "avg_day_wan": 20582.0,
-     "total_wan": 2737400
+     "active_days": 134,
+     "avg_day_wan": 20565.0,
+     "total_wan": 2755758
     },
     {
      "master": "嘉義幫",
-     "active_days": 133,
-     "avg_day_wan": 149196.0,
-     "total_wan": 19843103
+     "active_days": 134,
+     "avg_day_wan": 148727.0,
+     "total_wan": 19929427
     },
     {
      "master": "國泰敦南(散戶混合)",
-     "active_days": 133,
-     "avg_day_wan": 1507404.0,
-     "total_wan": 200484679
+     "active_days": 134,
+     "avg_day_wan": 1507421.0,
+     "total_wan": 201994395
     },
     {
      "master": "大牌分析師",
-     "active_days": 133,
-     "avg_day_wan": 116879.0,
-     "total_wan": 15544964
+     "active_days": 134,
+     "avg_day_wan": 116848.0,
+     "total_wan": 15657686
     },
     {
      "master": "宋福祥",
-     "active_days": 133,
-     "avg_day_wan": 44411.0,
-     "total_wan": 5906711
+     "active_days": 134,
+     "avg_day_wan": 44624.0,
+     "total_wan": 5979646
     },
     {
      "master": "富邦證券",
-     "active_days": 133,
-     "avg_day_wan": 1866972.0,
-     "total_wan": 248307308
+     "active_days": 134,
+     "avg_day_wan": 1875185.0,
+     "total_wan": 251274800
     },
     {
      "master": "巨人傑",
-     "active_days": 133,
-     "avg_day_wan": 288791.0,
-     "total_wan": 38409255
+     "active_days": 134,
+     "avg_day_wan": 288173.0,
+     "total_wan": 38615237
     },
     {
      "master": "布哥/n_nchang",
-     "active_days": 133,
-     "avg_day_wan": 123820.0,
-     "total_wan": 16468076
+     "active_days": 134,
+     "avg_day_wan": 123966.0,
+     "total_wan": 16611420
     },
     {
      "master": "張濬安(航海王)",
-     "active_days": 133,
-     "avg_day_wan": 1818810.0,
-     "total_wan": 241901793
+     "active_days": 134,
+     "avg_day_wan": 1821169.0,
+     "total_wan": 244036591
     },
     {
      "master": "強森",
-     "active_days": 133,
-     "avg_day_wan": 482578.0,
-     "total_wan": 64182929
+     "active_days": 134,
+     "avg_day_wan": 481757.0,
+     "total_wan": 64555430
     },
     {
      "master": "志誠資本",
-     "active_days": 133,
-     "avg_day_wan": 50105.0,
-     "total_wan": 6663985
+     "active_days": 134,
+     "avg_day_wan": 49999.0,
+     "total_wan": 6699878
     },
     {
      "master": "摩根士丹利",
-     "active_days": 133,
-     "avg_day_wan": 4047805.0,
-     "total_wan": 538358075
+     "active_days": 134,
+     "avg_day_wan": 4060816.0,
+     "total_wan": 544149303
     },
     {
      "master": "摩根大通",
-     "active_days": 133,
-     "avg_day_wan": 3244945.0,
-     "total_wan": 431577666
+     "active_days": 134,
+     "avg_day_wan": 3248233.0,
+     "total_wan": 435263226
     },
     {
      "master": "東億資本",
-     "active_days": 133,
-     "avg_day_wan": 69368.0,
-     "total_wan": 9225881
+     "active_days": 134,
+     "avg_day_wan": 69211.0,
+     "total_wan": 9274261
     },
     {
      "master": "林滄海",
-     "active_days": 133,
-     "avg_day_wan": 608411.0,
-     "total_wan": 80918618
+     "active_days": 134,
+     "avg_day_wan": 607700.0,
+     "total_wan": 81431757
     },
     {
      "master": "林適中",
-     "active_days": 133,
-     "avg_day_wan": 28041.0,
-     "total_wan": 3729401
+     "active_days": 134,
+     "avg_day_wan": 27990.0,
+     "total_wan": 3750615
     },
     {
      "master": "民哥",
-     "active_days": 133,
-     "avg_day_wan": 182554.0,
-     "total_wan": 24279655
+     "active_days": 134,
+     "avg_day_wan": 182199.0,
+     "total_wan": 24414652
     },
     {
      "master": "江士勳",
-     "active_days": 133,
-     "avg_day_wan": 285103.0,
-     "total_wan": 37918702
+     "active_days": 134,
+     "avg_day_wan": 284919.0,
+     "total_wan": 38179154
     }
    ],
    "row_count": 30,
    "truncated": false,
-   "elapsed_s": 0.36
+   "elapsed_s": 0.24
   }
  },
  "count": 15,
  "failed": [],
- "db_signature": "[[\"daily_chips\", \"20261217\", 1132034, -2675133608.0, 396684161.0, 435293346.0], [\"daily_records\", \"20261217\", 1132034], [\"disposal_history\", \"20261217\", 7941]]",
- "elapsed_s": 40.38,
- "generated_from": "20261217"
+ "db_signature": "[[\"daily_chips\", \"20261218\", 1142684, -2667308525.0, 401509309.0, 440021998.0], [\"daily_records\", \"20261218\", 1142684], [\"disposal_history\", \"20261218\", 7963]]",
+ "elapsed_s": 25.1,
+ "generated_from": "20261218"
 }

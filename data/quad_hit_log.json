@@ -470,26 +470,195 @@
       "hits": 10,
       "hit_rate": 1.0,
       "mean_change": 9.32
+    },
+    {
+      "date": "20261217",
+      "next_date": "20261218",
+      "q5_direction": "偏多",
+      "q5_confidence": 95,
+      "taifex_change": 0.44,
+      "vol_spike_masters": [
+        "蔣承翰",
+        "陳律師"
+      ],
+      "quad_picks": [
+        {
+          "code": "2313",
+          "name": "華通",
+          "matched_masters": [
+            "蔣承翰",
+            "陳律師"
+          ],
+          "next_change_pct": 0.54,
+          "hit": true,
+          "leader_pct": 0.463,
+          "excess_return": 0.1,
+          "failure_reasons": []
+        },
+        {
+          "code": "4958",
+          "name": "臻鼎-KY",
+          "matched_masters": [
+            "蔣承翰"
+          ],
+          "next_change_pct": -4.85,
+          "hit": false,
+          "leader_pct": 0.267,
+          "excess_return": -5.29,
+          "failure_reasons": [
+            "個股弱勢 (跑輸大盤 >2pp)"
+          ]
+        },
+        {
+          "code": "7717",
+          "name": "萊德光電-KY",
+          "matched_masters": [
+            "蔣承翰"
+          ],
+          "next_change_pct": -1.92,
+          "hit": false,
+          "leader_pct": 0.257,
+          "excess_return": -2.36,
+          "failure_reasons": [
+            "個股弱勢 (跑輸大盤 >2pp)"
+          ]
+        },
+        {
+          "code": "2891",
+          "name": "中信金",
+          "matched_masters": [
+            "蔣承翰"
+          ],
+          "next_change_pct": -3.3,
+          "hit": false,
+          "leader_pct": 0.449,
+          "excess_return": -3.74,
+          "failure_reasons": [
+            "個股弱勢 (跑輸大盤 >2pp)"
+          ]
+        },
+        {
+          "code": "3264",
+          "name": "欣銓",
+          "matched_masters": [
+            "蔣承翰",
+            "陳律師"
+          ],
+          "next_change_pct": -3.91,
+          "hit": false,
+          "leader_pct": 0.532,
+          "excess_return": -4.35,
+          "failure_reasons": [
+            "假共識 (領頭獨佔 ≥50%)",
+            "個股弱勢 (跑輸大盤 >2pp)"
+          ]
+        },
+        {
+          "code": "8299",
+          "name": "群聯",
+          "matched_masters": [
+            "蔣承翰",
+            "陳律師"
+          ],
+          "next_change_pct": -3.53,
+          "hit": false,
+          "leader_pct": 0.189,
+          "excess_return": -3.97,
+          "failure_reasons": [
+            "個股弱勢 (跑輸大盤 >2pp)"
+          ]
+        },
+        {
+          "code": "2454",
+          "name": "聯發科",
+          "matched_masters": [
+            "蔣承翰",
+            "陳律師"
+          ],
+          "next_change_pct": 0.55,
+          "hit": true,
+          "leader_pct": 0.348,
+          "excess_return": 0.11,
+          "failure_reasons": []
+        },
+        {
+          "code": "7769",
+          "name": "鴻勁",
+          "matched_masters": [
+            "陳律師"
+          ],
+          "next_change_pct": -3.17,
+          "hit": false,
+          "leader_pct": 0.581,
+          "excess_return": -3.61,
+          "failure_reasons": [
+            "假共識 (領頭獨佔 ≥50%)",
+            "個股弱勢 (跑輸大盤 >2pp)"
+          ]
+        },
+        {
+          "code": "2330",
+          "name": "台積電",
+          "matched_masters": [
+            "蔣承翰",
+            "陳律師"
+          ],
+          "next_change_pct": 1.67,
+          "hit": true,
+          "leader_pct": 0.358,
+          "excess_return": 1.23,
+          "failure_reasons": []
+        },
+        {
+          "code": "3661",
+          "name": "世芯-KY",
+          "matched_masters": [
+            "陳律師"
+          ],
+          "next_change_pct": 2.34,
+          "hit": true,
+          "leader_pct": 0.434,
+          "excess_return": 1.9,
+          "failure_reasons": []
+        },
+        {
+          "code": "3491",
+          "name": "昇達科",
+          "matched_masters": [
+            "蔣承翰",
+            "陳律師"
+          ],
+          "next_change_pct": 5.47,
+          "hit": true,
+          "leader_pct": 0.528,
+          "excess_return": 5.03,
+          "failure_reasons": []
+        }
+      ],
+      "n": 11,
+      "hits": 5,
+      "hit_rate": 0.4545,
+      "mean_change": -0.92
     }
   ],
   "rolling_30d": {
-    "trigger_days": 1,
-    "n": 10,
-    "hits": 10,
-    "hit_rate": 1.0,
-    "mean_change": 9.32
+    "trigger_days": 2,
+    "n": 21,
+    "hits": 15,
+    "hit_rate": 0.7143,
+    "mean_change": 3.96
   },
   "rolling_all": {
-    "trigger_days": 3,
-    "n": 33,
-    "hits": 25,
-    "hit_rate": 0.7576,
-    "mean_change": 4.08
+    "trigger_days": 4,
+    "n": 44,
+    "hits": 30,
+    "hit_rate": 0.6818,
+    "mean_change": 2.83
   },
   "vs_expected": {
     "expected_hit_rate": 0.789,
-    "actual_hit_rate": 0.7576,
-    "delta_pp": -3.1
+    "actual_hit_rate": 0.6818,
+    "delta_pp": -10.7
   },
-  "updated_at": "2026-12-17T14:54:15.231959"
+  "updated_at": "2026-12-18T13:38:38.626112"
 }
