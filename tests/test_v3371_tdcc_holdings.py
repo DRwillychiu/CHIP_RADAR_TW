@@ -157,6 +157,28 @@ with tempfile.TemporaryDirectory() as td:
     check("不存在目錄 → None", none_dir is None)
 
 # ─────────────────────────────────────────────────────────────────────
+print("\n[Case 9] fetch_tdcc_csv_any: 先試 opendata, 連不上或表頭不對就換下一個")
+check("第一個網址是 data.gov.tw 登記的 opendata 主機",
+      th.TDCC_CSV_URLS[0].startswith("https://opendata.tdcc.com.tw/"))
+check("舊 smart 主機留作備援", any("smart.tdcc.com.tw" in u for u in th.TDCC_CSV_URLS[1:]))
+_orig = th.fetch_tdcc_csv
+_good = mk_csv({'2330': [(15, 1, 1, 50.0)]})
+try:
+    calls = []
+    def _fake(url, *a, **k):
+        calls.append(url)
+        return {'u1': None, 'u2': '<html>維護中</html>', 'u3': _good}[url]
+    th.fetch_tdcc_csv = _fake
+    got = th.fetch_tdcc_csv_any(('u1', 'u2', 'u3'))
+    check("連不上 → 換; 表頭不對 → 換; 拿到第三個", got == _good and calls == ['u1', 'u2', 'u3'])
+    th.fetch_tdcc_csv = lambda url, *a, **k: '\ufeff' + _good
+    check("帶 BOM 的表頭也認得", th.fetch_tdcc_csv_any(('x',)) is not None)
+    th.fetch_tdcc_csv = lambda url, *a, **k: None
+    check("全部失敗 → None", th.fetch_tdcc_csv_any(('a', 'b')) is None)
+finally:
+    th.fetch_tdcc_csv = _orig
+
+# ─────────────────────────────────────────────────────────────────────
 print(f"\n{'='*60}")
 print(f"test_v3371_tdcc_holdings: {PASS} PASS / {FAIL} FAIL")
 sys.exit(0 if FAIL == 0 else 1)
