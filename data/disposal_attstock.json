@@ -1,10 +1,10 @@
 {
-  "fetched_at": "2026-12-19T09:32:50+08:00",
+  "fetched_at": "2026-12-21T21:32:02+08:00",
   "source": "attstock.tw/api/stocks/risk + /api/stocks/disposal",
-  "total_risk_count": 175,
-  "total_disposal_rows": 18,
-  "count_in_disposal": 11,
-  "count_pending_1d": 2,
+  "total_risk_count": 184,
+  "total_disposal_rows": 14,
+  "count_in_disposal": 13,
+  "count_pending_1d": 3,
   "codes_in_disposal": [
     "1795",
     "1799",
@@ -13,26 +13,22 @@
     "6241",
     "6274",
     "6423",
-    "6590",
+    "6614",
     "6865",
     "7717",
-    "8046"
+    "8046",
+    "8272",
+    "8932"
   ],
   "codes_pending_1d": [
-    "2033",
-    "2221"
+    "2221",
+    "4198",
+    "7767"
   ],
   "sample": [
     {
       "code": "4174",
       "name": "浩鼎",
-      "status": "in_disposal",
-      "start": "2026-12-15",
-      "end": "2026-12-21"
-    },
-    {
-      "code": "6590",
-      "name": "普鴻",
       "status": "in_disposal",
       "start": "2026-12-15",
       "end": "2026-12-21"
@@ -52,15 +48,15 @@
       "end": "2026-12-21"
     },
     {
-      "code": "6274",
-      "name": "台燿",
+      "code": "8046",
+      "name": "南電",
       "status": "in_disposal",
       "start": "2026-12-16",
       "end": "2026-12-22"
     },
     {
-      "code": "8046",
-      "name": "南電",
+      "code": "6274",
+      "name": "台燿",
       "status": "in_disposal",
       "start": "2026-12-16",
       "end": "2026-12-22"
@@ -94,11 +90,39 @@
       "end": "2026-12-28"
     },
     {
+      "code": "8932",
+      "name": "智通",
+      "status": "in_disposal",
+      "start": "2026-12-21",
+      "end": "2026-12-28"
+    },
+    {
+      "code": "8272",
+      "name": "全景軟體",
+      "status": "in_disposal",
+      "start": "2026-12-21",
+      "end": "2026-12-28"
+    },
+    {
       "code": "7717",
       "name": "萊德光電-KY",
       "status": "in_disposal",
       "start": "2026-12-18",
       "end": "2026-12-29"
+    },
+    {
+      "code": "6614",
+      "name": "資拓宏宇",
+      "status": "in_disposal",
+      "start": "2026-12-21",
+      "end": "2026-12-30"
+    },
+    {
+      "code": "7767",
+      "name": "仁大資訊",
+      "type": "2分盤",
+      "status": "pending_1d",
+      "days_to_disposal": 1
     },
     {
       "code": "2221",
@@ -108,8 +132,8 @@
       "days_to_disposal": 1
     },
     {
-      "code": "2033",
-      "name": "佳大",
+      "code": "4198",
+      "name": "欣大健康",
       "type": "2分盤",
       "status": "pending_1d",
       "days_to_disposal": 1
