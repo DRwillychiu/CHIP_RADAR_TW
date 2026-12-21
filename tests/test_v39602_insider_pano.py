@@ -86,7 +86,10 @@ else:
         h = (t.get("holdings") or {}).get(code)
         if h and h.get("mega1000_pct") is not None:
             tw.append([t.get("effective_date") or tf.stem, h["mega1000_pct"]])
-    check("千張大戶 % = 集保週資料", st["tdcc"] == tw, (len(st["tdcc"]), len(tw)))
+    # 2026-12-21 owner (缺點.md 已修第 10 則): the page is built by the laptop's nightly run, which skips weekends, while
+    # tdcc-weekly.yml brings the new week on Saturday -> the chart may miss only the newest week; every week it has must match
+    check("千張大戶 % = 集保週資料（最多落後最新一週）", st["tdcc"] == tw[:len(st["tdcc"])] and len(tw) - len(st["tdcc"]) <= 1,
+          (len(st["tdcc"]), len(tw)))
     pubs = [p.stem for p in (D / "insider_monthly").glob("*.json") if load(p).get("published")]
     check("尚未申報 = 最新已公開月份之後", P.get("published_until") == max(pubs), (P.get("published_until"), max(pubs)))
     codes = {x["code"] for y in doc.get("years", []) for x in y["signals"]["A"] + y["sells"]}
