@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T21:33:56.709935+08:00",
+  "updated_at": "2026-12-22T22:47:23.632374+08:00",
   "actions": {
     "6141": [
       {
@@ -219,17 +219,6 @@
       }
     ],
     "4806": [
-      {
-        "date": "20261002",
-        "type": "detected_gap",
-        "pre_price": 10.4,
-        "post_price": 13.4,
-        "factor": 0.776119,
-        "confidence": "inferred",
-        "raw_move_pct": 28.85,
-        "source": "price_series",
-        "bad_data_dates": []
-      },
       {
         "date": "20261125",
         "type": "detected_gap",
@@ -1890,19 +1879,6 @@
         "factor": 1.129549,
         "confidence": "inferred",
         "raw_move_pct": -11.47,
-        "source": "price_series",
-        "bad_data_dates": []
-      }
-    ],
-    "2542": [
-      {
-        "date": "20260923",
-        "type": "detected_gap",
-        "pre_price": 45.45,
-        "post_price": 39.55,
-        "factor": 1.149178,
-        "confidence": "inferred",
-        "raw_move_pct": -12.98,
         "source": "price_series",
         "bad_data_dates": []
       }
@@ -5228,6 +5204,17 @@
         "raw_move_pct": 54.57,
         "source": "price_series",
         "bad_data_dates": []
+      },
+      {
+        "date": "20261222",
+        "type": "detected_gap",
+        "pre_price": 71.1,
+        "post_price": 91.5,
+        "factor": 0.777049,
+        "confidence": "inferred",
+        "raw_move_pct": 28.69,
+        "source": "price_series",
+        "bad_data_dates": []
       }
     ],
     "7872": [
@@ -5259,7 +5246,7 @@
   },
   "stats": {
     "official": 1,
-    "inferred": 419,
+    "inferred": 418,
     "merged_dup": 3
   }
 }

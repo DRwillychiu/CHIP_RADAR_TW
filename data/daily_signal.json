@@ -1,11 +1,11 @@
 {
   "date": "20261222",
-  "generated_at": "2026-12-22T13:36:39.520535",
+  "generated_at": "2026-12-22T14:49:18.992541",
   "generator": "signal_engine v3.29 MVP (Phase A backtest based)",
-  "headline": "籌碼偏向偏空 (強度-0.22, 非預測訊號) · 3 檔個股關注",
+  "headline": "籌碼偏向中性 (強度-0.02, 非預測訊號) · 3 檔個股關注",
   "market_direction": {
-    "direction": "偏空",
-    "confidence_pct": 27.9,
+    "direction": "中性",
+    "confidence_pct": 48.1,
     "confidence_is_measured_alpha": false,
     "alpha_verdict": {
       "verdict": "no_measurable_edge",
@@ -36,8 +36,14 @@
       ],
       "doc": "docs/TEMPERATURE_GAUGE_FINAL_VERDICT.md"
     },
-    "net_weight": -0.221,
+    "net_weight": -0.019,
     "contributing": [
+      {
+        "name": "外資現貨",
+        "level": "extreme-bull",
+        "weight": 0.202,
+        "sign": "bull"
+      },
       {
         "name": "P/C Ratio",
         "level": "bear",
@@ -58,7 +64,6 @@
       }
     ],
     "ignored": [
-      "外資現貨",
       "外資期貨",
       "法人共識",
       "結算日壓力"
