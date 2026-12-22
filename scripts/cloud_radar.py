@@ -16,6 +16,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from src.pipelines.crawler_output import encrypt_data,decrypt_data
 from src.core.fubon_codec import decode_fubon
+from src.core.fubon_pacing import note_request  # project rule: every Fubon caller goes through fubon_pacing
 from src.core.trading_calendar import is_scheduled_open
 from src.fetchers import insider_monthly as M
 from scripts import fetch_insider_people as F
@@ -89,6 +90,7 @@ class Client:
         if delay>0: time.sleep(delay)
         if mops: self.calls.append(time.monotonic())
         self.n+=1
+        if h.endswith('fbs.com.tw'): note_request()
         try:
             r=requests.request('POST' if form is not None else 'GET',url,data=form,headers=headers or F.HEAD,timeout=35,allow_redirects=False)
         except requests.RequestException:

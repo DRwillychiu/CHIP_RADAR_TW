@@ -118,6 +118,8 @@ ALLOW = {
     'scripts/trading_gate.py': 'reads only margin_verification from latest.json; never touches branch records',
     'scripts/branch_performance_report.py': 'v3.84.0 decrypts only the peer map (not a day file); its DB rows are '
                                             'filtered with quarantine.load()',
+    'scripts/cloud_radar.py': '2026-12-22 decrypts only its own data/cloud/*.enc state and the board day of '
+                              'insider_radar_private.json; never a day file',
     'scripts/backfill_futures_day.py': 'v3.95.0 rewrites one stored day file and replaces only futures_data; '
                                        'filtering would drop the quarantined records from the file itself',
 }
