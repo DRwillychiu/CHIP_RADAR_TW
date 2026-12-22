@@ -1,11 +1,11 @@
 {
-  "date": "20261221",
-  "generated_at": "2026-12-21T15:55:37.548488",
+  "date": "20261222",
+  "generated_at": "2026-12-22T13:36:39.520535",
   "generator": "signal_engine v3.29 MVP (Phase A backtest based)",
-  "headline": "籌碼偏向偏多 (強度+0.28, 非預測訊號) · 3 檔個股關注",
+  "headline": "籌碼偏向偏空 (強度-0.22, 非預測訊號) · 3 檔個股關注",
   "market_direction": {
-    "direction": "偏多",
-    "confidence_pct": 78.5,
+    "direction": "偏空",
+    "confidence_pct": 27.9,
     "confidence_is_measured_alpha": false,
     "alpha_verdict": {
       "verdict": "no_measurable_edge",
@@ -36,25 +36,30 @@
       ],
       "doc": "docs/TEMPERATURE_GAUGE_FINAL_VERDICT.md"
     },
-    "net_weight": 0.285,
+    "net_weight": -0.221,
     "contributing": [
       {
-        "name": "外資現貨",
-        "level": "extreme-bull",
-        "weight": 0.202,
-        "sign": "bull"
+        "name": "P/C Ratio",
+        "level": "bear",
+        "weight": -0.5,
+        "sign": "bear"
       },
       {
         "name": "分點漲停",
         "level": "extreme-bull",
         "weight": 0.083,
         "sign": "bull"
+      },
+      {
+        "name": "融資熱度",
+        "level": "bull",
+        "weight": 0.196,
+        "sign": "bull"
       }
     ],
     "ignored": [
+      "外資現貨",
       "外資期貨",
-      "P/C Ratio",
-      "融資熱度",
       "法人共識",
       "結算日壓力"
     ]
@@ -62,44 +67,44 @@
   "top_focus_stocks": [
     {
       "rank": 1,
-      "code": "2395",
-      "name": "研華",
-      "change_pct": 9.92,
+      "code": "2379",
+      "name": "瑞昱",
+      "change_pct": 9.96,
       "tier": "consensus",
       "master_count": 0,
       "masters": [],
-      "total_buy_amt_K": 5395925,
-      "total_buy_amt_yi": 53.96,
+      "total_buy_amt_K": 11739244,
+      "total_buy_amt_yi": 117.39,
       "confidence_pct": 52,
-      "reason": "0 位 sniper 共識買 (), 漲幅 9.92%, 共淨買 53.96 億",
+      "reason": "0 位 sniper 共識買 (), 漲幅 9.96%, 共淨買 117.39 億",
       "action": "明早開盤關注強勢續攻,若沒開高可分批進場"
     },
     {
       "rank": 2,
-      "code": "6285",
-      "name": "啟碁",
-      "change_pct": 9.92,
+      "code": "6526",
+      "name": "達發",
+      "change_pct": 9.99,
       "tier": "consensus",
       "master_count": 0,
       "masters": [],
-      "total_buy_amt_K": 7671919,
-      "total_buy_amt_yi": 76.72,
+      "total_buy_amt_K": 2543431,
+      "total_buy_amt_yi": 25.43,
       "confidence_pct": 52,
-      "reason": "0 位 sniper 共識買 (), 漲幅 9.92%, 共淨買 76.72 億",
+      "reason": "0 位 sniper 共識買 (), 漲幅 9.99%, 共淨買 25.43 億",
       "action": "明早開盤關注強勢續攻,若沒開高可分批進場"
     },
     {
       "rank": 3,
-      "code": "3529",
-      "name": "力旺",
-      "change_pct": 9.94,
+      "code": "3704",
+      "name": "合勤控",
+      "change_pct": 9.84,
       "tier": "consensus",
       "master_count": 0,
       "masters": [],
-      "total_buy_amt_K": 4700774,
-      "total_buy_amt_yi": 47.01,
+      "total_buy_amt_K": 1151149,
+      "total_buy_amt_yi": 11.51,
       "confidence_pct": 52,
-      "reason": "0 位 sniper 共識買 (), 漲幅 9.94%, 共淨買 47.01 億",
+      "reason": "0 位 sniper 共識買 (), 漲幅 9.84%, 共淨買 11.51 億",
       "action": "明早開盤關注強勢續攻,若沒開高可分批進場"
     }
   ],
