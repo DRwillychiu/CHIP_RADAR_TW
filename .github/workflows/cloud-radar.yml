@@ -1,0 +1,80 @@
+name: Cloud filing and daily data checks
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        type: choice
+        required: true
+        default: verify
+        options: [verify, filings, declarations, branches, audit]
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/cloud-radar.yml'
+      - 'scripts/cloud_radar.py'
+      - 'scripts/cloud_verify.py'
+      - 'data/cloud/input.enc'
+  schedule:
+    - cron: '40 0,8 * * *'
+    - cron: '30 11 * * 1-5'
+    - cron: '58 12 * * 1-5'
+    - cron: '30 14 * * 1-5'
+    - cron: '50 15 * * 1-5'
+    - cron: '10 22 * * 1-5'
+permissions:
+  contents: write
+concurrency:
+  group: cloud-radar-${{ github.event.schedule || inputs.task || 'verify' }}
+  cancel-in-progress: false
+jobs:
+  run:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 175
+    env:
+      TZ: Asia/Taipei
+      PYTHONIOENCODING: utf-8
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: |
+            scripts
+            src
+            data/cloud
+            data/insider_monthly
+            data/price_history
+            data/stock_history.json
+            data/daily_summary.json
+            data/insider_radar_private.json
+            data/twse_holidays.json
+            data/insider_people_queue.json
+            requirements.txt
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --disable-pip-version-check -q -r requirements.txt
+      - name: Offline contracts
+        run: python scripts/cloud_verify.py
+      - name: Check or collect
+        id: collect
+        env:
+          CHIP_RADAR_PASSWORD: ${{ secrets.CHIP_RADAR_PASSWORD }}
+          SLOT: ${{ github.event.schedule }}
+          TASK: ${{ inputs.task }}
+        run: python -u scripts/cloud_radar.py
+      - name: Save encrypted checkpoints
+        if: always() && steps.collect.outcome != 'skipped'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/cloud_radar.py --stage
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -q -m "Refresh encrypted cloud checkpoint"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch -q origin main
+            git rebase FETCH_HEAD
+          done
+          exit 1
