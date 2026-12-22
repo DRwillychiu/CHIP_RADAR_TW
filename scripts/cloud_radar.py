@@ -26,7 +26,7 @@ OUT=DATA/'cloud'
 CACHE=Path(os.environ.get('RUNNER_TEMP',tempfile.gettempdir()))/'radar_raw'
 TW=dt.timezone(dt.timedelta(hours=8))
 WRITTEN=set()
-ALLOWED={'monthly','declarations','branches','audit','pending','partial'}
+ALLOWED={'monthly','declarations','branches','audit','pending','partial','history'}
 class Halt(Exception): pass
 
 def now(): return dt.datetime.now(TW)
@@ -160,6 +160,30 @@ def filings(client,today):
     finally:
         save('pending',state)
 
+def archive(client):
+    st=load('history')
+    if not st or covered(st['queue'],st['people']): return
+    ym=st['ym']
+    people=st['people']
+    try:
+        for code in st['queue']:
+            if people.get(code): continue
+            if client.n>=80: break
+            body=client.ask(M.Q61_URL,M.q61_form(code,ym))
+            pf=F.picker_form(body,code)
+            if pf: body=client.ask(M.Q61_URL,pf)
+            text=body.decode('utf8')
+            if '\u67e5\u7121' in text: continue
+            check(identity(text,code,ym),'invalid archived identity')
+            parsed=M.parse_query6_1(text,code,ym)
+            if parsed: people[code]=parsed
+            if client.n%7==0: print('archive coverage',ym,len(people),len(st['queue']))
+        check(covered(st['queue'],people),'history incomplete')
+        st['verified']=now().isoformat()
+    finally:
+        print('archive coverage',ym,len(people),len(st['queue']))
+        save('history',st)
+
 def declarations(client,day,persist=True):
     ym=day[:6]
     markets={}
@@ -269,9 +293,11 @@ def main():
             check(identity(text,c,ym) and M.parse_query6_1(text,c,ym),'live page invalid')
             print('live monthly check passed')
             declarations(client,t.date().strftime('%Y%m%d'),False)
+            archive(client)
         return
     if task=='filings':
         filings(client,t.date())
+        archive(client)
         return
     if not is_scheduled_open(d):
         print('closed',day)
