@@ -32,6 +32,26 @@ class Halt(Exception): pass
 def now(): return dt.datetime.now(TW)
 def read(f): return json.loads(f.read_text(encoding='utf8'))
 def session(t): return (t-dt.timedelta(hours=7)).date()
+def due(slot,t):
+    """Latest time at or before t that matches the cron slot (cron is UTC). GitHub can start a scheduled
+    run hours late; the trading day must come from when the run was due, not from when it started."""
+    if not slot: return t
+    mi,hr,_,_,wd=slot.split()
+    def field(v,lo,hi):
+        if v=='*': return set(range(lo,hi+1))
+        out=set()
+        for part in v.split(','):
+            a,_,b=part.partition('-')
+            out.update(range(int(a),int(b or a)+1))
+        return out
+    mins,hrs,days=field(mi,0,59),field(hr,0,23),field(wd,0,7)
+    if 7 in days: days.add(0)
+    u=t.astimezone(dt.timezone.utc).replace(second=0,microsecond=0)
+    for _ in range(8*24*60):
+        if u.minute in mins and u.hour in hrs and (u.weekday()+1)%7 in days:
+            return u.astimezone(t.tzinfo or TW)
+        u-=dt.timedelta(minutes=1)
+    return t
 def previous(d): return (d.replace(day=1)-dt.timedelta(days=1)).strftime('%Y%m')
 def complete(d): return all(k in d for k in ('sii','otc'))
 def covered(q,p): return bool(q) and all(p.get(c) for c in q)
@@ -214,6 +234,21 @@ def rows(html,c,start,end):
     return sorted(result)
 
 HOSTS=['5850web.moneydj.com','concords.moneydj.com','moneydj.emega.com.tw','fubon-ebrokerdj.fbs.com.tw']
+
+def fetch_branch(client,i,path):
+    """Ask this item's host first; when a host refuses (HTTP error or no connection), move on to the next one.
+    One mirror blocking GitHub's runners should not stop the whole roster."""
+    refused=[]
+    for k in range(len(HOSTS)):
+        host=HOSTS[(i+k)%len(HOSTS)]
+        if host in client.blocked:
+            continue
+        try:
+            return client.ask('https://'+host+path,headers={'User-Agent':'Mozilla/5.0'})
+        except Halt as e:
+            if host not in client.blocked: raise
+            refused.append(host+' '+str(e))
+    raise Halt('all branch hosts refused: '+'; '.join(refused or sorted(client.blocked)))
 def branches(client,d):
     day=d.strftime('%Y%m%d')
     cfg=load('input')
@@ -228,11 +263,8 @@ def branches(client,d):
     try:
         for i,(c,b,h,label) in enumerate(items):
             if str(i) in data: continue
-            host=HOSTS[i%len(HOSTS)]
-            if host in client.blocked: continue
             params=urllib.parse.urlencode(dict(A=c,BHID=h,b=b.lower(),C=1,D=fmt(start),E=fmt(d),ver='V3'))
-            url='https://'+host+'/z/zc/zco/zco0/zco0.djhtm?'+params
-            raw=client.ask(url,headers={'User-Agent':'Mozilla/5.0'})
+            raw=fetch_branch(client,i,'/z/zc/zco/zco0/zco0.djhtm?'+params)
             text=decode_fubon(raw)
             if label and label+' \u5c0d ' not in text: raise Halt('branch identity mismatch')
             rs=rows(text,c,start.strftime('%Y%m%d'),day)
@@ -273,9 +305,10 @@ def main():
            '30 14 * * 1-5':'retry','50 15 * * 1-5':'audit','10 22 * * 1-5':'audit'}
     task=os.getenv('TASK') or slots.get(os.getenv('SLOT'),'verify')
     t=now()
-    d=session(t)
+    slot=None if os.getenv('TASK') else os.getenv('SLOT')
+    d=session(due(slot,t))
     day=d.strftime('%Y%m%d')
-    print('task',task,t.isoformat())
+    print('task',task,t.isoformat(),'session',day)
     client=Client()
     if task=='verify':
         cfg=load('input')
