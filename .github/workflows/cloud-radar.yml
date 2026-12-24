@@ -1,5 +1,9 @@
 name: Cloud filing and daily data checks
 on:
+  workflow_run:
+    workflows: ['1. Daily Full Crawl (21:17)', '8. Intraday Settlement First Look (13:35 TW)']
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       task:
@@ -24,11 +28,11 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: cloud-radar-${{ github.event.schedule || inputs.task || 'verify' }}
+  group: cloud-radar-${{ (github.event_name == 'workflow_run' || github.event.schedule == '30 11 * * 1-5' || github.event.schedule == '30 14 * * 1-5' || inputs.task == 'branches') && 'branches' || (github.event.schedule == '50 15 * * 1-5' || github.event.schedule == '10 22 * * 1-5' || inputs.task == 'audit') && 'audit' || 'filings' }}
   cancel-in-progress: false
 jobs:
   run:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'main'))
     runs-on: ubuntu-24.04
     timeout-minutes: 175
     env:
@@ -38,6 +42,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: main
           sparse-checkout: |
             scripts
             src
@@ -63,6 +68,7 @@ jobs:
           CHIP_RADAR_PASSWORD: ${{ secrets.CHIP_RADAR_PASSWORD }}
           SLOT: ${{ github.event.schedule }}
           TASK: ${{ inputs.task }}
+          UPSTREAM: ${{ github.event.workflow_run.name }}
         run: python -u scripts/cloud_radar.py
       - name: Save encrypted checkpoints
         if: always() && steps.collect.outcome != 'skipped'
@@ -75,6 +81,6 @@ jobs:
           for attempt in 1 2 3; do
             if git push origin HEAD:main; then exit 0; fi
             git fetch -q origin main
-            git rebase FETCH_HEAD
+            git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com rebase FETCH_HEAD
           done
           exit 1

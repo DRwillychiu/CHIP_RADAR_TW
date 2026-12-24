@@ -27,12 +27,12 @@ OUT=DATA/'cloud'
 CACHE=Path(os.environ.get('RUNNER_TEMP',tempfile.gettempdir()))/'radar_raw'
 TW=dt.timezone(dt.timedelta(hours=8))
 WRITTEN=set()
-ALLOWED={'monthly','declarations','branches','audit','pending','partial','history'}
+ALLOWED={'monthly','declarations','branches','audit','pending','partial','history','input'}
 class Halt(Exception): pass
 
 def now(): return dt.datetime.now(TW)
 def read(f): return json.loads(f.read_text(encoding='utf8'))
-def session(t): return (t-dt.timedelta(hours=7)).date()
+def session(t): return (t-dt.timedelta(hours=17)).date()
 def previous(d): return (d.replace(day=1)-dt.timedelta(days=1)).strftime('%Y%m')
 def complete(d): return all(k in d for k in ('sii','otc'))
 def covered(q,p): return bool(q) and all(p.get(c) for c in q)
@@ -215,32 +215,73 @@ def rows(html,c,start,end):
     if len(result)!=len({r[0] for r in result}): raise ValueError('duplicate day')
     return sorted(result)
 
-HOSTS=['5850web.moneydj.com','concords.moneydj.com','moneydj.emega.com.tw','fubon-ebrokerdj.fbs.com.tw']
+HOSTS=['5850web.moneydj.com','concords.moneydj.com','just.honsec.com.tw',
+       'stock.capital.com.tw','djinfo.cathaysec.com.tw','fubon-ebrokerdj.fbs.com.tw']
+
+def branch_page(client,host,item,start,d):
+    c,b,h,label=item
+    def fmt(v): return f'{v.year}-{v.month}-{v.day}'
+    params=urllib.parse.urlencode(dict(A=c,BHID=h,b=b.lower(),C=1,D=fmt(start),E=fmt(d),ver='V3'))
+    url='https://'+host+'/z/zc/zco/zco0/zco0.djhtm?'+params
+    raw=client.ask(url,headers={'User-Agent':'Mozilla/5.0'})
+    text=decode_fubon(raw)
+    if label and label+' \u5c0d ' not in text: raise Halt('branch identity mismatch')
+    return rows(text,c,start.strftime('%Y%m%d'),d.strftime('%Y%m%d'))
+
+def probe(client):
+    # Sample the most recent completed session without publishing a current-day result.
+    d=dt.datetime.strptime(max(read(DATA/'stock_history.json')['dates']),'%Y%m%d').date()
+    item=load('input')['items'][0]
+    start=d-dt.timedelta(days=45)
+    ok=0
+    for host in HOSTS:
+        try:
+            rs=branch_page(client,host,item,start,d)
+            check(rs and rs[-1][0]==d.strftime('%Y%m%d'),'not current')
+            ok+=1
+            print('branch probe',host,'ok')
+        except (ValueError,Halt) as ex:
+            print('branch probe',host,str(ex) if isinstance(ex,Halt) else 'invalid')
+    check(ok>0,'no source available')
+
 def branches(client,d):
     day=d.strftime('%Y%m%d')
-    cfg=load('input')
+    cfg=load('candidate') or load('input')
     items=cfg['items']
     check(items and len(items)==len({tuple(x[:2]) for x in items}),'invalid roster')
+    done=load('branches')
+    if done.get('day')==day and done.get('version')==cfg['version'] and len(done.get('data',{}))==len(items):
+        print('branches already complete',day,len(items))
+        return
     start=d-dt.timedelta(days=45)
     state=load('partial')
+    excluded=set(state.get('stopped',[])) if state.get('day')==day else set()
     if state.get('day')!=day or state.get('version')!=cfg['version']:
         state={'day':day,'version':cfg['version'],'data':{}}
     data=state['data']
-    def fmt(v): return f'{v.year}-{v.month}-{v.day}'
+    sources=collections.deque(h for h in HOSTS if h not in excluded)
+    begin=time.monotonic()
     try:
-        for i,(c,b,h,label) in enumerate(items):
+        for i,item in enumerate(items):
             if str(i) in data: continue
-            host=HOSTS[i%len(HOSTS)]
-            if host in client.blocked: continue
-            params=urllib.parse.urlencode(dict(A=c,BHID=h,b=b.lower(),C=1,D=fmt(start),E=fmt(d),ver='V3'))
-            url='https://'+host+'/z/zc/zco/zco0/zco0.djhtm?'+params
-            raw=client.ask(url,headers={'User-Agent':'Mozilla/5.0'})
-            text=decode_fubon(raw)
-            if label and label+' \u5c0d ' not in text: raise Halt('branch identity mismatch')
-            rs=rows(text,c,start.strftime('%Y%m%d'),day)
-            if i==0: check(rs and rs[-1][0]==day,'market data not ready')
-            data[str(i)]=rs
+            while sources:
+                check(time.monotonic()-begin<145*60,'time budget; checkpoint retained')
+                host=sources.popleft()
+                try:
+                    rs=branch_page(client,host,item,start,d)
+                except Halt as ex:
+                    excluded.add(host)
+                    state['stopped']=sorted(excluded)
+                    print('source stopped',host,str(ex))
+                    continue
+                sources.append(host)
+                if i==0: check(rs and rs[-1][0]==day,'market data not ready')
+                data[str(i)]=rs
+                if len(data)%100==0: print('progress',len(data),len(items))
+                break
+            check(str(i) in data,'sources unavailable')
         check(len(data)==len(items),'incomplete branches')
+        if load('input').get('version')!=cfg['version']: save('input',cfg)
         save('branches',state)
         print('branches',day,len(data))
         state={}
@@ -275,6 +316,11 @@ def main():
            '30 14 * * 1-5':'retry','50 15 * * 1-5':'audit','10 22 * * 1-5':'audit'}
     task=os.getenv('TASK') or slots.get(os.getenv('SLOT'),'verify')
     t=now()
+    if os.getenv('UPSTREAM'):
+        if not (t.hour>=20 or (t.hour==19 and t.minute>=30) or t.hour<6):
+            print('outside evening session')
+            return
+        task='branches'
     d=session(t)
     day=d.strftime('%Y%m%d')
     print('task',task,t.isoformat())
@@ -286,6 +332,7 @@ def main():
         check(m and covered(m['queue'],m['people']),'missing monthly')
         print('verified encrypted roster and monthly snapshot',len(cfg['items']),len(m['queue']))
         if os.environ.get('GITHUB_EVENT_NAME')=='push':
+            probe(client)
             c=next(iter(m['queue']))
             ym=m['ym']
             body=client.ask(M.Q61_URL,M.q61_form(c,ym))
@@ -304,12 +351,16 @@ def main():
     if not is_scheduled_open(d):
         print('closed',day)
         return
-    if task=='branches': branches(client,d)
-    elif task=='declarations': declarations(client,day)
+    if task=='branches':
+        if os.getenv('UPSTREAM','').startswith('1.') and load('declarations').get('day')!=day:
+            declarations(client,day)
+        branches(client,d)
+    elif task=='declarations':
+        if load('declarations').get('day')!=day: declarations(client,day)
     elif task=='retry':
         if load('declarations').get('day')!=day: declarations(client,day)
+        branches(client,d)
         audit(day,False)
-        if load('branches').get('day')!=day: branches(client,d)
     elif task=='audit': audit(day,True)
     else: raise Halt('unknown task')
 

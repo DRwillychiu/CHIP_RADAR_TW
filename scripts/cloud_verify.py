@@ -38,7 +38,32 @@ class TestCloud(unittest.TestCase):
             with self.assertRaises(Exception): c.load('sample')
     def test_session(self):
         self.assertEqual(c.session(dt.datetime(2026,12,22,1,30)),dt.date(2026,12,21))
+        self.assertEqual(c.session(dt.datetime(2026,12,24,10,25)),dt.date(2026,12,23))
         self.assertEqual(c.session(dt.datetime(2026,12,22,19,30)),dt.date(2026,12,22))
+        self.assertEqual(c.session(dt.datetime(2026,12,22,15,0)),dt.date(2026,12,21))
+    def test_stop_and_resume(self):
+        calls=[]
+        db={'input':{'version':'v1','items':[[str(i),'b','h',''] for i in range(6)]}}
+        def fetch(client,host,item,start,d):
+            calls.append(host)
+            if host=='stop': raise c.Halt('HTTP 403')
+            return [['20261223',1,1,0]]
+        with patch.object(c,'HOSTS',['ok','stop','standby']),patch.object(c,'branch_page',fetch),patch.object(c,'load',lambda n:db.get(n,{})),patch.object(c,'save',lambda k,v:db.update({k:v})):
+            c.branches(c.Client(),dt.date(2026,12,23))
+            self.assertEqual(calls.count('stop'),1)
+            self.assertEqual(len(db['branches']['data']),6)
+            count=len(calls)
+            c.branches(c.Client(),dt.date(2026,12,23))
+            self.assertEqual(len(calls),count)
+    def test_incomplete_preserves_good(self):
+        db={'input':{'version':'v1','items':[['1','b','h','']]},'branches':{'day':'20261222'}}
+        with patch.object(c,'HOSTS',['one']),patch.object(c,'branch_page',side_effect=c.Halt('HTTP 429')),patch.object(c,'load',lambda n:db.get(n,{})),patch.object(c,'save',lambda k,v:db.update({k:v})):
+            with self.assertRaises(c.Halt): c.branches(c.Client(),dt.date(2026,12,23))
+            self.assertEqual(db['branches']['day'],'20261222')
+            self.assertEqual(db['partial']['stopped'],['one'])
+            c.branch_page.reset_mock()
+            with self.assertRaises(c.Halt): c.branches(c.Client(),dt.date(2026,12,23))
+            c.branch_page.assert_not_called()
     def test_branch(self):
         s='(1234)|2026/12/21|2|1|3|1'
         self.assertEqual(c.rows(s,'1234','20261106','20261221'),[['20261221',2,1,1]])
