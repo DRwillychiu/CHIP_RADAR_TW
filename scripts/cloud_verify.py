@@ -7,6 +7,21 @@ from unittest.mock import patch
 import cloud_radar as c
 
 class TestCloud(unittest.TestCase):
+    def test_label(self):
+        sample='branch(\u505c) \u5c0d X ?b=0031003200330034&x'
+        self.assertTrue(c.label_ok(sample,'branch','0031003200330034'))
+        self.assertFalse(c.label_ok(sample,'branch','003100320033'))
+        self.assertFalse(c.label_ok(sample,'other','0031003200330034'))
+        self.assertFalse(c.label_ok(sample.replace('\u505c','x'),'branch','0031003200330034'))
+    def test_bad_row_isolated(self):
+        db={'input':{'version':'ver','items':[[str(i),'b','h','label'] for i in range(3)]}}
+        def fetch(client,host,item,start,d):
+            if item[0]=='1': raise c.Halt('branch identity mismatch')
+            return [['20261223',1,1,0]]
+        with patch.object(c,'HOSTS',['a','b']),patch.object(c,'branch_page',fetch),patch.object(c,'load',lambda n:db.get(n,{})),patch.object(c,'save',lambda k,v:db.update({k:v})):
+            with self.assertRaises(c.Halt): c.branches(c.Client(),dt.date(2026,12,23))
+            self.assertEqual(set(db['partial']['data']),{'0','2'})
+            self.assertNotIn('branches',db)
     def test_scope(self):
         month={'companies':{'0001':{'issued':2},'0002':{'issued':9}}}
         stocks={'0001':{'daily':{'b':{'close':5},'a':{'close':2}}}}

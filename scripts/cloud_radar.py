@@ -255,6 +255,12 @@ def rows(html,c,start,end):
 HOSTS=['5850web.moneydj.com','concords.moneydj.com','just.honsec.com.tw',
        'stock.capital.com.tw','djinfo.cathaysec.com.tw','fubon-ebrokerdj.fbs.com.tw']
 
+def label_ok(text,label,b):
+    if not label: return False
+    if label+' \u5c0d ' in text: return True
+    return (label+'(\u505c) \u5c0d ' in text and
+            re.search(r'(?<![a-z0-9])'+re.escape(b)+r'(?![a-z0-9])',text,re.I) is not None)
+
 def branch_page(client,host,item,start,d):
     c,b,h,label=item
     def fmt(v): return f'{v.year}-{v.month}-{v.day}'
@@ -262,7 +268,7 @@ def branch_page(client,host,item,start,d):
     url='https://'+host+'/z/zc/zco/zco0/zco0.djhtm?'+params
     raw=client.ask(url,headers={'User-Agent':'Mozilla/5.0'})
     text=decode_fubon(raw)
-    if label and label+' \u5c0d ' not in text: raise Halt('branch identity mismatch')
+    if not label_ok(text,label,b): raise Halt('branch identity mismatch')
     return rows(text,c,start.strftime('%Y%m%d'),d.strftime('%Y%m%d'))
 
 def probe(client):
@@ -292,23 +298,33 @@ def branches(client,d):
         return
     start=d-dt.timedelta(days=45)
     state=load('partial')
-    excluded=set(state.get('stopped',[])) if state.get('day')==day else set()
+    excluded=set(state.get('blocked',state.get('stopped',[]))) if state.get('day')==day else set()
+    if 'blocked' not in state and excluded==set(HOSTS) and len(HOSTS)>1:
+        # Legacy checkpoints combined a single row's identity errors with site failures.
+        excluded={h for h in excluded if h.endswith('fbs.com.tw')}
     if state.get('day')!=day or state.get('version')!=cfg['version']:
         state={'day':day,'version':cfg['version'],'data':{}}
     data=state['data']
+    state['blocked']=sorted(excluded)
     sources=collections.deque(h for h in HOSTS if h not in excluded)
     begin=time.monotonic()
     try:
         for i,item in enumerate(items):
             if str(i) in data: continue
-            while sources:
+            remaining=len(sources)
+            while sources and remaining:
+                remaining-=1
                 check(time.monotonic()-begin<145*60,'time budget; checkpoint retained')
                 host=sources.popleft()
                 try:
                     rs=branch_page(client,host,item,start,d)
                 except (ValueError,Halt) as ex:
+                    if isinstance(ex,ValueError) or str(ex)=='branch identity mismatch':
+                        sources.append(host)
+                        continue
                     excluded.add(host)
                     state['stopped']=sorted(excluded)
+                    state['blocked']=sorted(excluded)
                     print('source stopped',host,str(ex) if isinstance(ex,Halt) else 'invalid response')
                     if isinstance(ex,Halt) and str(ex).startswith(('HTTP 403','HTTP 429','HTTP 5')):
                         raise
@@ -318,7 +334,8 @@ def branches(client,d):
                 data[str(i)]=rs
                 if len(data)%100==0: print('progress',len(data),len(items))
                 break
-            check(str(i) in data,'sources unavailable')
+            check(sources,'sources unavailable')
+            if str(i) not in data: print('unresolved row',i)
         check(len(data)==len(items),'incomplete branches')
         if not current_rows(data,day):
             state['data']={i:rs for i,rs in data.items() if rs and rs[-1][0]==day}
