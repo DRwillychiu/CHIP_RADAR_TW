@@ -19,8 +19,9 @@ on:
       - 'scripts/cloud_verify.py'
       - 'data/cloud/input.enc'
       - 'data/cloud/candidate.enc'
+      - 'data/cloud/scope.enc'
   schedule:
-    - cron: '40 0,8 * * *'
+    - cron: '40 0,4,8,16 * * *'
     - cron: '30 11 * * 1-5'
     - cron: '58 12 * * 1-5'
     - cron: '30 14 * * 1-5'
@@ -29,7 +30,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: cloud-radar-${{ (github.event_name == 'push' || github.event_name == 'workflow_run' || github.event.schedule == '30 11 * * 1-5' || github.event.schedule == '30 14 * * 1-5' || inputs.task == 'branches') && 'branches' || (github.event.schedule == '50 15 * * 1-5' || github.event.schedule == '10 22 * * 1-5' || inputs.task == 'audit') && 'audit' || 'filings' }}
+  group: cloud-radar-${{ ((github.event_name == 'push' && !contains(github.event.head_commit.message, '[collect-filings]')) || github.event_name == 'workflow_run' || github.event.schedule == '30 11 * * 1-5' || github.event.schedule == '30 14 * * 1-5' || inputs.task == 'branches') && 'branches' || (github.event.schedule == '50 15 * * 1-5' || github.event.schedule == '10 22 * * 1-5' || inputs.task == 'audit') && 'audit' || 'filings' }}
   cancel-in-progress: false
 jobs:
   run:
@@ -68,7 +69,7 @@ jobs:
         env:
           CHIP_RADAR_PASSWORD: ${{ secrets.CHIP_RADAR_PASSWORD }}
           SLOT: ${{ github.event.schedule }}
-          TASK: ${{ inputs.task }}
+          TASK: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[collect-filings]') && 'filings' || inputs.task }}
           UPSTREAM: ${{ github.event.workflow_run.name }}
         run: python -u scripts/cloud_radar.py
       - name: Save encrypted checkpoints

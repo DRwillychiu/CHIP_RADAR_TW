@@ -39,6 +39,8 @@ def previous(d): return (d.replace(day=1)-dt.timedelta(days=1)).strftime('%Y%m')
 def complete(d): return all(k in d for k in ('sii','otc'))
 def covered(q,p): return bool(q) and all(p.get(c) for c in q)
 def fresh(day,summary,days): return bool(days) and summary==day and max(days)==day
+def current_rows(data,day):
+    return bool(data) and sum(bool(rs and rs[-1][0]==day) for rs in data.values())>=0.3*len(data)
 def check(ok,msg):
     if not ok: raise Halt(msg)
 def key():
@@ -106,16 +108,65 @@ class Client:
             raise Halt('HTTP '+str(r.status_code))
         return r.content
 
+def expand(queue,month,stocks,floor):
+    check(floor>0,'invalid coverage setting')
+    result=dict(queue)
+    n=0
+    for c,company in month['companies'].items():
+        prices={d:r['close'] for d,r in (stocks.get(c,{}).get('daily') or {}).items() if r.get('close')}
+        if len(c)==4 and prices and prices[max(prices)]*(company.get('issued') or 0)>=floor:
+            result.setdefault(c,0)
+            n+=1
+    check(n,'no eligible issuers')
+    return result
+
+def expected(queue,month):
+    return expand(queue,month,read(DATA/'stock_history.json')['stocks'],load('scope')['minimum'])
+
+def collect_people(client,state,month,queue):
+    ym=month['ym']
+    people=state['people']
+    attempts=state.setdefault('attempts',{})
+    for c in sorted(queue,key=lambda x:attempts.get(x,0)):
+        if people.get(c): continue
+        limit=90 if os.getenv('GITHUB_EVENT_NAME')=='push' else 180
+        if client.n>=limit: break
+        attempts[c]=attempts.get(c,0)+1
+        raw=client.ask(M.Q61_URL,M.q61_form(c,ym))
+        picker=F.picker_form(raw,c)
+        if picker: raw=client.ask(M.Q61_URL,picker)
+        t=raw.decode('utf8')
+        if '\u67e5\u7121' in t: continue
+        check(identity(t,c,ym),'identity mismatch')
+        rs=M.parse_query6_1(t,c,ym)
+        if rs: people[c]=rs
+    count=sum(bool(people.get(c)) for c in queue)
+    print('monthly coverage',ym,count,len(queue))
+    if not covered(queue,people):
+        check(client.n>=limit and any(c not in attempts for c in queue if not people.get(c)),'monthly incomplete')
+        print('checkpoint saved; more batches required')
+        return
+    save('monthly',dict(ym=ym,month=month,queue=queue,people={c:people[c] for c in queue},verified=now().isoformat()))
+    state.clear()
+
 def filings(client,today):
     ym=previous(today)
     old=load('monthly')
-    if old.get('ym')==ym and covered(old['queue'],old['people']):
-        print('monthly verified',ym,len(old['queue']))
-        return
     state=load('pending')
     if state.get('ym')!=ym:
         state={'ym':ym,'tables':{},'people':{}}
     tables=state['tables']
+    if old.get('ym')==ym:
+        queue=expected(old['queue'],old['month'])
+        if covered(queue,old['people']):
+            print('monthly verified',ym,len(queue))
+            return
+        state['people'].update(old['people'])
+        try:
+            collect_people(client,state,old['month'],queue)
+        finally:
+            save('pending',state)
+        return
     try:
         for mkt in ('sii','otc'):
             for table,parser in [('IRB110',M.parse_irb110),('IRB140',M.parse_irb140)]:
@@ -144,23 +195,7 @@ def filings(client,today):
                 (Path(tmp)/(doc['ym']+'.json')).write_text(json.dumps(doc),encoding='utf8')
             queue={c:p for p,m,c in F.build_queue(tmp,DATA/'price_history',False,ym,ym) if p in (1,2,3,4) and m==ym}
         check(queue,'no expected companies')
-        people=state['people']
-        for c in sorted(queue,key=lambda x:state.setdefault('attempts',{}).get(x,0)):
-            if people.get(c): continue
-            if client.n>=180: break
-            state['attempts'][c]=state['attempts'].get(c,0)+1
-            raw=client.ask(M.Q61_URL,M.q61_form(c,ym))
-            picker=F.picker_form(raw,c)
-            if picker: raw=client.ask(M.Q61_URL,picker)
-            t=raw.decode('utf8')
-            if '\u67e5\u7121' in t: continue
-            check(identity(t,c,ym),'identity mismatch')
-            rs=M.parse_query6_1(t,c,ym)
-            if rs: people[c]=rs
-        print('monthly coverage',len(people),len(queue))
-        check(covered(queue,people),'monthly incomplete')
-        save('monthly',dict(ym=ym,month=month,queue=queue,people=people,verified=now().isoformat()))
-        state={'ym':ym,'tables':{},'people':{}}
+        collect_people(client,state,month,expected(queue,month))
     finally:
         save('pending',state)
 
@@ -285,6 +320,9 @@ def branches(client,d):
                 break
             check(str(i) in data,'sources unavailable')
         check(len(data)==len(items),'incomplete branches')
+        if not current_rows(data,day):
+            state['data']={i:rs for i,rs in data.items() if rs and rs[-1][0]==day}
+            raise Halt('stale branch batch')
         if load('input').get('version')!=cfg['version']: save('input',cfg)
         save('branches',state)
         print('branches',day,len(data))
@@ -304,8 +342,8 @@ def audit(day,strict):
     due=previous(trade_day if trade_day.day>=22 else trade_day.replace(day=1)-dt.timedelta(days=1))
     status={'summary':fresh(day,daily['trade_date'],dates),
             'declarations':decl.get('day')==day and complete(decl.get('markets',{})),
-            'branches':pair.get('day')==day and pair.get('version')==cfg['version'] and len(pair.get('data',{}))==len(cfg['items']),
-            'filings':bool(m) and covered(m['queue'],m['people']) and m['ym']>=due}
+            'branches':pair.get('day')==day and pair.get('version')==cfg['version'] and len(pair.get('data',{}))==len(cfg['items']) and current_rows(pair['data'],day),
+            'filings':bool(m) and covered(expected(m['queue'],m['month']),m['people']) and m['ym']>=due}
     board=read(DATA/'insider_radar_private.json')
     status['board']=json.loads(decrypt_data(board['data'],key(),board.get('iterations'))).get('board',{}).get('day')==day
     save('audit',dict(day=day,checked=now().isoformat(),checks=status))
@@ -316,7 +354,7 @@ def main():
     if '--stage' in sys.argv:
         stage()
         return
-    slots={'40 0,8 * * *':'filings','30 11 * * 1-5':'branches','58 12 * * 1-5':'declarations',
+    slots={'40 0,4,8,16 * * *':'filings','30 11 * * 1-5':'branches','58 12 * * 1-5':'declarations',
            '30 14 * * 1-5':'retry','50 15 * * 1-5':'audit','10 22 * * 1-5':'audit'}
     task=os.getenv('TASK') or slots.get(os.getenv('SLOT'),'verify')
     t=now()
@@ -335,6 +373,7 @@ def main():
         m=load('monthly')
         check(m and covered(m['queue'],m['people']),'missing monthly')
         print('verified encrypted roster and monthly snapshot',len(cfg['items']),len(m['queue']))
+        print('monthly coverage target',len(expected(m['queue'],m['month'])))
         if os.environ.get('GITHUB_EVENT_NAME')=='push':
             latest=max(read(DATA/'stock_history.json')['dates'])
             if catchup(t,latest,load('branches').get('day','')) and is_scheduled_open(d):

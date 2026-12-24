@@ -7,7 +7,38 @@ from unittest.mock import patch
 import cloud_radar as c
 
 class TestCloud(unittest.TestCase):
+    def test_scope(self):
+        month={'companies':{'0001':{'issued':2},'0002':{'issued':9}}}
+        stocks={'0001':{'daily':{'b':{'close':5},'a':{'close':2}}}}
+        self.assertEqual(c.expand({'0003':1},month,stocks,10),{'0003':1,'0001':0})
+        with self.assertRaises(c.Halt): c.expand({},month,{},10)
+    def test_checkpoint_and_resume(self):
+        state={'people':{'0001':[1]}}
+        month={'ym':'202611'}
+        queue={'0001':1,'0002':0}
+        client=c.Client()
+        client.n=180
+        with patch.object(c,'save') as save:
+            c.collect_people(client,state,month,queue)
+            save.assert_not_called()
+            self.assertEqual(state['people'],{'0001':[1]})
+            state['people']['0002']=[2]
+            c.collect_people(client,state,month,queue)
+            self.assertEqual(save.call_args.args[0],'monthly')
+            self.assertEqual(state,{})
+    def test_blank_cannot_replace(self):
+        state={'people':{}}
+        client=c.Client()
+        with patch.object(c,'save') as save,patch.object(client,'ask',return_value='\u67e5\u7121'.encode()),patch.object(c.F,'picker_form',return_value=None):
+            with self.assertRaises(c.Halt): c.collect_people(client,state,{'ym':'202611'},{'0001':1})
+            save.assert_not_called()
     def test_wrong_day(self):
+        sample={i:[] for i in range(10)}
+        for i in range(3): sample[i]=[['20261223',2,1,1]]
+        self.assertTrue(c.current_rows(sample,'20261223'))
+        self.assertFalse(c.current_rows(sample,'20261224'))
+        sample[1]=[]
+        self.assertFalse(c.current_rows(sample,'20261223'))
         self.assertFalse(c.fresh('20261221','20261218',['20261221']))
         self.assertFalse(c.fresh('20261221','20261221',['20261218']))
         self.assertTrue(c.fresh('20261221','20261221',['20261221']))
