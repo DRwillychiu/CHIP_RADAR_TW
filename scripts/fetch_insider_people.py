@@ -140,6 +140,25 @@ def page_ok(raw: bytes, t56=False) -> bool:
     return any(k in t for k in ("身份別", "查無", GONE, "不存在", "已下市"))
 
 
+ASK_AGAIN, BLANK_MAX = (16, 20), 20000      # days of the next month; a 查無 page is ~3 KB, a real filing >= 24 KB
+
+
+def settled(f, ym, today=None):
+    """May this cached answer stay? 2026-12-23: a 查無 given before the filings were due (the 15th of the next month) means
+    "not filed yet", not "no trades": 671 of the 772 pages of 2026-10 were asked on 11/01, kept for good, and the insider
+    trades of 38 companies were never seen. Such an answer is asked
+    again once after the due day and once from the 20th (late filers); a real filing or a later 查無 is final."""
+    if not f.exists():
+        return False
+    st = f.stat()
+    if st.st_size > BLANK_MAX or "查無" not in f.read_bytes().decode("utf-8", errors="replace"):
+        return True
+    import datetime as dt
+    y, m = int(ym[:4]) + (ym[4:] == "12"), int(ym[4:]) % 12 + 1
+    asked = dt.date.fromtimestamp(st.st_mtime)
+    return not any(asked < dt.date(y, m, d) <= (today or dt.date.today()) for d in ASK_AGAIN)
+
+
 def now():
     return time.strftime("%H:%M:%S")
 
@@ -191,7 +210,7 @@ def main():
     qset = set(queue)
     qf.write_text(json.dumps([list(x) for x in queue] + [list(x) for x in kept if x not in qset],
                              ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    todo = [x for x in queue if not raw_path(raw, x[1], x[2]).exists()]
+    todo = [x for x in queue if not settled(raw_path(raw, x[1], x[2]), x[1])]
     by_p = {p: sum(1 for x in todo if x[0] == p) for p in (0, 1, 2, 3, 4, 5)}
     print(f"[q61] {now()} queue {len(queue)}, cached {len(queue) - len(todo)}, to fetch {len(todo)} "
           f"(control {by_p[0]}, buy {by_p[1]}, sell {by_p[2]}, IRB140 only {by_p[3]}, holder change {by_p[4]}, t56 {by_p[5]})", flush=True)
