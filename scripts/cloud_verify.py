@@ -32,7 +32,7 @@ class TestCloud(unittest.TestCase):
         month={'ym':'202611'}
         queue={'0001':1,'0002':0}
         client=c.Client()
-        client.n=180
+        client.n=540
         with patch.object(c,'save') as save:
             c.collect_people(client,state,month,queue)
             save.assert_not_called()
@@ -47,6 +47,13 @@ class TestCloud(unittest.TestCase):
         with patch.object(c,'save') as save,patch.object(client,'ask',return_value='\u67e5\u7121'.encode()),patch.object(c.F,'picker_form',return_value=None):
             with self.assertRaises(c.Halt): c.collect_people(client,state,{'ym':'202611'},{'0001':1})
             save.assert_not_called()
+    def test_network_retry(self):
+        client=c.Client()
+        with patch.object(c.time,'sleep'),patch.object(client,'ask',side_effect=[c.Halt('transport'),b'ok']):
+            self.assertEqual(c.person_request(client,{}),b'ok')
+        with patch.object(client,'ask',side_effect=c.Halt('HTTP 403')) as req:
+            with self.assertRaises(c.Halt): c.person_request(client,{})
+            self.assertEqual(req.call_count,1)
     def test_wrong_day(self):
         sample={i:[] for i in range(10)}
         for i in range(3): sample[i]=[['20261223',2,1,1]]

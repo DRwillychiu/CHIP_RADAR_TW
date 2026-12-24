@@ -64,6 +64,10 @@ jobs:
       - run: python -m pip install --disable-pip-version-check -q -r requirements.txt
       - name: Offline contracts
         run: python scripts/cloud_verify.py
+      - name: Check delivery configuration
+        env:
+          TG_CONFIGURED: ${{ secrets.TELEGRAM_BOT_TOKEN != '' && secrets.TELEGRAM_CHAT_ID != '' }}
+        run: echo "Telegram configured=$TG_CONFIGURED"
       - name: Check or collect
         id: collect
         env:

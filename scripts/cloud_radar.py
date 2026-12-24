@@ -90,7 +90,7 @@ class Client:
         hkey='mops' if mops else h
         delay=self.last.get(hkey,-100)+5.1-time.monotonic()
         if mops and len(self.calls)==7:
-            delay=max(delay,self.calls[0]+120.5-time.monotonic())
+            delay=max(delay,self.calls[0]+92.0-time.monotonic())
         if delay>0: time.sleep(delay)
         if mops: self.calls.append(time.monotonic())
         self.n+=1
@@ -123,23 +123,37 @@ def expand(queue,month,stocks,floor):
 def expected(queue,month):
     return expand(queue,month,read(DATA/'stock_history.json')['stocks'],load('scope')['minimum'])
 
+def person_request(client,form):
+    for attempt in range(3):
+        try:
+            return client.ask(M.Q61_URL,form)
+        except Halt as exc:
+            if str(exc)!='transport' or attempt==2: raise
+            time.sleep(45*(attempt+1))
+            client.blocked.discard(urllib.parse.urlsplit(M.Q61_URL).hostname)
+
 def collect_people(client,state,month,queue):
     ym=month['ym']
     people=state['people']
     attempts=state.setdefault('attempts',{})
+    limit=540 if os.getenv('GITHUB_EVENT_NAME')=='push' else 180
+    until=time.monotonic()+150*60
     for c in sorted(queue,key=lambda x:attempts.get(x,0)):
         if people.get(c): continue
-        limit=90 if os.getenv('GITHUB_EVENT_NAME')=='push' else 180
-        if client.n>=limit: break
+        if client.n>=limit or time.monotonic()>=until: break
         attempts[c]=attempts.get(c,0)+1
-        raw=client.ask(M.Q61_URL,M.q61_form(c,ym))
+        raw=person_request(client,M.q61_form(c,ym))
         picker=F.picker_form(raw,c)
-        if picker: raw=client.ask(M.Q61_URL,picker)
+        if picker: raw=person_request(client,picker)
         t=raw.decode('utf8')
         if '\u67e5\u7121' in t: continue
         check(identity(t,c,ym),'identity mismatch')
         rs=M.parse_query6_1(t,c,ym)
-        if rs: people[c]=rs
+        if rs:
+            people[c]=rs
+            if len(people)%50==0:
+                save('pending',state)
+                print('verified companies',len(people))
     count=sum(bool(people.get(c)) for c in queue)
     print('monthly coverage',ym,count,len(queue))
     if not covered(queue,people):
