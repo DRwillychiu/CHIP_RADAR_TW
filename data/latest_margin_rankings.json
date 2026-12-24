@@ -1,6 +1,6 @@
 {
  "trade_date": "20261224",
- "updated_at": "2026-12-24T22:44:47.972012+08:00",
+ "updated_at": "2026-12-24T23:56:33.067246+08:00",
  "margin_rankings": {
   "top_margin_buy": [
    {
@@ -4955,23 +4955,11 @@
   "counts": {
    "healthy": 1526,
    "watch": 238,
-   "high_risk": 19,
-   "margin_call": 5,
+   "high_risk": 20,
+   "margin_call": 4,
    "insufficient_data": 464
   },
   "high_risk_stocks": [
-   {
-    "code": "8932",
-    "name": "智通*",
-    "ratio": 100.8,
-    "risk_level": "margin_call",
-    "margin_balance": 29723,
-    "today_close": 28.75,
-    "estimated_cost": 47.56,
-    "cost_adjusted_for_corp_action": false,
-    "is_disposal_stock": false,
-    "margin_rate_used": 0.6
-   },
    {
     "code": "6715",
     "name": "嘉基",
@@ -5031,6 +5019,18 @@
     "cost_adjusted_for_corp_action": false,
     "is_disposal_stock": false,
     "margin_rate_used": 0.6
+   },
+   {
+    "code": "8932",
+    "name": "智通*",
+    "ratio": 120.9,
+    "risk_level": "high_risk",
+    "margin_balance": 29723,
+    "today_close": 28.75,
+    "estimated_cost": 47.56,
+    "cost_adjusted_for_corp_action": false,
+    "is_disposal_stock": true,
+    "margin_rate_used": 0.5
    },
    {
     "code": "4764",
