@@ -1,31 +1,33 @@
 {
-  "fetched_at": "2026-12-23T23:57:03+08:00",
+  "fetched_at": "2026-12-24T21:31:28+08:00",
   "source": "attstock.tw/api/stocks/risk + /api/stocks/disposal",
-  "total_risk_count": 192,
-  "total_disposal_rows": 12,
-  "count_in_disposal": 10,
-  "count_pending_1d": 0,
+  "total_risk_count": 195,
+  "total_disposal_rows": 11,
+  "count_in_disposal": 11,
+  "count_pending_1d": 7,
   "codes_in_disposal": [
     "1795",
+    "3259",
     "3564",
     "4198",
     "6241",
-    "6423",
     "6590",
     "6614",
     "7717",
+    "7819",
     "8272",
     "8932"
   ],
-  "codes_pending_1d": [],
+  "codes_pending_1d": [
+    "3558",
+    "3596",
+    "5212",
+    "5388",
+    "6865",
+    "7765",
+    "9103"
+  ],
   "sample": [
-    {
-      "code": "6423",
-      "name": "億而得",
-      "status": "in_disposal",
-      "start": "2026-12-17",
-      "end": "2026-12-23"
-    },
     {
       "code": "1795",
       "name": "美時",
@@ -41,17 +43,17 @@
       "end": "2026-12-28"
     },
     {
-      "code": "8932",
-      "name": "智通",
-      "status": "in_disposal",
-      "start": "2026-12-21",
-      "end": "2026-12-28"
-    },
-    {
       "code": "3564",
       "name": "其陽",
       "status": "in_disposal",
       "start": "2026-12-17",
+      "end": "2026-12-28"
+    },
+    {
+      "code": "8932",
+      "name": "智通",
+      "status": "in_disposal",
+      "start": "2026-12-21",
       "end": "2026-12-28"
     },
     {
@@ -88,6 +90,69 @@
       "status": "in_disposal",
       "start": "2026-12-23",
       "end": "2026-12-30"
+    },
+    {
+      "code": "7819",
+      "name": "精誠金融",
+      "status": "in_disposal",
+      "start": "2026-12-24",
+      "end": "2026-12-31"
+    },
+    {
+      "code": "3259",
+      "name": "鑫創",
+      "status": "in_disposal",
+      "start": "2026-12-24",
+      "end": "2026-12-31"
+    },
+    {
+      "code": "7765",
+      "name": "中華資安",
+      "type": "2分盤",
+      "status": "pending_1d",
+      "days_to_disposal": 1
+    },
+    {
+      "code": "5388",
+      "name": "中磊",
+      "type": "2分盤",
+      "status": "pending_1d",
+      "days_to_disposal": 1
+    },
+    {
+      "code": "3596",
+      "name": "智易",
+      "type": "2分盤",
+      "status": "pending_1d",
+      "days_to_disposal": 1
+    },
+    {
+      "code": "3558",
+      "name": "神準",
+      "type": "2分盤",
+      "status": "pending_1d",
+      "days_to_disposal": 1
+    },
+    {
+      "code": "6865",
+      "name": "偉康科技",
+      "type": "2分盤",
+      "status": "pending_1d",
+      "days_to_disposal": 1
+    },
+    {
+      "code": "5212",
+      "name": "凌網",
+      "type": "2分盤",
+      "status": "pending_1d",
+      "days_to_disposal": 1
+    },
+    {
+      "code": "9103",
+      "name": "美德醫療-DR",
+      "type": "2分盤",
+      "status": "pending_1d",
+      "days_to_disposal": 1
     }
   ]
 }

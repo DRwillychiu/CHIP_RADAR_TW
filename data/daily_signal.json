@@ -1,11 +1,11 @@
 {
-  "date": "20261223",
-  "generated_at": "2026-12-23T15:55:32.616908",
+  "date": "20261224",
+  "generated_at": "2026-12-24T13:28:44.246514",
   "generator": "signal_engine v3.29 MVP (Phase A backtest based)",
-  "headline": "籌碼偏向偏多 (強度+0.28, 非預測訊號) · 3 檔個股關注",
+  "headline": "籌碼偏向偏多 (強度+0.48, 非預測訊號) · 3 檔個股關注",
   "market_direction": {
     "direction": "偏多",
-    "confidence_pct": 78.5,
+    "confidence_pct": 95,
     "confidence_is_measured_alpha": false,
     "alpha_verdict": {
       "verdict": "no_measurable_edge",
@@ -36,7 +36,7 @@
       ],
       "doc": "docs/TEMPERATURE_GAUGE_FINAL_VERDICT.md"
     },
-    "net_weight": 0.285,
+    "net_weight": 0.481,
     "contributing": [
       {
         "name": "外資現貨",
@@ -49,12 +49,17 @@
         "level": "extreme-bull",
         "weight": 0.083,
         "sign": "bull"
+      },
+      {
+        "name": "融資熱度",
+        "level": "bull",
+        "weight": 0.196,
+        "sign": "bull"
       }
     ],
     "ignored": [
       "外資期貨",
       "P/C Ratio",
-      "融資熱度",
       "法人共識",
       "結算日壓力"
     ]
@@ -62,44 +67,44 @@
   "top_focus_stocks": [
     {
       "rank": 1,
-      "code": "3596",
-      "name": "智易",
-      "change_pct": 9.76,
+      "code": "4174",
+      "name": "浩鼎",
+      "change_pct": 9.97,
       "tier": "consensus",
       "master_count": 0,
       "masters": [],
-      "total_buy_amt_K": 2001208,
-      "total_buy_amt_yi": 20.01,
+      "total_buy_amt_K": 191479,
+      "total_buy_amt_yi": 1.91,
       "confidence_pct": 52,
-      "reason": "0 位 sniper 共識買 (), 漲幅 9.76%, 共淨買 20.01 億",
+      "reason": "0 位 sniper 共識買 (), 漲幅 9.97%, 共淨買 1.91 億",
       "action": "明早開盤關注強勢續攻,若沒開高可分批進場"
     },
     {
       "rank": 2,
-      "code": "7765",
-      "name": "中華資安",
+      "code": "3653",
+      "name": "健策",
       "change_pct": 9.93,
       "tier": "consensus",
       "master_count": 0,
       "masters": [],
-      "total_buy_amt_K": 1478688,
-      "total_buy_amt_yi": 14.79,
+      "total_buy_amt_K": 1228122,
+      "total_buy_amt_yi": 12.28,
       "confidence_pct": 52,
-      "reason": "0 位 sniper 共識買 (), 漲幅 9.93%, 共淨買 14.79 億",
+      "reason": "0 位 sniper 共識買 (), 漲幅 9.93%, 共淨買 12.28 億",
       "action": "明早開盤關注強勢續攻,若沒開高可分批進場"
     },
     {
       "rank": 3,
-      "code": "6214",
-      "name": "精誠",
-      "change_pct": 9.81,
+      "code": "3017",
+      "name": "奇鋐",
+      "change_pct": 9.93,
       "tier": "consensus",
       "master_count": 0,
       "masters": [],
-      "total_buy_amt_K": 115832,
-      "total_buy_amt_yi": 1.16,
+      "total_buy_amt_K": 1219711,
+      "total_buy_amt_yi": 12.2,
       "confidence_pct": 52,
-      "reason": "0 位 sniper 共識買 (), 漲幅 9.81%, 共淨買 1.16 億",
+      "reason": "0 位 sniper 共識買 (), 漲幅 9.93%, 共淨買 12.2 億",
       "action": "明早開盤關注強勢續攻,若沒開高可分批進場"
     }
   ],
