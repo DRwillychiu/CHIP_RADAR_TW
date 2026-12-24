@@ -37,6 +37,11 @@ class TestCloud(unittest.TestCase):
             (Path(tmp)/'sample.enc').write_text('bad')
             with self.assertRaises(Exception): c.load('sample')
     def test_session(self):
+        t=dt.datetime(2026,12,24,14,0)
+        self.assertTrue(c.catchup(t,'20261223','20261221'))
+        self.assertFalse(c.catchup(t,'20261223','20261223'))
+        self.assertFalse(c.catchup(t,'20261222','20261221'))
+        self.assertFalse(c.catchup(t.replace(hour=21),'20261223','20261221'))
         self.assertEqual(c.session(dt.datetime(2026,12,22,1,30)),dt.date(2026,12,21))
         self.assertEqual(c.session(dt.datetime(2026,12,24,10,25)),dt.date(2026,12,23))
         self.assertEqual(c.session(dt.datetime(2026,12,22,19,30)),dt.date(2026,12,22))
@@ -49,6 +54,9 @@ class TestCloud(unittest.TestCase):
             if host=='stop': raise c.Halt('HTTP 403')
             return [['20261223',1,1,0]]
         with patch.object(c,'HOSTS',['ok','stop','standby']),patch.object(c,'branch_page',fetch),patch.object(c,'load',lambda n:db.get(n,{})),patch.object(c,'save',lambda k,v:db.update({k:v})):
+            with self.assertRaises(c.Halt): c.branches(c.Client(),dt.date(2026,12,23))
+            self.assertEqual(len(calls),2)
+            self.assertEqual(len(db['partial']['data']),1)
             c.branches(c.Client(),dt.date(2026,12,23))
             self.assertEqual(calls.count('stop'),1)
             self.assertEqual(len(db['branches']['data']),6)

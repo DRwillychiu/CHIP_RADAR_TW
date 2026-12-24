@@ -18,6 +18,7 @@ on:
       - 'scripts/cloud_radar.py'
       - 'scripts/cloud_verify.py'
       - 'data/cloud/input.enc'
+      - 'data/cloud/candidate.enc'
   schedule:
     - cron: '40 0,8 * * *'
     - cron: '30 11 * * 1-5'
@@ -28,7 +29,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: cloud-radar-${{ (github.event_name == 'workflow_run' || github.event.schedule == '30 11 * * 1-5' || github.event.schedule == '30 14 * * 1-5' || inputs.task == 'branches') && 'branches' || (github.event.schedule == '50 15 * * 1-5' || github.event.schedule == '10 22 * * 1-5' || inputs.task == 'audit') && 'audit' || 'filings' }}
+  group: cloud-radar-${{ (github.event_name == 'push' || github.event_name == 'workflow_run' || github.event.schedule == '30 11 * * 1-5' || github.event.schedule == '30 14 * * 1-5' || inputs.task == 'branches') && 'branches' || (github.event.schedule == '50 15 * * 1-5' || github.event.schedule == '10 22 * * 1-5' || inputs.task == 'audit') && 'audit' || 'filings' }}
   cancel-in-progress: false
 jobs:
   run:

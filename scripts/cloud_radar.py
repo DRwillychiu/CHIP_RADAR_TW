@@ -33,6 +33,8 @@ class Halt(Exception): pass
 def now(): return dt.datetime.now(TW)
 def read(f): return json.loads(f.read_text(encoding='utf8'))
 def session(t): return (t-dt.timedelta(hours=17)).date()
+def catchup(t,latest,stored):
+    return 6<=t.hour<17 and latest==session(t).strftime('%Y%m%d') and stored<latest
 def previous(d): return (d.replace(day=1)-dt.timedelta(days=1)).strftime('%Y%m')
 def complete(d): return all(k in d for k in ('sii','otc'))
 def covered(q,p): return bool(q) and all(p.get(c) for c in q)
@@ -231,7 +233,7 @@ def branch_page(client,host,item,start,d):
 def probe(client):
     # Sample the most recent completed session without publishing a current-day result.
     d=dt.datetime.strptime(max(read(DATA/'stock_history.json')['dates']),'%Y%m%d').date()
-    item=load('input')['items'][0]
+    item=(load('candidate') or load('input'))['items'][0]
     start=d-dt.timedelta(days=45)
     ok=0
     for host in HOSTS:
@@ -269,10 +271,12 @@ def branches(client,d):
                 host=sources.popleft()
                 try:
                     rs=branch_page(client,host,item,start,d)
-                except Halt as ex:
+                except (ValueError,Halt) as ex:
                     excluded.add(host)
                     state['stopped']=sorted(excluded)
-                    print('source stopped',host,str(ex))
+                    print('source stopped',host,str(ex) if isinstance(ex,Halt) else 'invalid response')
+                    if isinstance(ex,Halt) and str(ex).startswith(('HTTP 403','HTTP 429','HTTP 5')):
+                        raise
                     continue
                 sources.append(host)
                 if i==0: check(rs and rs[-1][0]==day,'market data not ready')
@@ -332,7 +336,12 @@ def main():
         check(m and covered(m['queue'],m['people']),'missing monthly')
         print('verified encrypted roster and monthly snapshot',len(cfg['items']),len(m['queue']))
         if os.environ.get('GITHUB_EVENT_NAME')=='push':
-            probe(client)
+            latest=max(read(DATA/'stock_history.json')['dates'])
+            if catchup(t,latest,load('branches').get('day','')) and is_scheduled_open(d):
+                print('catch up',day)
+                branches(client,d)
+            else:
+                probe(client)
             c=next(iter(m['queue']))
             ym=m['ym']
             body=client.ask(M.Q61_URL,M.q61_form(c,ym))
