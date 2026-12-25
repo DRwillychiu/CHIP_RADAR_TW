@@ -70,11 +70,6 @@ REGISTRY = [
      "fetchers/institutional.py",
      ['SecuritiesCompanyCode'], False, None),
 
-    ("TPEx exright_prepost (上櫃除權息)",
-     "https://www.tpex.org.tw/openapi/v1/tpex_exright_prepost",
-     "fetchers/corporate_actions.py:fetch_tpex_exright",
-     [], False, None),
-
     ("TWSE t187ap03_L (上市公司基本)",
      "https://openapi.twse.com.tw/v1/opendata/t187ap03_L",
      "fetchers/listing_fetcher.py",
@@ -93,11 +88,11 @@ REGISTRY_RWD = [
      "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date={ym}01&response=json",
      "scripts/backfill_taiex_realign.py", ['日期', '發行量加權股價指數'], True),
     ("TWSE TWT49U (除權除息計算)",
-     "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?date={ym}01&response=json",
-     "fetchers/corporate_actions.py:fetch_twse_exright", ['資料日期'], True),
+     "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate={ym}01&endDate={ym}28&response=json",
+     "fetchers/corporate_actions.py:fetch_official", ['資料日期'], True),
     ("TWSE TWTAUU (減資恢復買賣)",
-     "https://www.twse.com.tw/rwd/zh/reducation/TWTAUU?date={ym}01&response=json",
-     "fetchers/corporate_actions.py:fetch_twse_reduction", [], True),
+     "https://www.twse.com.tw/rwd/zh/reducation/TWTAUU?startDate={ym}01&endDate={ym}28&response=json",
+     "fetchers/corporate_actions.py:fetch_official", [], True),
     # ⚠️ 此端點吃**完整交易日** YYYYMMDD (非月初), 給非交易日會回 stat=沒有符合條件的資料
     ("TWSE MI_MARGN rwd (全市場融資彙總)",
      "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?date={td}&selectType=MS&response=json",
