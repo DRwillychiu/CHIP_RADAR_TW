@@ -1,6 +1,6 @@
 {
  "trade_date": "20261224",
- "updated_at": "2026-12-25T21:26:46.137860+08:00",
+ "updated_at": "2026-12-25T22:46:52.845560+08:00",
  "margin_rankings": {
   "top_margin_buy": [
    {
@@ -4957,13 +4957,37 @@
   "method": "market_estimate_30d_avg_close",
   "caveat": "市場估算非個人帳戶 — 個人實際維持率需查券商系統 (整戶計算+真實成本)",
   "counts": {
-   "healthy": 1525,
-   "watch": 238,
-   "high_risk": 20,
-   "margin_call": 4,
+   "healthy": 1501,
+   "watch": 247,
+   "high_risk": 30,
+   "margin_call": 9,
    "insufficient_data": 465
   },
   "high_risk_stocks": [
+   {
+    "code": "3535",
+    "name": "晶彩科",
+    "ratio": 103.4,
+    "risk_level": "margin_call",
+    "margin_balance": 3079,
+    "today_close": 44.7,
+    "estimated_cost": 72.06,
+    "cost_adjusted_for_corp_action": false,
+    "is_disposal_stock": false,
+    "margin_rate_used": 0.6
+   },
+   {
+    "code": "2243",
+    "name": "宏旭-KY",
+    "ratio": 103.5,
+    "risk_level": "margin_call",
+    "margin_balance": 1833,
+    "today_close": 26.05,
+    "estimated_cost": 41.95,
+    "cost_adjusted_for_corp_action": false,
+    "is_disposal_stock": false,
+    "margin_rate_used": 0.6
+   },
    {
     "code": "6715",
     "name": "嘉基",
@@ -4977,6 +5001,18 @@
     "margin_rate_used": 0.6
    },
    {
+    "code": "3040",
+    "name": "遠見",
+    "ratio": 112.6,
+    "risk_level": "margin_call",
+    "margin_balance": 1079,
+    "today_close": 15.5,
+    "estimated_cost": 22.94,
+    "cost_adjusted_for_corp_action": false,
+    "is_disposal_stock": false,
+    "margin_rate_used": 0.6
+   },
+   {
     "code": "6756",
     "name": "威鋒電子",
     "ratio": 115.4,
@@ -4984,6 +5020,18 @@
     "margin_balance": 774,
     "today_close": 72.6,
     "estimated_cost": 104.83,
+    "cost_adjusted_for_corp_action": false,
+    "is_disposal_stock": false,
+    "margin_rate_used": 0.6
+   },
+   {
+    "code": "6155",
+    "name": "鈞寶",
+    "ratio": 116.5,
+    "risk_level": "margin_call",
+    "margin_balance": 2345,
+    "today_close": 37.6,
+    "estimated_cost": 53.79,
     "cost_adjusted_for_corp_action": false,
     "is_disposal_stock": false,
     "margin_rate_used": 0.6
@@ -5008,6 +5056,30 @@
     "margin_balance": 832,
     "today_close": 1675.0,
     "estimated_cost": 2386.83,
+    "cost_adjusted_for_corp_action": false,
+    "is_disposal_stock": false,
+    "margin_rate_used": 0.6
+   },
+   {
+    "code": "6937",
+    "name": "天虹",
+    "ratio": 119.4,
+    "risk_level": "margin_call",
+    "margin_balance": 608,
+    "today_close": 159.5,
+    "estimated_cost": 222.61,
+    "cost_adjusted_for_corp_action": false,
+    "is_disposal_stock": false,
+    "margin_rate_used": 0.6
+   },
+   {
+    "code": "2434",
+    "name": "統懋",
+    "ratio": 120.0,
+    "risk_level": "high_risk",
+    "margin_balance": 550,
+    "today_close": 31.05,
+    "estimated_cost": 43.11,
     "cost_adjusted_for_corp_action": false,
     "is_disposal_stock": false,
     "margin_rate_used": 0.6
@@ -5056,6 +5128,18 @@
     "margin_balance": 838,
     "today_close": 2955.0,
     "estimated_cost": 4049.83,
+    "cost_adjusted_for_corp_action": false,
+    "is_disposal_stock": false,
+    "margin_rate_used": 0.6
+   },
+   {
+    "code": "4564",
+    "name": "元翎",
+    "ratio": 121.7,
+    "risk_level": "high_risk",
+    "margin_balance": 5531,
+    "today_close": 9.58,
+    "estimated_cost": 13.12,
     "cost_adjusted_for_corp_action": false,
     "is_disposal_stock": false,
     "margin_rate_used": 0.6
@@ -5121,6 +5205,54 @@
     "margin_rate_used": 0.6
    },
    {
+    "code": "7740",
+    "name": "熙特爾-創",
+    "ratio": 125.3,
+    "risk_level": "high_risk",
+    "margin_balance": 3286,
+    "today_close": 59.0,
+    "estimated_cost": 78.5,
+    "cost_adjusted_for_corp_action": false,
+    "is_disposal_stock": false,
+    "margin_rate_used": 0.6
+   },
+   {
+    "code": "6994",
+    "name": "富威電力",
+    "ratio": 125.7,
+    "risk_level": "high_risk",
+    "margin_balance": 2708,
+    "today_close": 13.7,
+    "estimated_cost": 18.16,
+    "cost_adjusted_for_corp_action": false,
+    "is_disposal_stock": false,
+    "margin_rate_used": 0.6
+   },
+   {
+    "code": "2425",
+    "name": "承啟",
+    "ratio": 125.8,
+    "risk_level": "high_risk",
+    "margin_balance": 3366,
+    "today_close": 19.75,
+    "estimated_cost": 26.16,
+    "cost_adjusted_for_corp_action": false,
+    "is_disposal_stock": false,
+    "margin_rate_used": 0.6
+   },
+   {
+    "code": "3338",
+    "name": "泰碩",
+    "ratio": 126.0,
+    "risk_level": "high_risk",
+    "margin_balance": 1541,
+    "today_close": 38.25,
+    "estimated_cost": 50.61,
+    "cost_adjusted_for_corp_action": false,
+    "is_disposal_stock": false,
+    "margin_rate_used": 0.6
+   },
+   {
     "code": "5464",
     "name": "霖宏",
     "ratio": 126.1,
@@ -5128,6 +5260,18 @@
     "margin_balance": 1686,
     "today_close": 24.05,
     "estimated_cost": 31.78,
+    "cost_adjusted_for_corp_action": false,
+    "is_disposal_stock": false,
+    "margin_rate_used": 0.6
+   },
+   {
+    "code": "6805",
+    "name": "富世達",
+    "ratio": 126.3,
+    "risk_level": "high_risk",
+    "margin_balance": 1856,
+    "today_close": 1200.0,
+    "estimated_cost": 1583.83,
     "cost_adjusted_for_corp_action": false,
     "is_disposal_stock": false,
     "margin_rate_used": 0.6
@@ -5145,109 +5289,37 @@
     "margin_rate_used": 0.6
    },
    {
-    "code": "6226",
-    "name": "光鼎",
-    "ratio": 127.4,
+    "code": "3031",
+    "name": "佰鴻",
+    "ratio": 126.8,
     "risk_level": "high_risk",
-    "margin_balance": 2425,
-    "today_close": 20.0,
-    "estimated_cost": 26.16,
-    "cost_adjusted_for_corp_action": true,
-    "is_disposal_stock": false,
-    "margin_rate_used": 0.6
-   },
-   {
-    "code": "4958",
-    "name": "臻鼎-KY",
-    "ratio": 127.7,
-    "risk_level": "high_risk",
-    "margin_balance": 23064,
-    "today_close": 262.5,
-    "estimated_cost": 342.58,
+    "margin_balance": 3726,
+    "today_close": 20.75,
+    "estimated_cost": 27.26,
     "cost_adjusted_for_corp_action": false,
     "is_disposal_stock": false,
     "margin_rate_used": 0.6
    },
    {
-    "code": "3354",
-    "name": "律勝",
-    "ratio": 127.9,
+    "code": "3021",
+    "name": "鴻名",
+    "ratio": 127.3,
     "risk_level": "high_risk",
-    "margin_balance": 847,
-    "today_close": 21.55,
-    "estimated_cost": 28.07,
+    "margin_balance": 694,
+    "today_close": 17.0,
+    "estimated_cost": 22.26,
     "cost_adjusted_for_corp_action": false,
     "is_disposal_stock": false,
     "margin_rate_used": 0.6
    },
    {
-    "code": "2368",
-    "name": "金像電",
-    "ratio": 128.0,
+    "code": "3229",
+    "name": "晟鈦",
+    "ratio": 127.5,
     "risk_level": "high_risk",
-    "margin_balance": 7440,
-    "today_close": 612.0,
-    "estimated_cost": 796.67,
-    "cost_adjusted_for_corp_action": false,
-    "is_disposal_stock": false,
-    "margin_rate_used": 0.6
-   },
-   {
-    "code": "6538",
-    "name": "倉和",
-    "ratio": 128.6,
-    "risk_level": "high_risk",
-    "margin_balance": 5458,
-    "today_close": 159.5,
-    "estimated_cost": 206.63,
-    "cost_adjusted_for_corp_action": false,
-    "is_disposal_stock": false,
-    "margin_rate_used": 0.6
-   },
-   {
-    "code": "6155",
-    "name": "鈞寶",
-    "ratio": 128.9,
-    "risk_level": "high_risk",
-    "margin_balance": 2345,
-    "today_close": 37.6,
-    "estimated_cost": 48.62,
-    "cost_adjusted_for_corp_action": true,
-    "is_disposal_stock": false,
-    "margin_rate_used": 0.6
-   },
-   {
-    "code": "3131",
-    "name": "弘塑",
-    "ratio": 129.8,
-    "risk_level": "high_risk",
-    "margin_balance": 355,
-    "today_close": 1100.0,
-    "estimated_cost": 1412.83,
-    "cost_adjusted_for_corp_action": false,
-    "is_disposal_stock": false,
-    "margin_rate_used": 0.6
-   },
-   {
-    "code": "4989",
-    "name": "榮科",
-    "ratio": 129.9,
-    "risk_level": "high_risk",
-    "margin_balance": 10498,
-    "today_close": 34.2,
-    "estimated_cost": 43.87,
-    "cost_adjusted_for_corp_action": false,
-    "is_disposal_stock": false,
-    "margin_rate_used": 0.6
-   },
-   {
-    "code": "5244",
-    "name": "弘凱",
-    "ratio": 129.9,
-    "risk_level": "high_risk",
-    "margin_balance": 1716,
-    "today_close": 25.35,
-    "estimated_cost": 32.53,
+    "margin_balance": 720,
+    "today_close": 30.95,
+    "estimated_cost": 40.45,
     "cost_adjusted_for_corp_action": false,
     "is_disposal_stock": false,
     "margin_rate_used": 0.6
