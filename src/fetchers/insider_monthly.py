@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import html
 import re
+import unicodedata
 
 URL = "https://siis.twse.com.tw/publish/{mkt}/{roc}{table}_{mm:02d}.HTM"
 _ROW = re.compile(r"(?is)<tr[^>]*>(.*?)</tr>")
@@ -93,15 +94,59 @@ def _nums(s):
     return [int(x.replace(",", "")) for x in re.findall(r"-?[\d,]+", s or "")]
 
 
+def _one_holder(cells):
+    """2026-12-25 (2254, 2496, 4958, 5243): the page cuts a long company name at another length per role, or writes it in
+    full-width letters, so one holding came out as two people (4958 2026-10: 5,036,000 shares sold counted twice).
+    -> {name: the name listed first} for the names whose numbers are all equal and where one is the start of the other.
+    Six letters at least: people's names never join."""
+    names = {}
+    for c in cells:
+        nums = tuple(tuple(_nums(c[k])[:5]) for k in (3, 4, 5, 6))
+        if c[1].strip() and any(any(x) for x in nums):
+            names.setdefault(nums, []).append(c[1])
+    first = {}
+    for same in names.values():
+        groups = []                      # [names of one holder], in page order
+        for n in dict.fromkeys(same):
+            k = re.sub(r"[\W_]", "", unicodedata.normalize("NFKC", n)).casefold()
+            hit = [g for g in groups if any(min(len(k), len(x)) >= 6 and (k.startswith(x) or x.startswith(k)) for _, x in g)]
+            for g in hit[1:]:            # a cut name can join two longer spellings (5243)
+                hit[0].extend(g)
+                groups.remove(g)
+            hit[0].append((n, k)) if hit else groups.append([(n, k)])
+        for g in groups:
+            for n, _ in g[1:]:
+                first[n] = g[0][0]
+    return first
+
+
+def decrease(r) -> int:
+    """the shares IRB140 lists for a person: market + other + private-placement shares."""
+    return r["market_sell"] + r["other_sell"] + (r.get("private_sell") or 0)
+
+
 def parse_query6_1(t: str, code: str, ym: str):
+    """the common shares: see _parse."""
+    return _parse(t, code, ym, "普通股")
+
+
+def parse_preferred(t: str, code: str, ym: str):
+    """2026-12-25 (1522 2026-10): the preferred-share rows with any shares. Kept apart from the common ones: they have no
+    branch trades and must not enter a person's common-share totals."""
+    return [{**r, "share": "特別股"} for r in _parse(t, code, ym, "特別股")
+            if any(r[k] for k in ("delta_shares", "market_buy", "market_sell", "other_buy", "other_sell", "private_buy", "private_sell", "end_shares"))]
+
+
+def _parse(t: str, code: str, ym: str, share: str):
     """-> person records for insider_radar.merge_people. Rules from the page itself:
     - "內部人若具二種以上身份，每種身份別會揭露同樣股數，勿重複累計": a person listed under two roles
       is counted once (the first role).
     - spouse / minor-children rows have no name and nominee rows name the nominee: they belong to the
       principal ("…本人") listed just before them with the same role prefix.
-    Change = market buys (集中) + other increases - market sells - other decreases; 私募 / 信託 / 設質
-    columns are not trades and stay out."""
-    cells = [c for c in _cells(t) if len(c) == 7 and c[0] and c[0] != "身份別" and "普通股" in c[2]]
+    delta_shares = the change of the holding: market (集中) + other + private-placement (私募) shares, so last month's holding
+    + delta_shares = end_shares. 私募 has its own fields and is never part of market_buy / market_sell; 信託 / 設質 stay out."""
+    cells = [c for c in _cells(t) if len(c) == 7 and c[0] and c[0] != "身份別" and share in c[2]]
+    first = _one_holder(cells)
     # a spouse who is an insider too appears twice: as "…本人" and as the other one's "…之配偶" row
     own = {(tuple(_nums(c[4])), tuple(_nums(c[5])), tuple(_nums(c[6])[:1])) for c in cells if c[0].endswith("本人")}
     out, seen, principal, fam, named = [], set(), {}, set(), set()
@@ -113,12 +158,13 @@ def parse_query6_1(t: str, code: str, ym: str):
         return tuple(tuple(_nums(c[k])[:5]) for k in (3, 4, 5, 6))   # 5 official values per cell (7769: a remark adds a 6th)
     named_full, unnamed_full = {full(c) for c in cells if c[1].strip()}, set()
     for c in cells:
-        if len(c) != 7 or not c[0] or c[0] == "身份別" or "普通股" not in c[2]:
+        if len(c) != 7 or not c[0] or c[0] == "身份別" or share not in c[2]:
             continue
-        role_full, name = c[0], c[1]
+        role_full, name = c[0], first.get(c[1], c[1])
         prev, inc, dec, end = _nums(c[3]), _nums(c[4]), _nums(c[5]), _nums(c[6])
         if len(inc) < 2 or len(dec) < 2 or not end:
             continue
+        p_in, p_out = (x[2] if len(x) > 2 else 0 for x in (inc, dec))
         if not name.strip() and role_full.endswith("之配偶及未成年子女"):
             if full(c) in named_full or full(c) in unnamed_full:
                 continue
@@ -159,8 +205,8 @@ def parse_query6_1(t: str, code: str, ym: str):
             seen.add(name)
         out.append({"code": code, "ym": ym, "role": role, "name": key + ("(他人名義)" if kind == "利用他人名義持有者" else ""),
                     "nominee": kind != "本人", "kind": kind, "holder": name,
-                    "delta_shares": inc[0] + inc[1] - dec[0] - dec[1], "market_buy": inc[0], "market_sell": dec[0],
-                    "other_buy": inc[1], "other_sell": dec[1],
+                    "delta_shares": inc[0] + inc[1] + p_in - dec[0] - dec[1] - p_out, "market_buy": inc[0], "market_sell": dec[0],
+                    "other_buy": inc[1], "other_sell": dec[1], "private_buy": p_in, "private_sell": p_out,
                     "end_shares": end[0], "pledge_shares": end[3] if len(end) > 3 else None})
     return out
 

@@ -28,6 +28,7 @@ CACHE=Path(os.environ.get('RUNNER_TEMP',tempfile.gettempdir()))/'radar_raw'
 TW=dt.timezone(dt.timedelta(hours=8))
 WRITTEN=set()
 ALLOWED={'monthly','declarations','branches','audit','pending','partial','history','input'}
+READER='20261225'  # the person-page reader the saved rows came from; a new one = see twice()
 class Halt(Exception): pass
 
 def now(): return dt.datetime.now(TW)
@@ -41,6 +42,13 @@ def covered(q,p): return bool(q) and all(p.get(c) for c in q)
 def fresh(day,summary,days): return bool(days) and summary==day and max(days)==day
 def current_rows(data,day):
     return bool(data) and sum(bool(rs and rs[-1][0]==day) for rs in data.values())>=0.3*len(data)
+def twice(rs):
+    """2026-12-25: the reader before READER saved one holding as two people when its name was written in two ways."""
+    return bool(M._one_holder([[r['role'],r.get('holder') or '','','',f"{r['market_buy']} {r['other_buy']}",
+        f"{r['market_sell']} {r['other_sell']}",f"{r['end_shares']} {r.get('pledge_shares') or 0}"] for r in rs]))
+def usable(old):
+    """the saved companies of the month; only the ones the old reader counted twice are asked again, once."""
+    return {c:rs for c,rs in old['people'].items() if old.get('reader')==READER or not twice(rs)}
 def check(ok,msg):
     if not ok: raise Halt(msg)
 def key():
@@ -160,7 +168,7 @@ def collect_people(client,state,month,queue):
         check(client.n>=limit and any(c not in attempts for c in queue if not people.get(c)),'monthly incomplete')
         print('checkpoint saved; more batches required')
         return
-    save('monthly',dict(ym=ym,month=month,queue=queue,people={c:people[c] for c in queue},verified=now().isoformat()))
+    save('monthly',dict(ym=ym,month=month,queue=queue,people={c:people[c] for c in queue},verified=now().isoformat(),reader=READER))
     state.clear()
 
 def filings(client,today):
@@ -172,10 +180,11 @@ def filings(client,today):
     tables=state['tables']
     if old.get('ym')==ym:
         queue=expected(old['queue'],old['month'])
-        if covered(queue,old['people']):
+        people=usable(old)
+        if covered(queue,people):
             print('monthly verified',ym,len(queue))
             return
-        state['people'].update(old['people'])
+        state['people'].update(people)
         try:
             collect_people(client,state,old['month'],queue)
         finally:

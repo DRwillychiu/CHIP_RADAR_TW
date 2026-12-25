@@ -24,11 +24,12 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     queue = json.loads((ROOT / "data" / "insider_people_queue.json").read_text(encoding="utf-8"))
     prio = {(ym, code): p for p, ym, code in queue}
-    months = defaultdict(lambda: {"pages": {}, "blank": [], "people": []})
+    months = defaultdict(lambda: {"pages": {}, "blank": [], "people": [], "preferred": []})
     for f in sorted(raw.glob("*.html")):            # every cached page, also those from older queues
         code, ym = f.stem.split("_")
         p = prio.get((ym, code), 9)                 # 9 = cached earlier, not in the current queue
-        recs = M.parse_query6_1(f.read_bytes().decode("utf-8", errors="replace"), code, ym)
+        t = f.read_bytes().decode("utf-8", errors="replace")
+        recs = M.parse_query6_1(t, code, ym)
         # 2026-12-23: an answer without a filing says nothing about that month; it was counted as a page (= "did not
         # trade", and "complete" for people_until): 685 of the 772 pages of 2026-10
         if not recs:
@@ -36,6 +37,7 @@ def main():
             continue
         months[ym]["pages"][code] = p
         months[ym]["people"] += [{**r, "control": p == 0} for r in recs]
+        months[ym]["preferred"] += M.parse_preferred(t, code, ym)     # 2026-12-25: apart, no reader of "people" sees them
     checked = matched = 0
     misses = []
     n_exits = 0
@@ -47,7 +49,7 @@ def main():
                 continue
             checked += 1
             mine = [r for r in m["people"] if r["code"] == t["code"]]
-            if any(r["market_sell"] + r["other_sell"] == t["shares"] for r in mine):
+            if any(M.decrease(r) == t["shares"] for r in mine + [r for r in m["preferred"] if r["code"] == t["code"]]):
                 matched += 1
             else:
                 misses.append(f"{t['code']} {ym} {t['role']} {t['name']} {t['shares']}")
