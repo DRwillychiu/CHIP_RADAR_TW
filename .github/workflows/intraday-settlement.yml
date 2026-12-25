@@ -6,11 +6,8 @@ name: 8. Intraday Settlement First Look (13:35 TW)
 # v3.80.4: 加交易日開關 gate job, 國定假日/颱風假不再空跑
 
 on:
-  schedule:
-    # 週一-五 UTC 05:35 = TW 13:35 (盤後 5 分鐘)
-    # v3.79.1 修: 原為 '2-6' (TW 週二~週六) → 每週一無盤中回顧, 週六空跑.
-    #   UTC 05:35 與 TW 13:35 同日, 故用 1-5 正確對應台股交易日.
-    - cron: '35 5 * * 1-5'
+  # 2026-12-25 schedule removed (owner: 排除不必要或者效率低落的項目): GitHub started it about 7 hours late (13:35 -> 20:45), its content was empty and nothing reads its file.
+  # Run by hand from the Actions page when needed.
   workflow_dispatch:
 
 permissions:

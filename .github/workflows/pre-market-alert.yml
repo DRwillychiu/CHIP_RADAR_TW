@@ -9,12 +9,8 @@ name: 7. Pre-Market Alert (08:50 TW)
 # v3.80.4: 加交易日開關 gate job, 國定假日 (中秋/教師節...) 不再產出盤前簡報
 
 on:
-  schedule:
-    # 週一-五 UTC 00:50 = TW 08:50 (開盤前 10 分鐘)
-    # v3.79.1 修: 原為 '2-6' 且註解寫「週一是台股休市」— 前提錯誤,
-    #   台股週一正常開盤 (data/20260914.json 為證). 後果是每週一無盤前簡報,
-    #   且週六多跑一次無意義. UTC 1-5 = TW 週一~週五, 正確涵蓋交易日.
-    - cron: '50 0 * * 1-5'
+  # 2026-12-25 schedule removed (owner: 排除不必要或者效率低落的項目): GitHub started it about 6 hours late (08:50 -> 14:49) and nothing reads its file.
+  # Run by hand from the Actions page when needed.
   workflow_dispatch:
 
 permissions:

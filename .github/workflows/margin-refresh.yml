@@ -1,33 +1,27 @@
 name: 2. Margin Refresh (Multi-Layer Defense)
 
-# v3.14.8: 7 重防禦排程
+# v3.14.8: 7 重防禦排程 (2026-12-25 起 3 個時段, 見下方 on:)
 # 解決 GitHub schedule 不可靠 + TWSE/HiStock 公告時差問題
 # 設計原則:
-#   1. 跨度大 (22:30 → 12:00 隔日, 14 小時)
-#   2. 多時段冗餘 (7 個時段, GitHub 跳過 7 個的機率極低)
+#   1. 跨度大 (00:30 → 08:00, 實際約 05:30 → 11:45)
+#   2. 多時段冗餘 (3 個時段)
 #   3. 聰明跳過 (crawler 端已有邏輯, T-0 後不再重複跑)
 #
 # v3.80.4: 前面加交易日開關 gate job (scripts/trading_gate.py), 國定假日/颱風假不再空跑.
-#   晚上 4 個 cron 只在該場次是交易日時跑. 早上 3 個 cron 改成每天觸發 (星期欄位 *),
+#   晚上的 cron 只在該場次是交易日時跑. 早上的 cron 每天觸發 (星期欄位 *),
 #   目標是「前一個交易日」的融資融券: 該日已驗證 (confidence high) 就跳過,
 #   所以週六早上補週五, 週日/週一只在週五/週六失敗時才真的做事.
 
 on:
+  # 2026-12-25 7 times -> 3 (owner: 排除不必要或者效率低落的項目). GitHub starts them 4 to 6 hours late; on the 8 trading days up to
+  # 12/25 each day's margin was written once, between 05:38 and 08:05; the runs that arrived before 05:30 wrote nothing.
   schedule:
-    # 台灣時間 22:30 (UTC 14:30) - TWSE 剛公告當日
-    - cron: '30 14 * * 1-5'
-    # 台灣時間 23:30 (UTC 15:30) - HiStock 同步機會
-    - cron: '30 15 * * 1-5'
-    # 台灣時間 00:30 (UTC 16:30) - 午夜資料穩定
+    # 台灣時間 00:30 (UTC 16:30), 實際約 05:30
     - cron: '30 16 * * 2-6'
-    # 台灣時間 02:00 (UTC 18:00) - 深夜 fallback
+    # 台灣時間 02:00 (UTC 18:00), 實際約 06:30
     - cron: '0 18 * * 2-6'
-    # 台灣時間 08:00 (UTC 00:00) - 上班前最後保險 (每天觸發, 由 gate 決定要不要做事)
+    # 台灣時間 08:00 (UTC 00:00), 實際約 11:45 (每天觸發, 由 gate 決定要不要做事)
     - cron: '0 0 * * *'
-    # 台灣時間 09:00 (UTC 01:00) - 盤前確保 (每天觸發, 由 gate 決定要不要做事)
-    - cron: '0 1 * * *'
-    # 台灣時間 12:00 (UTC 04:00) - 午休最後機會 (每天觸發, 由 gate 決定要不要做事)
-    - cron: '0 4 * * *'
   
   workflow_dispatch:
 

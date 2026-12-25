@@ -13,9 +13,8 @@ name: 10. Weekly Summary (本週最後交易日 14:30 TW)
 #   週五正常開市 -> 週五跑; 週五放假 -> 週四跑 (週一~週三與週五以外的日子被開關擋下).
 
 on:
-  schedule:
-    # 週一-五 UTC 06:30 = TW 14:30 (收盤 1 小時後); 只有本週最後交易日會通過 gate
-    - cron: '30 6 * * 1-5'
+  # 2026-12-25 schedule removed (owner: 排除不必要或者效率低落的項目): nothing reads or sends the weekly markdown it writes.
+  # Run by hand from the Actions page when needed.
   workflow_dispatch:
 
 permissions:

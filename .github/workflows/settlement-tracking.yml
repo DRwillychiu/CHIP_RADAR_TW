@@ -9,12 +9,8 @@ name: 9. Settlement Tracking (D-3 ~ D+1, 3x/day)
 # v3.80.4: 加交易日開關 gate job, 國定假日/颱風假不再空跑
 
 on:
-  schedule:
-    # 週一-五 TW 13:30 / 17:30 / 21:30 (UTC 05:30 / 09:30 / 13:30, 與 TW 同日)
-    # v3.79.1 修: 原為 '2-6' (TW 週二~週六). 結算日為每月第三個週三,
-    #   D-3~D+1 窗口必然涵蓋週一 (例 2026-09-16 結算 → 9/14 週一 = D-2),
-    #   舊設定該日整天不追蹤. 改 1-5 補上週一, 同時去掉無意義的週六。
-    - cron: '30 5,9,13 * * 1-5'
+  # 2026-12-25 schedule removed (owner: 排除不必要或者效率低落的項目): GitHub starts it hours late and nothing reads its file.
+  # Run by hand from the Actions page when needed.
   workflow_dispatch:
 
 permissions:
