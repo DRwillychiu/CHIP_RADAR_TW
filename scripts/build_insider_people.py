@@ -24,11 +24,16 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     queue = json.loads((ROOT / "data" / "insider_people_queue.json").read_text(encoding="utf-8"))
     prio = {(ym, code): p for p, ym, code in queue}
-    months = defaultdict(lambda: {"pages": {}, "people": []})
+    months = defaultdict(lambda: {"pages": {}, "blank": [], "people": []})
     for f in sorted(raw.glob("*.html")):            # every cached page, also those from older queues
         code, ym = f.stem.split("_")
         p = prio.get((ym, code), 9)                 # 9 = cached earlier, not in the current queue
         recs = M.parse_query6_1(f.read_bytes().decode("utf-8", errors="replace"), code, ym)
+        # 2026-12-23: an answer without a filing says nothing about that month; it was counted as a page (= "did not
+        # trade", and "complete" for people_until): 685 of the 772 pages of 2026-10
+        if not recs:
+            months[ym]["blank"].append(code)
+            continue
         months[ym]["pages"][code] = p
         months[ym]["people"] += [{**r, "control": p == 0} for r in recs]
     checked = matched = 0
