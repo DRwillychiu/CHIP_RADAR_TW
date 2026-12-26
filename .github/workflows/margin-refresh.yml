@@ -9,7 +9,7 @@ name: 2. Margin Refresh (Multi-Layer Defense)
 #
 # v3.80.4: 前面加交易日開關 gate job (scripts/trading_gate.py), 國定假日/颱風假不再空跑.
 #   晚上的 cron 只在該場次是交易日時跑. 早上的 cron 每天觸發 (星期欄位 *),
-#   目標是「前一個交易日」的融資融券: 該日已驗證 (confidence high) 就跳過,
+#   目標是「前一個交易日」的融資融券和期貨籌碼 (期交所隔天早上才公布): 兩樣都有了就跳過,
 #   所以週六早上補週五, 週日/週一只在週五/週六失敗時才真的做事.
 
 on:

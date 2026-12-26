@@ -1270,7 +1270,7 @@ def main():
     futures_data = {}
     try:
         print(f"\n[期貨籌碼] 抓取 TAIFEX 期貨/選擇權/大額交易人...")
-        futures_data = futures.fetch_all_futures_data(trade_date)
+        futures_data = futures_of(data_dir, trade_date, password)
         # 印出關鍵摘要
         summary = futures_data.get('summary', {})
         if summary:
@@ -1424,7 +1424,7 @@ def main():
             'margin_data': 'TWSE OpenAPI MI_MARGN + TPEx tpex_mainboard_margin_balance',
             'margin_maintenance_summary': 'estimated from stock_history 30d avg close × 0.6',
             'tdcc_metadata': 'TDCC opendata getOD.ashx?id=1-5 (weekly)',
-            'futures_data': 'TAIFEX futContractsDateDown + callsAndPutsDateDown + pcRatio',
+            'futures_data': 'TAIFEX OpenAPI (openapi.taifex.com.tw, a day is out the next morning)',
             'limit_up_summary': 'price_utils.calc_limit_up_price (tick-size 精確)',
             'next_day_verification': 'cross_day_tracker T+1 buy vs T+1 sell verification',
             'industry': 'TWSE 33 類產業分類 (v3.15.0)',
@@ -1730,6 +1730,49 @@ def main():
 # ════════════════════════════════════════════════════════════════════
 #  v3.14.4 新增: margin_only STAGE - 只更新融資融券 (用於 22:30/00:00/08:00)
 # ════════════════════════════════════════════════════════════════════
+def stored_day(data_dir, day, password):
+    """(the day's stored file, its content) - (None, {}) when there is no such day"""
+    path = data_dir / f"{day}.json"
+    if not day or not path.exists():
+        return None, {}
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    return doc, json.loads(decrypt_data(doc["data"], password))
+
+
+def fill_futures(data_dir, password):
+    """2026-12-26: the exchange's tables come out the next morning and hold one day only (src/fetchers/futures.py). Whichever run comes
+    first - the morning margin run or the next evening's crawl - puts that day into its stored file and the history. A day that has its
+    reading is not touched. -> the day that was filled, or ''"""
+    day = futures.day_held()
+    doc, content = stored_day(data_dir, day, password)
+    if not doc or hist_mod.has_futures(content.get("futures_data")):
+        return ''
+    got = futures.fetch_all_futures_data(day)
+    if not got:
+        return ''
+    content["futures_data"] = got
+    doc["data"] = encrypt_data(json.dumps(content, ensure_ascii=False), password)
+    latest = data_dir / "latest.json"
+    same = latest.exists() and json.loads(latest.read_text(encoding="utf-8")).get("trade_date") == day
+    for path in [data_dir / f"{day}.json"] + ([latest] if same else []):
+        tmp = path.with_name(path.name + ".tmp")
+        tmp.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
+        os.replace(tmp, path)
+    hist_mod.update_futures_history(data_dir=data_dir, trade_date=day, futures_data=got)
+    print(f"  ✓ {day} 的期貨籌碼補上")
+    return day
+
+
+def futures_of(data_dir, day, password):
+    """the futures data for the crawl of `day`: what the source holds, else the reading the day already has (a second crawl), else {}"""
+    fill_futures(data_dir, password)              # the day the source holds now, normally the one before
+    got = futures.fetch_all_futures_data(day)
+    if not got:
+        kept = stored_day(data_dir, day, password)[1].get("futures_data")
+        got = kept if hist_mod.has_futures(kept) else {}
+    return got
+
+
 def main_margin_only():
     """
     v3.14.4 新增：階段 2/3/4 只更新融資融券部分,不重爬分點
@@ -1759,6 +1802,12 @@ def main_margin_only():
         print(f"  請先執行主爬蟲 (CHIP_RADAR_STAGE=full python crawler.py)")
         sys.exit(1)
     
+    # ===== 前一個交易日的期貨籌碼 (期交所隔天早上才公布到可以抓的地方) =====
+    try:
+        fill_futures(data_dir, password)
+    except Exception as e:
+        print(f"  ⚠️ 期貨籌碼補抓失敗: {type(e).__name__}: {e}(不影響融資融券)")
+
     # ===== 讀取現有資料並解密 =====
     print(f"\n[1/4] 讀取現有資料...")
     with open(latest_file, "r", encoding="utf-8") as f:

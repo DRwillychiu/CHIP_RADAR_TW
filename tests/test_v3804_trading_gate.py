@@ -89,15 +89,17 @@ check("10/8 (週四, 週五國慶補假) → 跑; 10/9 → 不跑", dec('weekly_
 # ── E. 融資 ──
 print("\nE. 融資: 晚上幾輪看交易日; 早上幾輪只在前一交易日融資還沒正確時跑")
 tmp = pathlib.Path(tempfile.mkdtemp())
-def latest(data_date):
-    p = tmp / f'latest_{data_date}.json'
-    p.write_text(json.dumps({'encrypted': False, 'margin_verification': {'data_date': data_date, 'confidence': 'high'}}), encoding='utf-8')
+def latest(data_date, oi=-99138):
+    p = tmp / f'latest_{data_date}_{oi}.json'
+    p.write_text(json.dumps({'encrypted': False, 'margin_verification': {'data_date': data_date, 'confidence': 'high'},
+                             'futures_data': {'summary': {'foreign_equivalent_net_oi': oi}}}), encoding='utf-8')
     return p
 os.environ.setdefault('CHIP_RADAR_PASSWORD', 'offline-test')
 M = '0 0 * * *'   # 08:00 TW morning cron
 check("早上 cron (UTC 0/1/4 點) 判為早上那輪; 晚上 cron (UTC 14/15/16/18) 判為晚上那輪",
       not dec('margin', '2026-09-25T22:30', '30 14 * * 1-5') and dec('margin', '2026-09-24T22:30', '30 14 * * 1-5'))
 check("9/25 早上: 9/24 融資還是 9/23 的 → 跑", dec('margin', '2026-09-25T10:24', '0 1 * * *', latest('20260923')))
+check("9/25 12:00: 融資已正確但期貨還沒補 (沒有或失敗寫成的 0) → 跑", all(dec('margin', '2026-09-25T12:00', '0 4 * * *', latest('20260924', oi)) for oi in (None, 0)))
 check("9/25 12:00: 9/24 已正確 → 不跑", not dec('margin', '2026-09-25T12:00', '0 4 * * *', latest('20260924')))
 check("一般週六早上: 週五融資未更新 → 跑", dec('margin', '2026-10-03T08:00', M, latest('20261001')))
 check("週日早上: 週六已補好 → 不跑", not dec('margin', '2026-10-04T08:00', M, latest('20261002')))

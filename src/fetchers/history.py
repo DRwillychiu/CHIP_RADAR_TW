@@ -47,6 +47,7 @@ from datetime import datetime, timezone, timedelta
 from typing import List, Dict, Any, Optional
 
 from src.core.fubon_codec import is_broken
+from src.pipelines.crawler_output import has_futures
 
 TW_TZ = timezone(timedelta(hours=8))
 
@@ -658,8 +659,8 @@ def update_futures_history(
     """
     v3.17.1: 累積期貨歷史資料 (給前端 Modal 圖表用)
     """
-    if not futures_data or not futures_data.get('summary'):
-        print(f"  ⚠️ 期貨資料為空,跳過歷史累積")
+    if not has_futures(futures_data):        # 2026-12-26: a day without a reading never goes over one that is stored
+        print(f"  ⚠️ {trade_date} 沒有期貨資料,跳過歷史累積")
         return None
     
     print(f"\n[期貨歷史] 累積 {trade_date} 期貨指標...")

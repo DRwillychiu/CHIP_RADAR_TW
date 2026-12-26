@@ -16,7 +16,9 @@ Kinds (user rules, 2026-09-29):
   margin       margin-refresh. Evening crons -> 'evening'. Morning crons
                (08:00-14:00 TW) -> 'margin_morning': the target is the previous
                trading day; run only while its margin is not yet verified for
-               that day (confidence high). So Saturday morning fixes Friday, and
+               that day (confidence high) or its futures numbers are not in (2026-12-26:
+               the exchange's tables are out the next morning, crawler.fill_futures).
+               So Saturday morning fixes Friday, and
                Sunday/Monday runs do work only if Friday/Saturday failed.
 Manual (workflow_dispatch) and non-schedule events always run.
 Any source unreachable -> run (never miss a real trading day).
@@ -43,14 +45,15 @@ def margin_done(target: dt.date, latest_path: Path) -> tuple:
     try:
         sys.path.insert(0, str(ROOT))
         import src  # noqa: F401
-        from src.pipelines.crawler_output import decrypt_data
+        from src.pipelines.crawler_output import decrypt_data, has_futures
         enc = json.loads(latest_path.read_text(encoding='utf-8'))
         data = json.loads(decrypt_data(enc['data'], pw, iterations=enc.get('iterations'))) \
             if enc.get('encrypted') else enc
         v = data.get('margin_verification') or {}
         got = v.get('data_date') or ''
         ok = got >= target.strftime('%Y%m%d') and v.get('confidence') == 'high'
-        return ok, f"stored margin data_date={got or '-'} confidence={v.get('confidence', '-')}"
+        fut = has_futures(data.get('futures_data'))
+        return ok and fut, f"stored margin data_date={got or '-'} confidence={v.get('confidence', '-')}, futures {'in' if fut else 'not in yet'}"
     except Exception as e:  # noqa: BLE001
         return None, f'could not read latest.json ({e})'
 
@@ -91,7 +94,7 @@ def decide(kind: str, now: dt.datetime, event: str = 'schedule', schedule: str =
         target = tc.prev_trading_day(today, check_actual=True, cache_path=cache_path)
         done, detail = margin_done(target, latest_path)
         return {'run': done is not True, 'session': target.strftime('%Y%m%d'),
-                'reason': f"margin for {target}: {'already verified' if done else 'not verified yet'} ({detail})"}
+                'reason': f"margin and futures for {target}: {'complete' if done else 'not complete yet'} ({detail})"}
 
     raise ValueError(f'unknown kind {kind}')
 

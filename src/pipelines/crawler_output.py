@@ -63,6 +63,11 @@ def encrypt_data(plaintext: str, password: str, use_gzip: bool = True,
     return base64.b64encode(salt + iv + ct).decode("ascii")
 
 
+def has_futures(futures_data) -> bool:
+    """Does a stored day's futures_data hold a reading? The 0 of a failed fetch (20260917, 20261224) is a gap, not a reading."""
+    return bool(((futures_data or {}).get('summary') or {}).get('foreign_equivalent_net_oi'))
+
+
 def decrypt_data(token: str, password: str, iterations: int = None) -> str:
     """解密 + (auto-detect) gzip decompress.
 
