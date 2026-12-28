@@ -1,64 +1,7 @@
 {
-  "updated_at": "2026-12-25T23:59:43.694331+08:00",
+  "updated_at": "2026-12-28T21:34:22.273917+08:00",
   "count": 60,
   "history": [
-    {
-      "date": "20260929",
-      "score": 39,
-      "signals": [
-        {
-          "name": "外資現貨",
-          "score": 0,
-          "level": "extreme-bear",
-          "value": -344401
-        },
-        {
-          "name": "外資期貨",
-          "score": 0,
-          "level": "extreme-bear",
-          "value": -78740
-        },
-        {
-          "name": "P/C Ratio",
-          "score": 5,
-          "level": "bear",
-          "value": 0.753
-        },
-        {
-          "name": "分點漲停",
-          "score": 20,
-          "level": "extreme-bull",
-          "value": 35
-        },
-        {
-          "name": "融資熱度",
-          "score": 10,
-          "level": "neutral",
-          "value": 35.5
-        },
-        {
-          "name": "法人共識",
-          "score": 10,
-          "level": "neutral",
-          "value": {
-            "foreign_net": -344401,
-            "trust_net": 25677
-          }
-        },
-        {
-          "name": "結算日壓力",
-          "score": 10,
-          "level": "neutral",
-          "value": {
-            "days_to_settle": 22,
-            "foreign_eq_oi": -78740
-          }
-        }
-      ],
-      "taiex_index": 47631.96,
-      "taiex_change_pct": -0.82,
-      "next_day_change_pct": 0.65
-    },
     {
       "date": "20260930",
       "score": 64,
@@ -3414,6 +3357,42 @@
       ],
       "taiex_index": 38040.02,
       "taiex_change_pct": 2.06,
+      "next_day_change_pct": -0.45
+    },
+    {
+      "date": "20261228",
+      "score": 56,
+      "signals": [
+        {
+          "name": "外資現貨",
+          "score": 5,
+          "level": "bear",
+          "value": -28779
+        },
+        {
+          "name": "分點漲停",
+          "score": 20,
+          "level": "extreme-bull",
+          "value": 33
+        },
+        {
+          "name": "融資熱度",
+          "score": 15,
+          "level": "bull",
+          "value": -26.62
+        },
+        {
+          "name": "法人共識",
+          "score": 5,
+          "level": "bear",
+          "value": {
+            "foreign_net": -28779,
+            "trust_net": -106089
+          }
+        }
+      ],
+      "taiex_index": 37870.34,
+      "taiex_change_pct": -0.45,
       "next_day_change_pct": null
     }
   ],
