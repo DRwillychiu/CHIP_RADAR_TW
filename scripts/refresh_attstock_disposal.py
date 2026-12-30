@@ -20,6 +20,7 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding='utf-8')
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 OUT = ROOT / 'data' / 'disposal_attstock.json'
 
 URL = 'https://attstock.tw/api/stocks/risk'            # 風險股 → 明日恐處置 (minDaysToDisposal)
@@ -85,7 +86,19 @@ def summarize(risk, disposal, today):
     return sorted(set(in_disposal)), sorted(set(pending_1d)), sample
 
 
+def periods(disposal):
+    """Every disposal with its dates: the mail needs the list of the NEXT trading day, 2026-12-30 it missed the two that began on 12/31."""
+    day = lambda s: str(s or '')[:10].replace('-', '')
+    return [{'code': s['code'], 'name': s.get('name', '—'), 'start': day(s.get('disposal_start_date')),
+             'end': day(s.get('disposal_end_date')) or '99999999'} for s in disposal if s.get('code') and s.get('disposal_start_date')]
+
+
 def main():
+    try:                                   # the official lists first and on their own: a refusal of attstock must not cost them
+        from src.fetchers.avoid_official import refresh
+        refresh(ROOT / 'data')
+    except Exception as e:
+        print(f"::warning title=official avoid list::{type(e).__name__}: {e}")
     try:
         print(f"fetch {URL}")
         risk = fetch(URL)
@@ -111,6 +124,7 @@ def main():
         'codes_in_disposal': in_disposal,
         'codes_pending_1d': pending_1d,
         'sample': sample[:40],
+        'periods': periods(disposal),
     }
 
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding='utf-8')

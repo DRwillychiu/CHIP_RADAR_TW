@@ -43,6 +43,8 @@ def eligibility(session, rounds_doc, timing_doc):
     if rounds_doc.get("trade_date") != session:
         return False, f"no stored round for {session} (have {rounds_doc.get('trade_date')})"
     last = (rounds_doc.get("rounds") or [None])[-1] or {}
+    if last.get("held"):                                 # 2026-12-31: that mail waited for a repair round and nothing was mailed since
+        return False, "the last round's mail was held back, so the day has no mail yet"
     if last.get("audit") != "ok":
         return False, f"last round's source audit was {last.get('audit')!r}, not 'ok'"
     runs = [r for r in (timing_doc.get("runs") or []) if r.get("trade_date") == session]

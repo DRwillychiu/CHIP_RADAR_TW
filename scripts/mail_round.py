@@ -76,7 +76,7 @@ def decide(state, trade_date, count, digest, branches, event, test, now, audit=N
     prev = rounds[-1] if rounds else None
     n = len(rounds) + 1
     changed = prev is None or prev.get("hash") != digest
-    send = bool(test) or event != "schedule" or changed
+    send = bool(test) or event != "schedule" or changed or bool(prev.get("held"))      # held = that mail never went out
 
     if prev is None:
         desc, tag = "", f" · 第{n}輪"
@@ -139,6 +139,39 @@ def with_marks(out, xlsx):
     return out
 
 
+def with_check(out, res, trade_date, audit=""):
+    """2026-12-31: the result of src/audit/mail_check.py (lists and mail text) and of the page comparison, also in the subject."""
+    from src.audit.mail_check import verdict
+    words, tag = verdict(res, trade_date)
+    out["line"] += "　" + words
+    out["tag"] += tag + {"mismatch": " · 🚨數字和來源不符", "incomplete": " · ⚠️數字沒有全部比對", "error": " · ⚠️數字沒有比對"}.get(audit or "", "")
+    return out
+
+
+def with_repair(out, res, trade_date, session, audit="", failed=0, again=False):
+    """2026-12-31 owner: a fault is repaired at once, not in the next round 80 minutes later, and a wrong Excel is never mailed as if it were right.
+    out['again']: the workflow starts a new round immediately. out['hold']: this mail waits for that round (only while a new round is really
+    started, and only once: the second round always mails, with its marks)."""
+    old = bool(session) and trade_date < session
+    res = res or {}
+    checked = res.get("trade_date") == trade_date and res.get("status") in ("ok", "wrong")
+    wrong = audit == "mismatch" or not checked or bool(res.get("workbook"))      # not checked = the last build crashed: nobody knows what is in it
+    if old:
+        md = lambda d: f"{int(d[4:6])}/{int(d[6:])}"
+        out["line"] = f"🚨 今天 {md(session)} 的資料沒抓到，附檔還是 {md(trade_date)} 的舊資料，不要用　" + out["line"]
+        out["tag"] = f" · 🚨{md(session)}沒抓到" + out["tag"]
+    out["again"] = not again and (old or wrong or failed > 0)
+    out["hold"] = out["again"] and (old or wrong)
+    return out
+
+
+def session_day(now):
+    """The trading day tonight's round belongs to, '' when it cannot be told."""
+    from src.core.trading_calendar import is_trading_day, session_date
+    d = session_date(now)
+    return d.strftime("%Y%m%d") if is_trading_day(d) else ""
+
+
 def _load_day(xlsx):
     from openpyxl import load_workbook
     from src.audit.source_audit import newest_day_sheet, parse_day_sheet
@@ -161,6 +194,8 @@ def _write_outputs(out):
         f.write(f"round={out['round']}\n")
         f.write(f"line={out['line']}\n")
         f.write(f"tag={out['tag']}\n")
+        f.write(f"again={'true' if out.get('again') else 'false'}\n")
+        f.write(f"hold={'true' if out.get('hold') else 'false'}\n")
 
 
 def main(argv=None):
@@ -174,6 +209,7 @@ def main(argv=None):
     ap.add_argument("--xlsx", default=str(DEFAULT_XLSX))
     ap.add_argument("--state", default=str(DEFAULT_STATE))
     ap.add_argument("--audit-status", default="")   # v3.80.31: steps.audit.outputs.status
+    ap.add_argument("--again", default="false")     # 'true' = this round was started by the repair of the one before
     args = ap.parse_args(argv)
     state_path = Path(args.state)
     try:
@@ -191,6 +227,19 @@ def main(argv=None):
         except (OSError, ValueError):
             timing = {}
         out = with_gap(with_marks(out, args.xlsx), timing, trade_date)
+        try:
+            res = json.loads((ROOT / "data" / "audit" / "mail_check_latest.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            res = {}
+        real = Path(args.xlsx) == DEFAULT_XLSX          # the check and the crawl log belong to the workbook of this round, to no other file
+        if real:
+            out = with_check(out, res, trade_date, args.audit_status)
+        if real and not args.test:
+            runs = [r for r in timing.get("runs") or [] if r.get("trade_date") == trade_date]
+            failed = int(((runs[-1].get("crawl") if runs else None) or {}).get("fail") or 0)
+            out = with_repair(out, res, trade_date, session_day(datetime.now(TW)), args.audit_status, failed, args.again == "true")
+            if out["hold"]:                              # should the repair round never run, the next round of any kind must mail
+                new_state["rounds"][-1].update(mailed=False, held=True)
         if not args.test:
             state_path.parent.mkdir(parents=True, exist_ok=True)
             state_path.write_text(json.dumps(new_state, ensure_ascii=False, indent=1) + "\n",

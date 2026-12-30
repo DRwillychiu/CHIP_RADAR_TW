@@ -505,6 +505,9 @@ def _compute_long_term_metrics(trades: List[Dict[str, Any]],
 #  歷史載入 (解密)
 # ════════════════════════════════════════════════════════════════════
 
+_DAYS_READ: Dict[Any, Any] = {}      # (path, mtime, size) -> day; 2026-12-31: one crawl decrypted the same 170 days three times (~50 s each)
+
+
 def load_history(data_dir: str, window_days: Optional[int], password: str) -> List[Dict[str, Any]]:
     """
     讀最近 window_days 天 daily JSON, 解密.
@@ -536,6 +539,11 @@ def load_history(data_dir: str, window_days: Optional[int], password: str) -> Li
     invalid_tag_count = 0
     for f in files:
         try:
+            st = f.stat()
+            key = (str(f), st.st_mtime_ns, st.st_size, password)
+            if key in _DAYS_READ:
+                history.append({'date': f.name[:8], 'data': _DAYS_READ[key]})
+                continue
             # v3.31.9: 支援 .json.gz cold 區
             if f.suffix == '.gz':
                 import gzip
@@ -554,6 +562,7 @@ def load_history(data_dir: str, window_days: Optional[int], password: str) -> Li
             date_stem = f.stem.replace('.json', '') if f.suffix == '.gz' else f.stem
             from quarantine import filter_day
             data = filter_day(data, date_stem)  # v3.80.3: skip quarantined branch-days (data/quarantine.json)
+            _DAYS_READ[key] = data
             history.append({'date': date_stem, 'data': data})
         except Exception as e:
             # v3.30.10: 印 exception type (避免「⚠️ 跳過 ...: 」空白訊息)

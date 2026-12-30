@@ -636,6 +636,26 @@ def fetch_mis_fallback_quotes(missing_codes: list, batch_size=40, batch_delay=3)
     return result
 
 
+def previous_closes(data_dir, trade_date):
+    """(day, {code: close}) of the last stored day before trade_date; (None, {}) when there is none. v3.28 rule, moved here from the crawler."""
+    import json
+    from pathlib import Path
+    path = Path(data_dir) / "stock_history.json"
+    if not path.exists():
+        return None, {}
+    with open(path, "r", encoding="utf-8") as f:
+        sh = json.load(f)
+    days = [d for d in sorted(sh.get("dates", [])) if d < trade_date]
+    if not days:
+        return None, {}
+    out = {}
+    for code, stk in (sh.get("stocks") or {}).items():
+        c = stk.get("daily", {}).get(days[-1], {}).get("close")
+        if c and c > 0:
+            out[code] = c
+    return days[-1], out
+
+
 def fetch_all_public_data(trade_date: str, priority_codes=None, prev_close_map=None):
     """
     抓全部公開資訊：三大法人 + 收盤行情
@@ -653,24 +673,31 @@ def fetch_all_public_data(trade_date: str, priority_codes=None, prev_close_map=N
     # 2026-12-16: TWSE and TPEx are two different sites -> one thread each (each site still gets
     # its two requests one after the other with the 5 s gap); the phase took 3-11 min in a row.
     from concurrent.futures import ThreadPoolExecutor
+    from src.pipelines.early_fetch import NONE, take       # 2026-12-31: usually fetched already, while the branch pages were running
+
+    def _get(key, fetch, wait=False):
+        early = take(key, trade_date)
+        if early is not NONE:
+            return early
+        if wait:
+            time.sleep(5)
+        return fetch()
 
     def _twse():
         print("  [1/4] TWSE 上市三大法人 (T86)...")
-        insti = fetch_twse_t86(trade_date)
+        insti = _get("twse_insti", lambda: fetch_twse_t86(trade_date))
         print(f"    ✓ TWSE 三大法人 {len(insti)} 檔")
-        time.sleep(5)
         print("  [3/4] TWSE 上市收盤行情...")
-        q = fetch_twse_daily_quotes(expected_trade_date=trade_date, prev_close_map=prev_close_map)
+        q = _get("twse_quotes", lambda: fetch_twse_daily_quotes(expected_trade_date=trade_date, prev_close_map=prev_close_map), wait=True)
         print(f"    ✓ TWSE 收盤 {len(q)} 檔")
         return insti, q
 
     def _tpex():
         print("  [2/4] TPEx 上櫃三大法人...")
-        insti = fetch_tpex_3insti()
+        insti = _get("tpex_insti", fetch_tpex_3insti)
         print(f"    ✓ TPEx 三大法人 {len(insti)} 檔")
-        time.sleep(5)
         print("  [4/4] TPEx 上櫃收盤行情...")
-        q = fetch_tpex_daily_quotes(expected_trade_date=trade_date, prev_close_map=prev_close_map)
+        q = _get("tpex_quotes", lambda: fetch_tpex_daily_quotes(expected_trade_date=trade_date, prev_close_map=prev_close_map), wait=True)
         print(f"    ✓ TPEx 收盤 {len(q)} 檔")
         return insti, q
 

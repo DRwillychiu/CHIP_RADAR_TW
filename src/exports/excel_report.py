@@ -37,6 +37,8 @@ from typing import Dict, List, Optional, Tuple
 from datetime import datetime
 from pathlib import Path
 
+from src.exports.mail_facts import avoid, pool_buy_sell, pool_history
+
 try:
     from openpyxl import Workbook, load_workbook
     from openpyxl.styles import Font, Alignment, PatternFill, Border, Side
@@ -747,6 +749,19 @@ def _get_histock_stats() -> Dict[str, int]:
     return dict(_HISTOCK_STATS)
 
 
+_TOP_BUYERS_KNOWN: Dict[tuple, str] = {}
+BEFORE_ASKING: list = []        # called once before the first request for a biggest buyer (daily_rolling_update: let the early audit finish)
+
+
+def remember_top_buyers(trade_date: str, index: Optional[Dict[str, str]]) -> int:
+    """2026-12-31: the crawler has asked for tonight's biggest buyer of every limit-up stock; the final build asked all of them again (~50 s).
+    Only the ones the crawler did not get are asked for now."""
+    for code, bno in (index or {}).items():
+        if bno:
+            _TOP_BUYERS_KNOWN[(trade_date, code)] = bno
+    return len(_TOP_BUYERS_KNOWN)
+
+
 def _fetch_histock_top_buyer(stock_code: str, cache: Dict[str, Optional[str]],
                               trade_date: Optional[str] = None) -> Optional[str]:
     """v3.72.4: 透過 histock 個股分點榜找該股當日 top #1 買方 bno.
@@ -764,6 +779,13 @@ def _fetch_histock_top_buyer(stock_code: str, cache: Dict[str, Optional[str]],
     if stock_code in cache:
         return cache[stock_code]
     _HISTOCK_STATS["attempted"] += 1
+    if (trade_date, stock_code) in _TOP_BUYERS_KNOWN:
+        _HISTOCK_STATS["success"] += 1
+        _HISTOCK_STATS["fubon_success"] += 1
+        cache[stock_code] = _TOP_BUYERS_KNOWN[(trade_date, stock_code)]
+        return cache[stock_code]
+    while BEFORE_ASKING:
+        BEFORE_ASKING.pop()()
 
     # ─────────────────────────────────────────────────────────────
     # v3.73.0 PRIMARY: 富邦 DJ zco.djhtm (個股分點進出)
@@ -2370,7 +2392,7 @@ def build_mobile_summary_sheet(ws, branches_data, trade_date, data_dir=None):
         top_buys = sorted(agg.values(), key=lambda x: -x['amt'])[:3]
         if top_buys:
             row += 1
-            ws.cell(row, 3, f"📌 {pinned_master} 今日 Top 3").font = sec_font
+            ws.cell(row, 3, f"📌 {pinned_master} 買超股中買進金額前 3").font = sec_font   # 2026-12-31: net-sold stocks are not in it
             row += 1
             consensus_codes = {c['code'] for c in consensus}
             for b in top_buys:
@@ -2392,7 +2414,7 @@ def build_mobile_summary_sheet(ws, branches_data, trade_date, data_dir=None):
         ws.cell(row, 3, "⚠️ Mild_up watch (反向參考)").font = Font(
             name='Noto Sans TC', size=13, bold=True, color='FFB45309')   # 琥珀色
         row += 1
-        ws.cell(row, 3, "(歷史 41.7% hit, 平均 -0.72% — 別追)").font = sub_font
+        ws.cell(row, 3, "(舊研究只有 12 筆：命中 41.7%、平均 -0.72%，別追)").font = sub_font
         row += 1
         for c in mu_only_picks[:5]:
             ws.cell(row, 3,
@@ -2404,80 +2426,57 @@ def build_mobile_summary_sheet(ws, branches_data, trade_date, data_dir=None):
         row += 1
     row += 1
 
-    # ── 🚫 今日避開 ──
-    ws.cell(row, 3, "🚫 今日避開").font = sec_font
-    row += 1
-    dividend = _read_json_safely(data_dir / 'dividend_calendar.json')
-    today_ex = [i for i in ((dividend or {}).get('upcoming_30d') or [])
-                 if i.get('ex_date') == trade_date]
-    if today_ex:
-        codes_str = ' / '.join(i.get('code', '') for i in today_ex[:3])
-        suffix = ' ...' if len(today_ex) > 3 else ''
-        ws.cell(row, 3, f"除權息 {len(today_ex)} 檔 ({codes_str}{suffix})").font = val_font
-    else:
-        ws.cell(row, 3, "今日無除權息").font = sub_font
-    row += 1
-    # v3.71.7: 處置股 (attstock.tw API). v3.80.14: 過期資料不列, 改註明最後更新日
+    # ── 🚫 下一個交易日避開 ── 2026-12-31: 信收盤後才到, 原本列的是已經過去的那一天 (12/30 漏了 12/31 生效的 5353、8272), 也沒有上櫃除權息
     disp, disp_stale = _fresh_attstock(data_dir, trade_date)
+    av = avoid(data_dir, trade_date, disp)
+    _codes = lambda rows: ' / '.join(r['code'] for r in rows)
+    ws.cell(row, 3, f"🚫 下一個交易日 {int(av['day'][4:6])}/{int(av['day'][6:])} 避開").font = sec_font
+    row += 1
+    out = [(f"除權息 {len(av['ex'])} 檔 ({_codes(av['ex'])})", val_font)] if av['ex'] else []
+    if av['disposal']:
+        out.append((f"處置中 {len(av['disposal'])} 檔 ({_codes(av['disposal'])})", val_font))
+    if av['new']:
+        out.append((f"當天起新處置 {len(av['new'])} 檔：" + '、'.join(f"{r['name']} ({r['code']})" for r in av['new']), val_font))
+    if av['single']:
+        out.append((f"待確認 {len(av['single'])} 檔 ({_codes(av['single'])})：只有一個來源列為處置", val_font))
     if disp_stale:
-        ws.cell(row, 3, f"處置股資料未更新 (最後 {disp_stale}), 今日不列").font = sub_font
+        out.append((f"第二個處置來源未更新 (最後 {disp_stale})，只用官方名單" if av['official'] else f"處置股資料未更新 (最後 {disp_stale}), 今日不列", sub_font))
+    if disp and not disp.get('periods') and not av['official'] and disp.get('codes_in_disposal'):
+        codes = disp['codes_in_disposal']
+        out.append((f"處置中 {len(codes)} 檔 ({' / '.join(codes)})", val_font))
+    if disp and disp.get('codes_pending_1d'):
+        codes = [c for c in disp['codes_pending_1d'] if c not in {r['code'] for r in av['disposal'] + av['single']}]
+        if codes:
+            out.append((f"明日恐處置 {len(codes)} 檔 ({' / '.join(codes)})", val_font))
+    if av['missing']:
+        out.append((f"⚠️ 沒抓到：{'、'.join(av['missing'])}，以上可能不完整", sub_font))
+    elif not out:
+        out.append(("沒有除權息，也沒有處置股", sub_font))
+    for _text, _font in out:
+        ws.cell(row, 3, _text).font = _font
         row += 1
-    if disp:
-        n_in = disp.get('count_in_disposal', 0)
-        n_pending = disp.get('count_pending_1d', 0)
-        if n_in > 0:
-            codes = disp.get('codes_in_disposal') or []
-            codes_str = ' / '.join(codes[:3]) + (' ...' if len(codes) > 3 else '')
-            ws.cell(row, 3, f"處置中 {n_in} 檔 ({codes_str})").font = val_font
-            row += 1
-        if n_pending > 0:
-            codes = disp.get('codes_pending_1d') or []
-            codes_str = ' / '.join(codes[:3]) + (' ...' if len(codes) > 3 else '')
-            ws.cell(row, 3, f"明日恐處置 {n_pending} 檔 ({codes_str})").font = val_font
-            row += 1
-        if n_in == 0 and n_pending == 0:
-            ws.cell(row, 3, "今日無處置股").font = sub_font
-            row += 1
     row += 1
 
     # ── 📊 追蹤池方向 ──
     ws.cell(row, 3, "📊 追蹤池方向").font = sec_font
     row += 1
-    # 計算 Q2 淨買差
-    def _bs(blist):
-        buy = sum((s.get('buy_amt') or 0) for b in blist for s in (b.get('buys') or []))
-        seen = set(); sell = 0
-        for b in blist:
-            bcode = b.get('code', '')
-            for s in (b.get('buys') or []) + (b.get('sells') or []):
-                key = (bcode, s.get('code'))
-                if key in seen: continue
-                seen.add(key)
-                sell += (s.get('sell_amt') or 0)
-        return buy, sell
-    tb, ts_ = _bs(branches_data)
+    tb, ts_ = pool_buy_sell(branches_data)
     net_billion = (tb - ts_) / 100000
     # 顏色 + 文字
     net_color = COLORS['tw_red'] if net_billion >= 0 else COLORS['tw_green']
-    sign = '+' if net_billion >= 0 else ''
-    c_net = ws.cell(row, 3, f"{sign}{net_billion:.0f} 億 淨買")
+    c_net = ws.cell(row, 3, f"{'淨買' if net_billion >= 0 else '淨賣'} {abs(net_billion):.0f} 億（買 {tb / 1e5:.0f}、賣 {ts_ / 1e5:.0f}）")
     c_net.font = Font(name='Noto Sans TC', size=14, bold=True, color=net_color)
     ws.row_dimensions[row].height = 22
     row += 1
-    # vs 昨 / 5d (從 timeseries 拿)
-    ts_data = _update_load_timeseries(data_dir, trade_date, {
-        'q1_active_ratio': 0, 'q2_net_billion': net_billion,
-        'q3_consensus_count': 0, 'q3_consensus_net_billion': 0,
-        'q4_track_share': 0, 'q4_mkt_net_billion': 0,
-    }, update=False)
-    y = ts_data['yesterday'].get('q2_net_billion')
-    a = ts_data['avg5'].get('q2_net_billion')
-    if y is not None and a is not None:
-        trend_y = '反彈' if net_billion > y else ('擴空' if net_billion < y else '持平')
-        trend_a = '偏弱' if net_billion < a else ('偏強' if net_billion > a else '持平')
-        ws.cell(row, 3, f"比昨 {y:+.0f} {trend_y} / 比 5d {a:+.0f} {trend_a}").font = sub_font
+    # 2026-12-31: 前幾天用同一條公式從當日檔重算. 舊句「比昨 +25 擴空」的 +25 其實是昨天的值, 不是差額
+    hist = pool_history(data_dir, trade_date, TRACKED_MASTERS)
+    if hist:
+        _side = lambda v: f"{'淨買' if v >= 0 else '淨賣'} {abs(v):.0f} 億"
+        d0, y = hist[0]
+        a = sum(v for _, v in hist) / len(hist)
+        ws.cell(row, 3, f"前一個交易日 {int(d0[4:6])}/{int(d0[6:])} {_side(y)}；前 {len(hist)} 日平均 {_side(a)}").font = sub_font
     else:
-        ws.cell(row, 3, "(歷史資料累積中)").font = sub_font
+        ws.cell(row, 3, "(前幾天的資料讀不到，不比較)").font = sub_font
 
     # freeze 大標題置頂
     ws.freeze_panes = 'A3'
@@ -3058,6 +3057,8 @@ def _compute_summary_kpis(branches_data, all_branches=None):
     """v3.80.10: Section A 的 4 個 KPI (原本寫在 _build_section_summary 內, 原樣搬出).
     Dashboard 只顯示強共識清單後, 仍由 build_dashboard_sheet 呼叫它更新 timeseries.json."""
     # ── 共同計算: sell_amt dedup helper (v3.64.1 Bug 1 fix) ──
+    # 2026-12-31 STORED SERIES ONLY: this formula drops the buys of net-sold stocks (12/30: 19 instead of 84). Kept so that timeseries.json
+    # stays one definition from its first day; nothing shows it any more, the mail uses mail_facts.pool_buy_sell.
     def _compute_buy_sell(blist):
         buy = sum((s.get('buy_amt') or 0) for b in blist for s in (b.get('buys') or []))
         seen = set()

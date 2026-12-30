@@ -85,6 +85,13 @@ codes = [str(9200 + i) for i in range(90)]
 with mock.patch.object(requests.Session, "get", fubon_gone), mock.patch.object(C, "pause", lambda s: None), \
         mock.patch.object(C, "note_request", lambda: None), mock.patch.object(MAIN, "_classify_stocks", lambda d, f: None):
     got = C.prefetch_parallel(codes)
+    # 2026-12-31: the other two sites take the refused share over in the same parallel pass (one by one it took 347 s in every round)
+    first = [c for c in codes if got[c].get("error")]
+    took = {got[c]["host"] for c in codes[0::3]}
+    check("富邦回 410：它那一份當場由其他兩站同時接手，第一輪就不缺", not first and took == set(C.LANE_HOSTS[1:]), f"缺 {len(first)}，接手的站 {sorted(took)}")
+    # the retry pass still has to cope with a share that comes back as errors
+    for c in codes[0::3]:
+        got[c] = {"date": None, "buys": [], "sells": [], "error": "lane gave up", "host": C.LANE_HOSTS[0]}
     first = sum(1 for c in codes if got[c].get("error"))
     left = [{"code": c, "master": "", "name": c, **got[c]} for c in codes]
     row = {"buys": [{"code": "2330"}], "sells": []}                 # the fake pages hold no rows; the pass asks for some

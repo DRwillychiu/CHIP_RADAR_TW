@@ -464,6 +464,16 @@ def prefetch_parallel(codes, hosts=None):
         futs = [ex.submit(_lane, h, cs, out) for h, cs in lanes if cs]
         for f in futs:
             f.result()
+    # 2026-12-30: Fubon refused, its 38 branches went to the sequential retry pass one by one (347 s in every round) while the other two
+    # sites had nothing left to do. What a lane could not fetch is shared out once more between the sites that still answer.
+    left = [c for c in codes if out[c].get("error")]
+    gave_up = {out[c]["host"] for c in left if "gave up" in str(out[c]["error"])}
+    good = [h for h in hosts if h not in REFUSED and h not in gave_up]
+    if left and good:
+        print(f"  parallel lanes: {len(left)} branches handed over to {len(good)} other site(s)")
+        with ThreadPoolExecutor(max_workers=len(good)) as ex:
+            for f in [ex.submit(_lane, h, left[k::len(good)], out) for k, h in enumerate(good) if left[k::len(good)]]:
+                f.result()
     by_host = {}
     for d in out.values():
         k = (d.get("host"), "ok" if not d.get("error") else "fail")

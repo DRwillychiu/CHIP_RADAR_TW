@@ -46,6 +46,11 @@ on:
         description: 'TEST run (no commit, labelled mail)'
         required: false
         default: 'false'
+      # 2026-12-31: set by the repair step below; such a round never starts another one
+      again:
+        description: 'repair round (started automatically)'
+        required: false
+        default: 'false'
 
 permissions:
   contents: write
@@ -133,7 +138,7 @@ jobs:
     permissions:
       contents: write
       issues: write
-      actions: read
+      actions: write      # 2026-12-31: was read; the repair steps start a new round (workflow_dispatch)
     env:
       # v3.80.19: 'true' for every run not on main (manual runs on dev) and for a
       # manual run with test_run=true; scheduled runs are on main -> 'false'
@@ -145,6 +150,9 @@ jobs:
         with:
           # v3.28.0: 顯式設定 timeout 給 git fetch (不然 default 沒有, 卡到死才 abort)
           fetch-depth: 1
+          # 2026-12-31: main as it is when this round STARTS. A round that waited in the queue took the code and the round record of the moment
+          # it was dispatched (12/30 22:37: old Excel, second mail with the same round number); a repair round always waits in the queue
+          ref: ${{ github.ref == 'refs/heads/main' && 'main' || github.ref }}
 
       # v3.85.5 (owner 2026-10-09): a TEST run crawls Fubon as well, so it must
       # not overlap the production window (21:17 / 22:37 / 23:47 runs, late
@@ -198,6 +206,8 @@ jobs:
         run: |
           echo "🎯 STAGE=full (主爬蟲)"
           python crawler.py
+        # 2026-12-31: a normal round needs 7-10 min here, the slowest one so far 23; a hanging one used to block the evening for 75
+        timeout-minutes: 30
         continue-on-error: true
       
       # v3.71.7: 抓 attstock.tw 處置股清單 (整合到「今日避開」)
@@ -306,7 +316,19 @@ jobs:
         id: round
         continue-on-error: true
         run: |
-          python scripts/mail_round.py --event "${{ github.event_name }}" --audit-status "${{ steps.audit.outputs.status }}" ${{ env.TEST_RUN == 'true' && '--test' || '' }}
+          python scripts/mail_round.py --event "${{ github.event_name }}" --audit-status "${{ steps.audit.outputs.status }}" --again "${{ inputs.again }}" ${{ env.TEST_RUN == 'true' && '--test' || '' }}
+
+      # 2026-12-31 owner: repaired within 10 minutes, complete within 20. mail_round names the faults: today's data missing, a wrong list or
+      # number, branches not fetched. The new round queues behind this one and starts the second this one ends. Once per round.
+      - name: Start the repair round
+        id: again
+        if: steps.round.outputs.again == 'true' && env.TEST_RUN != 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run daily-full.yml --ref main -f again=true
+          echo "started=true" >> $GITHUB_OUTPUT
 
       - name: Commit and push data
         id: commit
@@ -332,6 +354,11 @@ jobs:
           echo "data_changed=true" >> $GITHUB_OUTPUT
           # v3.80.22: mail_round decides; empty (step failed) -> mail anyway
           SEND="${{ steps.round.outputs.send }}"
+          # 2026-12-31: a wrong Excel waits for the repair round, but only when that round was really started
+          if [ "${{ steps.round.outputs.hold }}" = "true" ] && [ "${{ steps.again.outputs.started }}" = "true" ]; then
+            echo "::warning title=Mail held::wrong content found, a repair round was started and will mail"
+            SEND=false
+          fi
           echo "send_mail=${SEND:-true}" >> $GITHUB_OUTPUT
 
           git commit -m "🔒 [FULL] Daily chip data $(TZ=Asia/Taipei date +%Y-%m-%d\ %H:%M)"
@@ -405,6 +432,14 @@ jobs:
 
       # v3.71.12 D4: Email 寄送失敗 → 開 GitHub Issue alert
       # GitHub 預設會 email notification 你, 等於 fallback channel
+      # 2026-12-31: a step that may not fail has failed (checkout, commit, mail ...) -> no waiting for the next round either
+      - name: Start the repair round after a crash
+        if: ${{ failure() && steps.again.outputs.started != 'true' && inputs.again != 'true' && env.TEST_RUN != 'true' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run daily-full.yml --repo "${{ github.repository }}" --ref main -f again=true
+
       - name: Email failure alert (GitHub Issue)
         if: failure() && steps.commit.outputs.data_changed == 'true'
         uses: actions/github-script@v8

@@ -48,6 +48,8 @@ from institutional import (
 )
 import reports  # v3.9 週報/月報生成
 import margin   # v3.11 融資融券
+from src.fetchers.institutional import previous_closes
+from src.pipelines.early_fetch import take_margin
 import industry_classifier  # v3.15.0 產業分類
 import history as hist_mod  # v3.32.1: 改名避免跟 local var 衝突 (Python 3.12+ scope issue)
 import futures  # v3.17 期貨選擇權籌碼
@@ -122,6 +124,32 @@ def _repair_names_map(data_dir, results=None):
     except Exception as e:
         print(f"  ⚠️ [v3.85.8] 股名修正表建立失敗, 本次不修: {e}")
         return {}
+
+
+def _early_official_data(data_dir):
+    """2026-12-31: TWSE / TPEx tables in the background while the branch pages are fetched (src/pipelines/early_fetch.py)."""
+    if os.environ.get("CRAWL_EARLY", "1") == "0":
+        return
+    try:
+        from src.core.trading_calendar import is_trading_day, session_date
+        from src.pipelines.early_fetch import start
+        day = session_date(now_tw())
+        if is_trading_day(day):
+            start(day.strftime("%Y%m%d"), lambda d: previous_closes(data_dir, d)[1])
+    except Exception as e:
+        print(f"  ⚠️ 官方資料提早抓沒有啟動: {type(e).__name__}: {e} (照原本的順序抓)")
+
+
+def _start_source_audit():
+    """2026-12-31: the page comparison (170 s) starts now, in the background, on the workbook just written; the audit step of the workflow
+    uses its result when the day sheet is still the same. Cloud only."""
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return
+    try:
+        from scripts.source_audit import start_early
+        start_early()
+    except Exception as e:
+        print(f"  ⚠️ 來源比對沒有提早開始: {type(e).__name__}: {e} (之後照常比對)")
 
 
 def _post_build_master_profile(data_dir, password):
@@ -555,6 +583,7 @@ def main():
     empty_count = 0
     # 2026-12-16: one lane per host (Fubon + 3 MoneyDJ mirrors, each as polite as before) ->
     # the branch phase takes ~1/4 of the time. CRAWL_LANES=0 = the old single loop.
+    _early_official_data(data_dir)
     _pre = (prefetch_parallel([b["code"] for b in unique_branches])
             if os.environ.get("CRAWL_LANES", "1") != "0" else {})
     
@@ -695,20 +724,9 @@ def main():
     # ════════════════════════════════════════════════════════════════
     _prev_close_map_for_fetch = {}
     try:
-        _sh_path = data_dir / "stock_history.json"
-        if _sh_path.exists():
-            with open(_sh_path, 'r', encoding='utf-8') as _f:
-                _sh = json.load(_f)
-            _sh_dates = sorted(_sh.get('dates', []))
-            _prev_dates = [d for d in _sh_dates if d < trade_date]
-            if _prev_dates:
-                _prev_date_for_fetch = _prev_dates[-1]
-                _sh_stocks = _sh.get('stocks', {})
-                for _code, _stk in _sh_stocks.items():
-                    _prev_c = _stk.get('daily', {}).get(_prev_date_for_fetch, {}).get('close')
-                    if _prev_c and _prev_c > 0:
-                        _prev_close_map_for_fetch[_code] = _prev_c
-                print(f"  [v3.28] prev_close_map 從 history({_prev_date_for_fetch}) 載入 {len(_prev_close_map_for_fetch)} 檔")
+        _prev_date_for_fetch, _prev_close_map_for_fetch = previous_closes(data_dir, trade_date)
+        if _prev_date_for_fetch:
+            print(f"  [v3.28] prev_close_map 從 history({_prev_date_for_fetch}) 載入 {len(_prev_close_map_for_fetch)} 檔")
     except Exception as _e:
         print(f"  [v3.28] prev_close_map 載入失敗 ({_e}),institutional.py fallback 回 close-change 反推")
 
@@ -1075,7 +1093,7 @@ def main():
     margin_verification = None  # v3.14.4
     
     try:
-        margin_result = margin.fetch_all_margin(verify_date=True)
+        margin_result = take_margin(trade_date) or margin.fetch_all_margin(verify_date=True)
         margin_all = margin_result.get('data', {})
         margin_verification = margin_result.get('verification')
         
@@ -1700,6 +1718,7 @@ def main():
     _tm.phase('報表')
     _post_generate_reports(data_dir, password)
     _tm.phase('大戶畫像')
+    _start_source_audit()
     _post_build_master_profile(data_dir, password)
     _tm.phase('DB寫入')
     _post_upsert_db(raw_output, trade_date, data_dir)

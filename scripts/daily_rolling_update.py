@@ -58,11 +58,15 @@ def _run_script(rel_path, step_label):
 
 
 # 2. Re-bootstrap phase32_backtest.json (滾動 alpha 統計)
-if not _run_script('scripts/bootstrap_phase32_e_anomaly.py', 'Step 1/4'):
-    sys.exit(1)
-
 # 3. Update quad_hit_log.json (實戰 hit 追蹤)
-if not _run_script('scripts/update_quad_hit_log.py', 'Step 2/4'):
+# 2026-12-31: neither reads what the other writes, both spend ~55 s reading the same day files -> at the same time
+from concurrent.futures import ThreadPoolExecutor
+with ThreadPoolExecutor(max_workers=2) as _ex:
+    _boot = _ex.submit(_run_script, 'scripts/bootstrap_phase32_e_anomaly.py', 'Step 1/4')
+    _quad = _ex.submit(_run_script, 'scripts/update_quad_hit_log.py', 'Step 2/4')
+if not _boot.result():
+    sys.exit(1)
+if not _quad.result():
     print("  ! quad hit log failed (繼續)")   # 非 critical, 不阻擋
 
 # 3b. v3.75.0: 重算 master_contribution.json (LOO 貢獻度 + 動態 premium tier)
@@ -75,7 +79,7 @@ if not _run_script('scripts/analyze_master_contribution.py', 'Step 3/4'):
 print()
 print("Step 4/4: regen Excel with refreshed backtest + hit log + contribution")
 from src.pipelines.crawler_output import decrypt_data
-from src.exports.excel_report import _update_monthly_workbook, refresh_premium_masters
+from src.exports.excel_report import _update_monthly_workbook, refresh_premium_masters, remember_top_buyers
 from src.core.quarantine import filter_day
 # v3.75.0: contribution 剛重算 → 強制刷新 premium 名單 cache, 否則 Excel 拿到舊值
 _prem = refresh_premium_masters(ROOT / 'data')
@@ -104,9 +108,19 @@ mp = ROOT / 'data' / 'reports' / f'chip_radar_{month_str}.xlsx'
 lp = ROOT / 'data' / 'reports' / 'latest.xlsx'
 # v3.80.21: final regen = second build of the night -> no Fubon fetch for the
 # transfer-watch sheet (the crawler's build already cached what it fetched)
+print(f"  biggest buyers known from the crawl: {remember_top_buyers(target_date, (data.get('limit_up_summary') or {}).get('sniper_top_buyer_index'))}")
+from scripts.source_audit import wait_early
+from src.exports import excel_report as _xr
+_xr.BEFORE_ASKING.append(wait_early)       # a buyer the crawl did not get is asked for only after the background comparison is through
 _update_monthly_workbook(mp, data['branches'], target_date, transfer_fetch=False)
 shutil.copy2(str(mp), str(lp))
 print(f"  Regen OK: {mp.name} + latest.xlsx")
+# 2026-12-31 owner: the Excel must never be wrong - every list and every line of the mail worked out a second time before it goes out
+from src.audit.mail_check import run as _mail_check
+from src.exports.excel_report import TRACKED_MASTERS
+from src.exports.mail_facts import pool_history
+_mc = _mail_check(ROOT / 'data', target_date, data['branches'], TRACKED_MASTERS, pool_history(ROOT / 'data', target_date, TRACKED_MASTERS))
+print(f"  Mail check: {_mc['status']} | branches {_mc['branches']}, lines {_mc['lines']} | {_mc['workbook']} {_mc['wrong_lines']} {_mc['missing_lines']} {_mc['error']}")
 # v3.85.6: any Fubon request made by this regen (zco) -> data/fubon_pacing_log.json
 from src.core.fubon_pacing import append_log as _pacing_log
 _pacing_log("rolling_excel", str(ROOT / 'data' / 'fubon_pacing_log.json'))
