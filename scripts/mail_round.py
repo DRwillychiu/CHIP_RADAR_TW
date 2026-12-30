@@ -24,6 +24,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -112,6 +113,32 @@ def with_gap(out, timing, trade_date):
     return out
 
 
+def marks_gap(xlsx):
+    """"" = the yellow marks of the limit-up ranking are complete, else what is missing. The workbook says it itself in the first row of the
+    day sheet (excel_report._write_histock_status_notice); on 2026-12-30 nobody read that row and the mail looked complete."""
+    from openpyxl import load_workbook
+    from src.audit.source_audit import newest_day_sheet
+    wb = load_workbook(str(xlsx), read_only=True, data_only=True)
+    try:
+        first = next(wb[newest_day_sheet(wb.sheetnames)].iter_rows(max_row=1, max_col=1, values_only=True), ("",))[0]
+    finally:
+        wb.close()
+    first = str(first or "")
+    if "top-buyer highlight" not in first:
+        return ""
+    whole, part = re.search(r"attempted=(\d+), success=(\d+)", first), re.search(r"\((\d+)/(\d+)", first)
+    total, done = whole.groups() if whole else (part.group(2), part.group(1)) if part else ("?", "?")
+    return f"漲停排名的黃底沒標完：{total} 檔只查到 {done} 檔的買超第一名，沒黃底不代表不是第一名"
+
+
+def with_marks(out, xlsx):
+    gap = marks_gap(xlsx)
+    if gap:
+        out["line"] += "　⚠️ " + gap
+        out["tag"] += " · 漲停黃底未標完"
+    return out
+
+
 def _load_day(xlsx):
     from openpyxl import load_workbook
     from src.audit.source_audit import newest_day_sheet, parse_day_sheet
@@ -163,7 +190,7 @@ def main(argv=None):
             timing = json.loads((ROOT / "data" / "crawl_timing.json").read_text(encoding="utf-8"))
         except (OSError, ValueError):
             timing = {}
-        out = with_gap(out, timing, trade_date)
+        out = with_gap(with_marks(out, args.xlsx), timing, trade_date)
         if not args.test:
             state_path.parent.mkdir(parents=True, exist_ok=True)
             state_path.write_text(json.dumps(new_state, ensure_ascii=False, indent=1) + "\n",

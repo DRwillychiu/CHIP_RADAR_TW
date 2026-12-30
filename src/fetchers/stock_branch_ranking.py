@@ -26,7 +26,9 @@ HTML 結構 (每 <TR> 10 個 <TD>):
 """
 from __future__ import annotations
 
+import importlib
 import re
+import sys
 import time
 import random
 from typing import Any, Dict, List, Optional
@@ -45,31 +47,42 @@ UA_POOL = [
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Edg/120.0.0.0",
 ]
 
-# 一個 session 重用 (含 cookie), 降低被擋機率
-_SESSION: Optional[requests.Session] = None
+# one session per site (Fubon: with its cookie)
+_SESSION: Dict[str, requests.Session] = {}
+MIRROR_GAP_S = 3.0                                  # project rule: MoneyDJ / mirror >= 3 s
+_LOST: Dict[str, int] = {}                          # site -> stocks in a row it did not serve (time-outs, 5xx)
+LOST_MAX = 2
 
 
-def _get_session() -> requests.Session:
-    global _SESSION
-    if _SESSION is None:
+def _crawl():
+    """the main crawl's module: ONE list of sites (HOSTS) and one record of who refused tonight (REFUSED). crawler.py loads it by its short name"""
+    return sys.modules.get("crawler_fetch") or importlib.import_module("src.pipelines.crawler_fetch")
+
+
+def _get_session(host: str) -> requests.Session:
+    if host not in _SESSION:
         s = requests.Session()
         s.headers.update({
             "User-Agent": random.choice(UA_POOL),
-            "Referer": FUBON_HOME,
+            "Referer": f"https://{host}/",
             "Accept-Language": "zh-TW,zh;q=0.9",
         })
-        try:
-            s.get(FUBON_HOME, timeout=10)   # 拿 cookie
-        except Exception:
-            pass
-        _SESSION = s
-    return _SESSION
+        _SESSION[host] = s
+        if FUBON_HOME == f"https://{host}/":
+            try:
+                note_request()
+                r = s.get(FUBON_HOME, timeout=10)   # 拿 cookie
+                if 400 <= r.status_code < 500:
+                    _crawl().REFUSED.add(host)
+            except Exception:
+                pass
+    return _SESSION[host]
 
 
 def reset_session() -> None:
     """測試/重試用: 丟掉現有 session 換新 UA."""
-    global _SESSION
-    _SESSION = None
+    _SESSION.clear()
+    _LOST.clear()
 
 
 _ROW_RE = re.compile(r"<TR>\s*(<TD class=\"t4t1\".*?)</tr>", re.S | re.I)
@@ -187,28 +200,39 @@ def fetch_stock_branch_ranking(stock_code: str, timeout: int = 15,
 
     Returns: parse_fubon_stock_page 的 dict, 或 None
     """
-    url = FUBON_STOCK_URL.format(code=stock_code)
-    s = _get_session()
-
-    for attempt in range(max_retries):
-        try:
-            if delay_range:
-                time.sleep(random.uniform(max(FUBON_MIN_GAP_S, delay_range[0]),
-                                          max(FUBON_MIN_GAP_S, delay_range[1])))
-            note_request()                  # v3.85.6: measured gap
-            r = s.get(url, timeout=timeout)
-            if r.status_code == 200:
+    # 2026-12-30: Fubon refused all evening (HTTP 410), this step knew no other site and the yellow marks were gone. Now it walks the
+    # crawl's own list; a 4xx answer drops the site for the whole run and is never asked again.
+    crawl = _crawl()
+    for host in crawl.HOSTS:
+        if host in crawl.REFUSED or _LOST.get(host, 0) >= LOST_MAX:
+            continue
+        s, fubon = _get_session(host), FUBON_HOME == f"https://{host}/"
+        low = FUBON_MIN_GAP_S if fubon else MIRROR_GAP_S
+        for attempt in range(max_retries):
+            if host in crawl.REFUSED:
+                break
+            try:
+                if delay_range:
+                    time.sleep(random.uniform(max(low, delay_range[0]), max(low, delay_range[1])))
+                if fubon:
+                    note_request()                  # v3.85.6: measured gap
+                r = s.get(f"https://{host}/z/zc/zco/zco.djhtm?a={stock_code}", timeout=timeout)
+            except Exception:
+                r = None
+            if r is not None and r.status_code == 200:
+                _LOST[host] = 0
                 # v3.85.8: cp950 always; apparent_encoding guessed per page
                 parsed = parse_fubon_stock_page(decode_fubon(r.content), stock_code)
                 if parsed:
-                    return parsed
-                # 200 但 parse 不出 → 可能個股冷門無資料, 不重試
-                return None
-            if attempt < max_retries - 1:
-                time.sleep(3 + attempt * 2)
-        except Exception:
-            if attempt < max_retries - 1:
+                    parsed["host"] = host
+                return parsed                       # 200 但 parse 不出 → 可能個股冷門無資料, 不重試
+            if r is not None and 400 <= r.status_code < 500:
+                crawl.REFUSED.add(host)
+                print(f"\n::warning::{host} answered HTTP {r.status_code}: dropped for this run")
+            elif attempt < max_retries - 1:
                 time.sleep(3)
+        else:
+            _LOST[host] = _LOST.get(host, 0) + 1
     return None
 
 

@@ -1028,7 +1028,7 @@ def _write_histock_status_notice(ws: "Worksheet", row: int, stats: Dict[str, int
     if success == 0:
         # 全 fail (v3.73.0: 富邦 primary + histock fallback 都失敗才會到這)
         if fetch_fail >= stale and fetch_fail >= empty and fetch_fail > 0:
-            reason = f"富邦 + histock 雙來源皆抓取失敗 (timeout / block, {fetch_fail} 次)"
+            reason = f"所有來源皆抓取失敗 (timeout / block, {fetch_fail} 次)"
         elif stale >= empty:
             reason = f"雙來源資料皆仍是 T-1 ({stale} 次, 需等盤後 update)"
         else:
@@ -1039,7 +1039,7 @@ def _write_histock_status_notice(ws: "Worksheet", row: int, stats: Dict[str, int
         fubon_n = stats.get("fubon_success", 0)
         histock_n = stats.get("histock_success", 0)
         notice = (f"⚠️ 部分 top-buyer highlight 缺 ({success}/{attempted} = {success_rate}% success"
-                  f" | 富邦={fubon_n} histock={histock_n} | fail={fetch_fail} stale={stale} empty={empty})")
+                  f" | 分點站={fubon_n} histock={histock_n} | fail={fetch_fail} stale={stale} empty={empty})")
 
     # v3.72.12: 修文字溢出 bug — 之前只寫 D 欄且無 merge, 文字視覺上跨到 A-G 很亂
     # 改成 merge A:L + 值放 A + center align + 加粗
@@ -1078,7 +1078,7 @@ def _write_histock_timestamp_footer(ws: "Worksheet", row: int, stats: Dict[str, 
     now = tw.strftime("%Y-%m-%d %H:%M")
     fubon_n = stats.get("fubon_success", 0)
     histock_n = stats.get("histock_success", 0)
-    src = f"富邦{fubon_n}/histock{histock_n}" if (fubon_n or histock_n) else "無"
+    src = f"分點站{fubon_n}/histock{histock_n}" if (fubon_n or histock_n) else "無"
     notice = (f"ⓘ top-buyer 資料 fetched @ {now} TW | {success}/{attempted} success"
               f" | 來源: {src}")
     c_d = ws.cell(row=row, column=1)
@@ -1209,7 +1209,10 @@ def build_day_sheet(ws: "Worksheet", branches_data: List[Dict], trade_date: str,
 
             # Lookup live branch data
             bdata = by_code.get(branch_code, {})
-            stocks = _top_stocks_for_branch(bdata, sniper_mode=sniper_mode, n_top=branch_size)
+            # 2026-12-30 owner: 「我發現漲停排名沒有完整標示」 - one branch had bought 13 limit-up stocks, the table stopped at 10 and did
+            # not say so. The limit-up ranking lists all of them, its block grows; every other block keeps its size.
+            stocks = _top_stocks_for_branch(bdata, sniper_mode=sniper_mode, n_top=10 ** 6 if sniper_mode else branch_size)
+            branch_size = max(branch_size, len(stocks))
             if sniper_mode and stocks:
                 master_has_limit_up = True
 
