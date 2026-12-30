@@ -230,7 +230,8 @@ def _fetch_branch_mode(sent, branch_code, mode, max_retries, top_n):
                 r = s.get(url, timeout=20)
             finally:
                 FETCH_STATS["net_s"] += time.monotonic() - t_req
-            if r.status_code in (403, 429):
+            # 2026-12-30: Fubon answered 410 (gone), not 403 / 429: asked again three times a page and never left. Every 4xx is a refusal
+            if 400 <= r.status_code < 500:
                 REFUSED.add(host)           # polite-fetch rule: a refusal is never retried
                 print(f"\n::warning::{host} answered HTTP {r.status_code}: dropped for this run")
                 last_err = f"HTTP {r.status_code} from {host}"
