@@ -66,7 +66,7 @@ def main():
                 print(f"[day-check] stopped: {type(x).__name__} at {code} {day}", flush=True)
                 break
             last = time.monotonic()
-            if r.status_code in (403, 429) or r.status_code >= 500:
+            if r.status_code >= 400:
                 print(f"[day-check] stopped: HTTP {r.status_code} at {code} {day}", flush=True)
                 break
             t = decode_fubon(r.content)

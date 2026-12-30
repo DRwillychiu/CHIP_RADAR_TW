@@ -83,6 +83,7 @@ CLOSE_TIMEOUT_S = 20
 PAGE_ATTEMPTS = 2          # one retry per page while the budget lasts
 # 2026-12-18: 12/17 21:46 36 branches went UNVERIFIED while Fubon timed out. The MoneyDJ mirrors serve the
 # identical date-pinned page (same bytes, checked on 9B25 12/10): after the Fubon attempts, one try on each
+FUBON_HOST = "fubon-ebrokerdj.fbs.com.tw"
 MIRRORS = ("5850web.moneydj.com", "concords.moneydj.com")
 MIRROR_GAP_S = 3.0         # project rule: MoneyDJ / mirror >= 3 s
 BUDGET_S = 480             # whole audit; later branches become UNVERIFIED
@@ -428,6 +429,14 @@ class _Pacer:
     def __init__(self, sleep, clock, deadline, gap_s=FUBON_GAP_S):
         self.sleep, self.clock, self.deadline, self.gap_s = sleep, clock, deadline, gap_s
         self.n = 0
+        self.refused, self.last = set(), {}     # 2026-12-30: sites that answered 4xx; last request per mirror
+
+    def mirror_turn(self, host):
+        """The rest of MIRROR_GAP_S since the last request to this mirror."""
+        wait = MIRROR_GAP_S - (self.clock() - self.last.get(host, float("-inf")))
+        if wait > 0:
+            self.sleep(wait)
+        self.last[host] = self.clock()
 
     def before_request(self):
         if self.clock() >= self.deadline:
@@ -445,7 +454,7 @@ def fetch_branch_pages(branch_code, trade_date, get, pacer):
     for mode in ("B", "E"):
         url = fubon_url(branch_code, mode, trade_date)
         last = None
-        for _ in range(PAGE_ATTEMPTS):
+        for _ in range(PAGE_ATTEMPTS if FUBON_HOST not in pacer.refused else 0):
             pacer.before_request()
             try:
                 status, body = get(url, FUBON_HEADERS, FUBON_TIMEOUT_S)
@@ -454,6 +463,9 @@ def fetch_branch_pages(branch_code, trade_date, get, pacer):
                 continue
             if status != 200:
                 last = f"HTTP {status}"
+                if 400 <= status < 500:
+                    pacer.refused.add(FUBON_HOST)   # 12/30 HTTP 410: 64 requests in one audit, 14 branches never compared
+                    break
                 continue
             html = decode_fubon(body) if isinstance(body, bytes) else body   # v3.85.8 cp950
             try:
@@ -461,18 +473,22 @@ def fetch_branch_pages(branch_code, trade_date, get, pacer):
                 break
             except SourceError as e:
                 last = str(e)
-        for host in (MIRRORS if mode not in pages else ()):
+        turn = pacer.n % len(MIRRORS) if FUBON_HOST in pacer.refused else 0
+        for host in (MIRRORS[turn:] + MIRRORS[:turn] if mode not in pages else ()):
+            if host in pacer.refused:
+                continue
             pacer.before_request()
-            pacer.sleep(MIRROR_GAP_S)
+            pacer.mirror_turn(host)
             try:
-                status, body = get(url.replace("fubon-ebrokerdj.fbs.com.tw", host), FUBON_HEADERS, FUBON_TIMEOUT_S)
+                status, body = get(url.replace(FUBON_HOST, host), FUBON_HEADERS, FUBON_TIMEOUT_S)
                 if status != 200:
                     last = f"{host} HTTP {status}"
-                    if status in (403, 429):
-                        break               # refused: stop asking (project rule)
+                    if 400 <= status < 500:
+                        pacer.refused.add(host)     # refused: never asked again in this audit (project rule)
                     continue
                 html = decode_fubon(body) if isinstance(body, bytes) else body
                 pages[mode] = page_maps(parse_fubon_page(html, sent, trade_date))
+                break                       # 2026-12-30: the second mirror was asked for the same page again
             except SourceError as e:
                 last = f"{host}: {e}"
             except Exception as e:      # noqa: BLE001 - next mirror

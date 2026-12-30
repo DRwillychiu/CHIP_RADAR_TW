@@ -49,7 +49,7 @@ def main():
                 n += 1
                 r = requests.get(M.url(table, mkt, ym), headers=HEAD, timeout=60)
                 last = time.monotonic()
-                if r.status_code in (403, 429) or r.status_code >= 500:
+                if r.status_code >= 400:
                     print(f"[insider] stopped: HTTP {r.status_code} {ym} {mkt} {table}")
                     return 1
                 got = parse(M.decode(r.content)) if r.status_code == 200 else None

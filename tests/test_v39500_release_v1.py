@@ -28,8 +28,8 @@ check("版本歷史保留 V1.0, 新版在最上面, 維持近 10 筆", 'V1.0' in
 bf = (ROOT / 'scripts/backfill_futures_day.py').read_text(encoding='utf-8')
 gap = float(re.search(r'^GAP_S = ([0-9.]+)', bf, re.M).group(1))
 mx = int(re.search(r'^MAX_REQUESTS = (\d+)', bf, re.M).group(1))
-check("補資料工具守規矩: 間隔 >= 5 秒、最多 50 次內、遇 403/429/5xx 立刻停", gap >= 5 and mx <= 50
-      and 'r.status_code in (403, 429) or r.status_code >= 500' in bf, (gap, mx))
+check("補資料工具守規矩: 間隔 >= 5 秒、最多 50 次內、遇任何 4xx/5xx 立刻停", gap >= 5 and mx <= 50
+      and 'if r.status_code >= 400:' in bf, (gap, mx))
 check("補資料工具: 抓回來還是缺 (0 / 沒 P/C / 估算值) 就不寫", 'if not oi or pc is None or "備援" in str(src):' in bf)
 fut = json.loads((ROOT / 'data/stock_history.json').read_text(encoding='utf-8')).get('futures', {})
 x = fut.get('20260917')

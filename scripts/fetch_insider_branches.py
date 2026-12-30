@@ -100,7 +100,7 @@ def main():
                 print(f"[branches] stopped: {type(x2).__name__} twice at {e['code']} {e['ym']}", flush=True)
                 break
         last = time.monotonic()
-        if r.status_code in (403, 429) or r.status_code >= 500:
+        if r.status_code >= 400:
             print(f"[branches] stopped: HTTP {r.status_code} at {e['code']} {e['ym']}", flush=True)
             break
         t = decode_fubon(r.content)

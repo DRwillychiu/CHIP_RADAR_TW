@@ -99,6 +99,19 @@ def decide(state, trade_date, count, digest, branches, event, test, now, audit=N
     return new_state, {"send": send, "round": n, "line": line, "tag": tag}
 
 
+def with_gap(out, timing, trade_date):
+    """2026-12-30: 38 of 112 branches were missing, the workbook shows them as empty rows and the mail looked complete."""
+    runs = [r for r in (timing or {}).get("runs") or [] if r.get("trade_date") == trade_date]
+    crawl = (runs[-1].get("crawl") if runs else None) or {}
+    if "fail" not in crawl:
+        out["line"] += "　⚠️ 沒有抓取紀錄，不知道有沒有缺分點"
+    elif crawl["fail"]:
+        total = sum(int(crawl.get(k) or 0) for k in ("success", "fail", "empty"))
+        out["line"] = f"🚨 這份不完整：{total} 個分點缺 {crawl['fail']} 個，Excel 裡空白的分點不代表沒交易，先不要用　" + out["line"]
+        out["tag"] = f" · 🚨缺{crawl['fail']}個分點" + out["tag"]
+    return out
+
+
 def _load_day(xlsx):
     from openpyxl import load_workbook
     from src.audit.source_audit import newest_day_sheet, parse_day_sheet
@@ -146,6 +159,11 @@ def main(argv=None):
             state = {}
         new_state, out = decide(state, trade_date, count, digest, branches,
                                 args.event, args.test, datetime.now(TW), audit=args.audit_status)
+        try:
+            timing = json.loads((ROOT / "data" / "crawl_timing.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            timing = {}
+        out = with_gap(out, timing, trade_date)
         if not args.test:
             state_path.parent.mkdir(parents=True, exist_ok=True)
             state_path.write_text(json.dumps(new_state, ensure_ascii=False, indent=1) + "\n",

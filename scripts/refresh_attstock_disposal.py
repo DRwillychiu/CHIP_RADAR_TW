@@ -44,7 +44,7 @@ def fetch(url, retries=3):
     for i in range(retries):
         try:
             r = requests.get(url, timeout=30, headers=HEADERS)
-            if r.status_code in (403, 429):
+            if 400 <= r.status_code < 500:
                 raise PermissionError(f"{url} HTTP {r.status_code} — attstock 擋下請求 (UA 過濾或 IP 限流), 不重試")
             r.raise_for_status()
             data = r.json()

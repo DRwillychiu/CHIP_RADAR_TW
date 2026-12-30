@@ -39,7 +39,7 @@ def _polite_request(self, method, url, *a, **kw):
     finally:
         _state["last"] = time.monotonic()
     print(f"  [{_state['count']}] {method} {url.split('/')[-1][:40]} -> {r.status_code}")
-    if r.status_code in (403, 429) or r.status_code >= 500:
+    if r.status_code >= 400:
         raise SystemExit(f"stopped: HTTP {r.status_code} from TAIFEX - nothing written")
     return r
 

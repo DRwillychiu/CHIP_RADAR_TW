@@ -49,7 +49,7 @@ class Polite:
             r = requests.get(url, headers=HEAD, timeout=60)
         finally:
             self.last = time.monotonic()
-        if r.status_code in (403, 429) or r.status_code >= 500:
+        if r.status_code >= 400:
             raise Stop(f"HTTP {r.status_code} for {url}")
         try:
             return r.json()
