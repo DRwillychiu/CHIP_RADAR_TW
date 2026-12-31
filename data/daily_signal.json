@@ -1,11 +1,11 @@
 {
-  "date": "20261230",
-  "generated_at": "2026-12-30T16:01:04.692051",
+  "date": "20261231",
+  "generated_at": "2026-12-31T13:26:45.890132",
   "generator": "signal_engine v3.29 MVP (Phase A backtest based)",
-  "headline": "籌碼偏向偏多 (強度+0.22, 非預測訊號) · 3 檔個股關注",
+  "headline": "籌碼偏向偏多 (強度+0.48, 非預測訊號) · 3 檔個股關注",
   "market_direction": {
     "direction": "偏多",
-    "confidence_pct": 72.3,
+    "confidence_pct": 95,
     "confidence_is_measured_alpha": false,
     "alpha_verdict": {
       "verdict": "no_measurable_edge",
@@ -36,8 +36,14 @@
       ],
       "doc": "docs/TEMPERATURE_GAUGE_FINAL_VERDICT.md"
     },
-    "net_weight": 0.223,
+    "net_weight": 0.481,
     "contributing": [
+      {
+        "name": "外資現貨",
+        "level": "extreme-bull",
+        "weight": 0.202,
+        "sign": "bull"
+      },
       {
         "name": "分點漲停",
         "level": "extreme-bull",
@@ -49,59 +55,53 @@
         "level": "bull",
         "weight": 0.196,
         "sign": "bull"
-      },
-      {
-        "name": "法人共識",
-        "level": "extreme-bear",
-        "weight": -0.056,
-        "sign": "bear"
       }
     ],
     "ignored": [
-      "外資現貨"
+      "法人共識"
     ]
   },
   "top_focus_stocks": [
     {
       "rank": 1,
-      "code": "5490",
-      "name": "同亨",
-      "change_pct": 9.83,
+      "code": "7765",
+      "name": "中華資安",
+      "change_pct": 9.91,
       "tier": "consensus",
       "master_count": 0,
       "masters": [],
-      "total_buy_amt_K": 112485,
-      "total_buy_amt_yi": 1.12,
+      "total_buy_amt_K": 425259,
+      "total_buy_amt_yi": 4.25,
       "confidence_pct": 52,
-      "reason": "0 位 sniper 共識買 (), 漲幅 9.83%, 共淨買 1.12 億",
+      "reason": "0 位 sniper 共識買 (), 漲幅 9.91%, 共淨買 4.25 億",
       "action": "明早開盤關注強勢續攻,若沒開高可分批進場"
     },
     {
       "rank": 2,
-      "code": "3363",
-      "name": "上詮",
-      "change_pct": 9.84,
+      "code": "1536",
+      "name": "和大",
+      "change_pct": 9.97,
       "tier": "consensus",
       "master_count": 0,
       "masters": [],
-      "total_buy_amt_K": 275116,
-      "total_buy_amt_yi": 2.75,
+      "total_buy_amt_K": 209149,
+      "total_buy_amt_yi": 2.09,
       "confidence_pct": 52,
-      "reason": "0 位 sniper 共識買 (), 漲幅 9.84%, 共淨買 2.75 億",
+      "reason": "0 位 sniper 共識買 (), 漲幅 9.97%, 共淨買 2.09 億",
       "action": "明早開盤關注強勢續攻,若沒開高可分批進場"
     },
     {
       "rank": 3,
-      "code": "3147",
-      "name": "大綜",
-      "change_pct": 9.94,
+      "code": "2345",
+      "name": "智邦",
+      "change_pct": 9.97,
       "tier": "consensus",
       "master_count": 0,
       "masters": [],
-      "total_buy_amt_K": 77493,
-      "total_buy_amt_yi": 0.77,
+      "total_buy_amt_K": 5753364,
+      "total_buy_amt_yi": 57.53,
       "confidence_pct": 52,
-      "reason": "0 位 sniper 共識買 (), 漲幅 9.94%, 共淨買 0.77 億",
+      "reason": "0 位 sniper 共識買 (), 漲幅 9.97%, 共淨買 57.53 億",
       "action": "明早開盤關注強勢續攻,若沒開高可分批進場"
     }
   ],

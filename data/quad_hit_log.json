@@ -1,94 +1,6 @@
 {
   "trigger_days": [
     {
-      "date": "20261002",
-      "next_date": "20261005",
-      "q5_direction": "偏多",
-      "q5_confidence": 81.7,
-      "taifex_change": 2.55,
-      "vol_spike_masters": [
-        "Tradow"
-      ],
-      "quad_picks": [
-        {
-          "code": "2330",
-          "name": "台積電",
-          "matched_masters": [
-            "Tradow"
-          ],
-          "next_change_pct": 3.0,
-          "hit": true,
-          "leader_pct": 0.351,
-          "excess_return": 0.45,
-          "failure_reasons": []
-        },
-        {
-          "code": "6274",
-          "name": "台燿",
-          "matched_masters": [
-            "Tradow"
-          ],
-          "next_change_pct": 9.88,
-          "hit": true,
-          "leader_pct": 0.25,
-          "excess_return": 7.33,
-          "failure_reasons": []
-        },
-        {
-          "code": "2308",
-          "name": "台達電",
-          "matched_masters": [
-            "Tradow"
-          ],
-          "next_change_pct": 6.37,
-          "hit": true,
-          "leader_pct": 0.596,
-          "excess_return": 3.82,
-          "failure_reasons": []
-        },
-        {
-          "code": "6213",
-          "name": "聯茂",
-          "matched_masters": [
-            "Tradow"
-          ],
-          "next_change_pct": 9.96,
-          "hit": true,
-          "leader_pct": 0.437,
-          "excess_return": 7.41,
-          "failure_reasons": []
-        },
-        {
-          "code": "2345",
-          "name": "智邦",
-          "matched_masters": [
-            "Tradow"
-          ],
-          "next_change_pct": 5.6,
-          "hit": true,
-          "leader_pct": 0.511,
-          "excess_return": 3.05,
-          "failure_reasons": []
-        },
-        {
-          "code": "8996",
-          "name": "高力",
-          "matched_masters": [
-            "Tradow"
-          ],
-          "next_change_pct": 5.63,
-          "hit": true,
-          "leader_pct": 0.211,
-          "excess_return": 3.08,
-          "failure_reasons": []
-        }
-      ],
-      "n": 6,
-      "hits": 6,
-      "hit_rate": 1.0,
-      "mean_change": 6.74
-    },
-    {
       "date": "20261005",
       "next_date": "20261006",
       "q5_direction": "偏多",
@@ -649,16 +561,16 @@
     "mean_change": -0.92
   },
   "rolling_all": {
-    "trigger_days": 4,
-    "n": 44,
-    "hits": 30,
-    "hit_rate": 0.6818,
-    "mean_change": 2.83
+    "trigger_days": 3,
+    "n": 38,
+    "hits": 24,
+    "hit_rate": 0.6316,
+    "mean_change": 2.22
   },
   "vs_expected": {
     "expected_hit_rate": 0.789,
-    "actual_hit_rate": 0.6818,
-    "delta_pp": -10.7
+    "actual_hit_rate": 0.6316,
+    "delta_pp": -15.7
   },
-  "updated_at": "2026-12-30T16:07:43.067344"
+  "updated_at": "2026-12-31T13:30:14.860078"
 }
