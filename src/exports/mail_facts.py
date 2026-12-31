@@ -67,7 +67,8 @@ def next_day(trade_date):
 def avoid(data_dir, trade_date, attstock):
     """attstock: tonight's data/disposal_attstock.json (the caller drops an old one) or None.
     {day, ex: [row], disposal: [row], new: [row], single: [row], missing: [text], official: bool}; single = named by one of the two sources
-    only; official = the official disposal lists of tonight are there."""
+    only; official = an official disposal list of tonight is there. 2026-12-31: one of the two official lists (TWSE, TPEx) missing must not
+    turn the stocks into unsure ones that the other list and the second source both name."""
     day, off = next_day(trade_date), _read(Path(data_dir) / "avoid_official.json") or {}
     if str(off.get("fetched_at") or "")[:10].replace("-", "") < trade_date:
         off = {"errors": {"官方名單": "not of tonight"}}
@@ -75,9 +76,9 @@ def avoid(data_dir, trade_date, attstock):
     # latest start first, so that the earliest one stays: two periods of a stock can overlap, and only the first makes it a new disposal
     live = lambda rows: {r["code"]: r for r in sorted(rows or [], key=lambda r: r["start"], reverse=True) if r["start"] <= day <= r["end"]}
     a, b = live(off.get("disposal")), live((attstock or {}).get("periods"))
-    have_a, have_b = not any("處置" in k or k == "官方名單" for k in errors), bool((attstock or {}).get("periods"))
+    have_a, have_b = "官方名單" not in errors and sum("處置" in k for k in errors) < 2, bool((attstock or {}).get("periods"))
     both = {**b, **a}
-    single = [c for c in both if (c in a) != (c in b)] if have_a and have_b else [] if have_a else list(both)
+    single = [c for c in both if (c in a) != (c in b)] if have_b else []
     rows = lambda codes: [both[c] for c in sorted(codes)]
     ex = {r["code"]: r for r in off.get("ex") or [] if r["date"] == day}
     missing = [k for k in errors] + ([] if have_a or have_b else ["處置名單"])

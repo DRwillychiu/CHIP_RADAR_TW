@@ -148,10 +148,11 @@ def with_check(out, res, trade_date, audit=""):
     return out
 
 
-def with_repair(out, res, trade_date, session, audit="", failed=0, again=False):
+def with_repair(out, res, trade_date, session, audit="", failed=0, again=False, lists=((), ())):
     """2026-12-31 owner: a fault is repaired at once, not in the next round 80 minutes later, and a wrong Excel is never mailed as if it were right.
     out['again']: the workflow starts a new round immediately. out['hold']: this mail waits for that round (only while a new round is really
-    started, and only once: the second round always mails, with its marks)."""
+    started, and only once: the second round always mails, with its marks).
+    lists: (official avoid lists missing, those that never answered) of src/fetchers/avoid_official.gaps; a refused list is not asked again."""
     old = bool(session) and trade_date < session
     res = res or {}
     checked = res.get("trade_date") == trade_date and res.get("status") in ("ok", "wrong")
@@ -160,7 +161,9 @@ def with_repair(out, res, trade_date, session, audit="", failed=0, again=False):
         md = lambda d: f"{int(d[4:6])}/{int(d[6:])}"
         out["line"] = f"🚨 今天 {md(session)} 的資料沒抓到，附檔還是 {md(trade_date)} 的舊資料，不要用　" + out["line"]
         out["tag"] = f" · 🚨{md(session)}沒抓到" + out["tag"]
-    out["again"] = not again and (old or wrong or failed > 0)
+    if lists[0]:
+        out["tag"] += " · ⚠️避開清單不完整"
+    out["again"] = not again and (old or wrong or failed > 0 or bool(lists[1]))
     out["hold"] = out["again"] and (old or wrong)
     return out
 
@@ -237,7 +240,8 @@ def main(argv=None):
         if real and not args.test:
             runs = [r for r in timing.get("runs") or [] if r.get("trade_date") == trade_date]
             failed = int(((runs[-1].get("crawl") if runs else None) or {}).get("fail") or 0)
-            out = with_repair(out, res, trade_date, session_day(datetime.now(TW)), args.audit_status, failed, args.again == "true")
+            from src.fetchers.avoid_official import gaps
+            out = with_repair(out, res, trade_date, session_day(datetime.now(TW)), args.audit_status, failed, args.again == "true", gaps(ROOT / "data"))
             if out["hold"]:                              # should the repair round never run, the next round of any kind must mail
                 new_state["rounds"][-1].update(mailed=False, held=True)
         if not args.test:

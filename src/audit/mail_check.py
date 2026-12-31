@@ -213,9 +213,10 @@ def expected_lines(data, day, cells, history):
     ex = sorted({x["code"] for x in off.get("ex") or [] if x["date"] == nxt})
     if ex:
         must.append(f"除權息 {len(ex)} 檔 ({' / '.join(ex)})")
-    a_ok, b_ok = not any("處置" in k or k == "官方名單" for k in err), bool(att.get("periods"))
-    sure = sorted(set(a) & set(b)) if a_ok and b_ok else sorted(a) if a_ok else []
-    one = sorted(set(a) ^ set(b)) if a_ok and b_ok else [] if a_ok else sorted(set(a) | set(b))
+    a_ok, b_ok = bool(off) and not {"上市處置", "上櫃處置"} <= set(err), bool(att.get("periods"))
+    named = Counter([*a, *b])
+    sure = sorted(c for c in named if named[c] == 2 or not b_ok)
+    one = sorted(c for c in named if named[c] == 1 and b_ok)
     allx = {**b, **a}
     if sure:
         must.append(f"處置中 {len(sure)} 檔 ({' / '.join(sure)})")

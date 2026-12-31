@@ -112,6 +112,11 @@ print(f"  biggest buyers known from the crawl: {remember_top_buyers(target_date,
 from scripts.source_audit import wait_early
 from src.exports import excel_report as _xr
 _xr.BEFORE_ASKING.append(wait_early)       # a buyer the crawl did not get is asked for only after the background comparison is through
+try:                                       # 2026-12-31: an official list that did not answer is asked for once more, the mail text is written next
+    from src.fetchers.avoid_official import complete
+    complete(ROOT / 'data')
+except Exception as _e:
+    print(f"  ! official avoid lists not completed ({type(_e).__name__}: {_e})")
 _update_monthly_workbook(mp, data['branches'], target_date, transfer_fetch=False)
 shutil.copy2(str(mp), str(lp))
 print(f"  Regen OK: {mp.name} + latest.xlsx")

@@ -73,6 +73,51 @@ rows["上市處置"][0]["DispositionPeriod"] = "看不懂"
 check("看不懂的日期不會默默少一檔", "上市處置" in O.collect(site(), lambda s: None)["errors"])
 rows.update(bad)
 
+
+def flaky(name, times, err=O.requests.ReadTimeout):
+    """The site, but `name` does not answer the first `times` requests; .asked = every request in order."""
+    ok, left = site(), [times]
+
+    def get(url):
+        n = {u: x for x, u in O.SOURCES}[url]
+        get.asked.append(n)
+        if n == name and left[0] > 0:
+            left[0] -= 1
+            raise err("no answer")
+        return ok(url)
+    get.asked = []
+    return get
+
+
+g = flaky("上櫃處置", 1)
+got = O.collect(g, lambda s: None)
+check("12/31 21:28 重現：櫃買處置逾時一次，再問一次就有，其他三份不重抓", not got["errors"] and not got["unanswered"] and sorted(r["code"] for r in got["disposal"]) == ["5353", "5388"]
+      and g.asked.count("上櫃處置") == 2 and len(g.asked) == 5, (g.asked, got["errors"]))
+g = flaky("上櫃處置", 99)
+got = O.collect(g, lambda s: None)
+check("一直不回：問三次就停，寫進 errors，記成「沒回」", g.asked.count("上櫃處置") == 3 and list(got["errors"]) == ["上櫃處置"] and got["unanswered"] == ["上櫃處置"], g.asked)
+g2 = site({"上櫃處置"})
+seen = []
+ref = O.collect(lambda u: (seen.append(u), g2(u))[1], lambda s: None)
+check("被拒絕（410）只問一次，不重試", len(seen) == 4 and list(ref["errors"]) == ["上櫃處置"] and not ref["unanswered"], len(seen))
+with mock.patch.object(O, "STOP_AFTER_S", -1):
+    g = flaky("上市處置", 99)
+    O.collect(g, lambda s: None)
+check("超過時間上限就不再試，不拖住整輪", g.asked.count("上市處置") == 1, g.asked)
+box = Path(tempfile.mkdtemp())
+O.refresh(box, get=flaky("上櫃處置", 99), sleep=lambda s: None)
+g = flaky("上櫃處置", 0)
+O.complete(box, get=g, sleep=lambda s: None)
+late = json.loads((box / O.FILE).read_text(encoding="utf-8"))
+check("寫信前補問：只問缺的那一份，補進同一個檔", g.asked == ["上櫃處置"] and not late["errors"] and sorted(r["code"] for r in late["disposal"]) == ["5353", "5388"] and len(late["ex"]) == 2, g.asked)
+g = flaky("上櫃處置", 0)
+O.complete(box, get=g, sleep=lambda s: None)
+check("沒有缺就一次都不問", g.asked == [])
+O.refresh(box, get=flaky("上櫃處置", 99), sleep=lambda s: None)
+at = O.dt.datetime.fromisoformat(json.loads((box / O.FILE).read_text(encoding="utf-8"))["fetched_at"])
+check("第三輪跨過午夜還認得是這一輪的檔；昨晚的檔不算", O.gaps(box, at + O.dt.timedelta(minutes=40)) == (["上櫃處置"], ["上櫃處置"]) and O.gaps(box, at + O.dt.timedelta(hours=20)) == ([], [])
+      and O.gaps(box / "none") == ([], []))
+
 print("B. 產生端 × 核對端")
 tmp = Path(tempfile.mkdtemp())
 data = tmp / "data"
@@ -181,7 +226,11 @@ put("avoid_official.json", good_off)
 put("disposal_attstock.json", ATT["第二來源多一檔"])
 build()
 check("只有一個來源列的處置股標待確認", "待確認 1 檔 (9103)：只有一個來源列為處置" in text() and "處置中 2 檔 (5353 / 5388)" in text())
+put("avoid_official.json", OFF["官方缺上櫃處置"])
 put("disposal_attstock.json", good_att)
+build()
+check("缺一份官方清單：兩邊都列的照樣是確定，只有缺的那個市場待確認", "處置中 1 檔 (5388)" in text() and "待確認 1 檔 (5353)：只有一個來源列為處置" in text() and "沒抓到：上櫃處置" in text(), text()[-400:])
+put("avoid_official.json", good_off)
 build()
 
 print("C. 故意弄錯，一定要抓到")
@@ -262,6 +311,10 @@ o = night(ok, day="20261229")
 check("只有昨天的資料：先不寄、立刻重跑、主旨寫 12/30沒抓到", o["again"] and o["hold"] and "12/30沒抓到" in o["tag"] and "舊資料" in o["line"], o)
 o = night({})
 check("核對沒跑完：不知道對不對，先不寄、重跑", o["again"] and o["hold"] and "沒核對" in o["tag"])
+o = R.with_repair({"line": "x", "tag": ""}, ok, DAY, DAY, "ok", 0, False, (["上櫃處置"], ["上櫃處置"]))
+check("避開清單補問後還是缺：照寄、主旨標明、立刻重跑", o["again"] and not o["hold"] and "避開清單不完整" in o["tag"], o)
+o = R.with_repair({"line": "x", "tag": ""}, ok, DAY, DAY, "ok", 0, False, (["上櫃處置"], []))
+check("避開清單是被拒絕的：標明，但不重跑（再問也一樣）", not o["again"] and "避開清單不完整" in o["tag"], o)
 o = night(wrong, again=True)
 check("重跑那一輪一定寄，也不會再叫一輪", not o["again"] and not o["hold"] and "🚨" in o["tag"])
 led = tmp / "led.json"
