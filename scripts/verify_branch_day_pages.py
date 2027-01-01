@@ -21,6 +21,7 @@ sys.path.insert(0, str(ROOT))
 import requests  # noqa: E402
 
 from src.core.fubon_codec import decode_fubon  # noqa: E402
+from src.core.dj_sites import answer_code  # noqa: E402
 from src.core.fubon_pacing import FUBON_MIN_GAP_S, note_request  # noqa: E402
 from src.exports.transfer_watch import read_day  # noqa: E402
 from src.fetchers import stock_branch_ranking as S  # noqa: E402
@@ -66,8 +67,8 @@ def main():
                 print(f"[day-check] stopped: {type(x).__name__} at {code} {day}", flush=True)
                 break
             last = time.monotonic()
-            if r.status_code >= 400:
-                print(f"[day-check] stopped: HTTP {r.status_code} at {code} {day}", flush=True)
+            if answer_code(r) >= 400:
+                print(f"[day-check] stopped: HTTP {answer_code(r)} at {code} {day}", flush=True)
                 break
             t = decode_fubon(r.content)
             if f"{int(day[:4])}/{int(day[4:6])}/{int(day[6:])}" not in t:

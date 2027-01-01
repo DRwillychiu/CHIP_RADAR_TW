@@ -26,7 +26,7 @@ def check(label, ok, detail=""):
 
 
 print("A. 沒有任何抓取程式只認 403 / 429")
-NARROW = re.compile(r"status(?:_code)?\s*(?:in|==)\s*\(?\s*(?:403|429)\b")
+NARROW = re.compile(r"(?:status(?:_code)?|answer_code\(\w+\))\s*(?:in|==)\s*\(?\s*(?:403|429)\b")
 # answers of our own Telegram bot (429 carries retry_after), the backoff of the official open-data client, the one-off live check
 ALLOWED = {"scripts/tg_inbox.py", "scripts/tg_send.py", "src/fetchers/safe_fetch.py", "scripts/system_check.py"}
 narrow = []
@@ -39,7 +39,7 @@ for base in ("scripts", "src"):
             if NARROW.search(line) and not line.lstrip().startswith("for "):       # a self-test looping over codes
                 narrow.append(f"{rel}:{i}")
 check("每一支都是 4xx、5xx 就停", not narrow, ", ".join(narrow[:6]))
-check("這個檢查抓得到舊寫法", NARROW.search("if r.status_code in (403, 429) or r.status_code >= 500:") is not None)
+check("這個檢查抓得到舊寫法", NARROW.search("if r.status_code in (403, 429) or r.status_code >= 500:") is not None and NARROW.search("if answer_code(r) in (403, 429):") is not None)
 
 print("B. 來源比對：被拒絕的站只問一次，其他站輪流")
 

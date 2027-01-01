@@ -27,6 +27,7 @@ sys.path.insert(0, str(ROOT))
 import requests  # noqa: E402
 
 from src.core.fubon_codec import decode_fubon  # noqa: E402
+from src.core.dj_sites import answer_code  # noqa: E402
 from src.core.fubon_pacing import FUBON_MIN_GAP_S, note_request  # noqa: E402  (every Fubon request is measured)
 from src.fetchers import stock_branch_ranking as S  # noqa: E402
 
@@ -100,8 +101,8 @@ def main():
                 print(f"[branches] stopped: {type(x2).__name__} twice at {e['code']} {e['ym']}", flush=True)
                 break
         last = time.monotonic()
-        if r.status_code >= 400:
-            print(f"[branches] stopped: HTTP {r.status_code} at {e['code']} {e['ym']}", flush=True)
+        if answer_code(r) >= 400:
+            print(f"[branches] stopped: HTTP {answer_code(r)} at {e['code']} {e['ym']}", flush=True)
             break
         t = decode_fubon(r.content)
         if f"{y}/{m}/1" not in t:            # the range was not applied: never store a wrong period

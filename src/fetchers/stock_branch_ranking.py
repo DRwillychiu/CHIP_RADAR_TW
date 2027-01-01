@@ -37,6 +37,7 @@ import requests
 
 from src.core.fubon_pacing import FUBON_MIN_GAP_S, note_request
 from src.core.fubon_codec import decode_fubon
+from src.core.dj_sites import answer_code  # noqa: E402
 
 FUBON_STOCK_URL = "https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a={code}"
 FUBON_HOME = "https://fubon-ebrokerdj.fbs.com.tw/"
@@ -72,7 +73,7 @@ def _get_session(host: str) -> requests.Session:
             try:
                 note_request()
                 r = s.get(FUBON_HOME, timeout=10)   # 拿 cookie
-                if 400 <= r.status_code < 500:
+                if 400 <= answer_code(r) < 500:
                     _crawl().REFUSED.add(host)
             except Exception:
                 pass
@@ -219,16 +220,16 @@ def fetch_stock_branch_ranking(stock_code: str, timeout: int = 15,
                 r = s.get(f"https://{host}/z/zc/zco/zco.djhtm?a={stock_code}", timeout=timeout)
             except Exception:
                 r = None
-            if r is not None and r.status_code == 200:
+            if r is not None and answer_code(r) == 200:
                 _LOST[host] = 0
                 # v3.85.8: cp950 always; apparent_encoding guessed per page
                 parsed = parse_fubon_stock_page(decode_fubon(r.content), stock_code)
                 if parsed:
                     parsed["host"] = host
                 return parsed                       # 200 但 parse 不出 → 可能個股冷門無資料, 不重試
-            if r is not None and 400 <= r.status_code < 500:
+            if r is not None and 400 <= answer_code(r) < 500:
                 crawl.REFUSED.add(host)
-                print(f"\n::warning::{host} answered HTTP {r.status_code}: dropped for this run")
+                print(f"\n::warning::{host} answered HTTP {answer_code(r)}: dropped for this run")
             elif attempt < max_retries - 1:
                 time.sleep(3)
         else:

@@ -77,6 +77,7 @@ TPEX_HEADERS = {"User-Agent": _UA, "Accept": "application/json, text/plain, */*"
 # transfer_watch use this pacer too)
 from src.core.fubon_pacing import FUBON_MIN_GAP_S, note_request  # noqa: E402
 from src.core.fubon_codec import decode_fubon  # noqa: E402
+from src.core.dj_sites import answer_code  # noqa: E402
 FUBON_GAP_S = FUBON_MIN_GAP_S   # pause between two Fubon requests
 FUBON_TIMEOUT_S = 20       # per request (crawler uses 20 too)
 CLOSE_TIMEOUT_S = 20
@@ -384,7 +385,7 @@ def http_get(url, headers, timeout):
     if _session is None:
         _session = requests.Session()
     r = _session.get(url, headers=headers, timeout=timeout)
-    return r.status_code, r.content
+    return answer_code(r), r.content
 
 
 def _get_json(get, url, headers, attempts=2, timeout=CLOSE_TIMEOUT_S):

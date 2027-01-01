@@ -17,6 +17,7 @@ import requests
 
 from src.core.fubon_pacing import FUBON_MIN_GAP_S, FUBON_MAX_GAP_S, note_request
 from src.core.fubon_codec import decode_fubon
+from src.core.dj_sites import answer_code  # noqa: E402
 
 # ========== 爬蟲參數 ==========
 
@@ -211,6 +212,12 @@ def _fetch_branch_mode(sent, branch_code, mode, max_retries, top_n):
             FETCH_STATS["retries"] += 1
             slow_down()
         host = current_host()
+        while host in REFUSED and not _pinned() and HOST_STATE["i"] < len(HOSTS) - 1:
+            HOST_STATE["i"] += 1
+            host = current_host()
+        if host in REFUSED:             # 2027-01-01: with every site refusing, the last one was asked three times for each branch
+            last_err = last_err or f"{host} refused earlier in this run"
+            break
         url = URL_TPL.format(code=sent, mode=mode).replace(HOSTS[0], host)
         try:
             s = requests.Session()
@@ -231,19 +238,19 @@ def _fetch_branch_mode(sent, branch_code, mode, max_retries, top_n):
             finally:
                 FETCH_STATS["net_s"] += time.monotonic() - t_req
             # 2026-12-30: Fubon answered 410 (gone), not 403 / 429: asked again three times a page and never left. Every 4xx is a refusal
-            if 400 <= r.status_code < 500:
+            if 400 <= answer_code(r) < 500:
                 REFUSED.add(host)           # polite-fetch rule: a refusal is never retried
-                print(f"\n::warning::{host} answered HTTP {r.status_code}: dropped for this run")
-                last_err = f"HTTP {r.status_code} from {host}"
+                print(f"\n::warning::{host} answered HTTP {answer_code(r)}: dropped for this run")
+                last_err = f"HTTP {answer_code(r)} from {host}"
                 if _pinned():
                     break
                 note_host_result(False)
                 note_host_result(False)     # two strikes at once: move on now
                 attempt += 1
                 continue
-            if r.status_code != 200:
-                last_err = f"HTTP {r.status_code}"
-                if r.status_code >= 500 and note_host_result(False):
+            if answer_code(r) != 200:
+                last_err = f"HTTP {answer_code(r)}"
+                if answer_code(r) >= 500 and note_host_result(False):
                     budget = max(budget + 1, attempt + 1 + FAILOVER_AFTER)             # a host switch earns this page one more try
                 pause(3 + attempt * 3)
                 attempt += 1

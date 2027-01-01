@@ -33,6 +33,7 @@ from scripts.backfill_prices import months  # noqa: E402
 from scripts.run_insider_radar import prices  # noqa: E402
 from src.analyzers.insider_radar import COST_PCT  # noqa: E402
 from src.core.fubon_codec import decode_fubon  # noqa: E402
+from src.core.dj_sites import answer_code  # noqa: E402
 from src.core.fubon_pacing import FUBON_MIN_GAP_S, note_request  # noqa: E402
 from src.fetchers import stock_branch_ranking as S  # noqa: E402
 
@@ -98,8 +99,8 @@ def fetch_pages(code, max_requests):
                 print(f"[profile] stopped: {type(x2).__name__} twice at {ym}", flush=True)
                 break
         last = time.monotonic()
-        if r.status_code >= 400:
-            print(f"[profile] stopped: HTTP {r.status_code} at {ym}", flush=True)
+        if answer_code(r) >= 400:
+            print(f"[profile] stopped: HTTP {answer_code(r)} at {ym}", flush=True)
             break
         t = decode_fubon(r.content)
         if f"{y}/{m}/1" not in t:

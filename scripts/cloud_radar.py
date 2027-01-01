@@ -15,6 +15,7 @@ import requests
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from src.pipelines.crawler_output import encrypt_data,decrypt_data
+from src.core.dj_sites import answer_code
 from src.core.fubon_codec import decode_fubon
 from src.core.fubon_pacing import note_request  # project rule: every Fubon caller goes through fubon_pacing
 from src.core.trading_calendar import is_scheduled_open
@@ -113,9 +114,10 @@ class Client:
         self.last[hkey]=time.monotonic()
         CACHE.mkdir(exist_ok=True,parents=True)
         (CACHE/f'{time.time_ns()}.raw').write_bytes(r.content)
-        if r.status_code!=200:
+        code=answer_code(r)   # 403 for a firewall's refusal page sent with status 200; it counted as one bad row and the site was asked on
+        if code!=200:
             self.blocked.add(h)
-            raise Halt('HTTP '+str(r.status_code))
+            raise Halt('HTTP '+str(code))
         return r.content
 
 def expand(queue,month,stocks,floor):
