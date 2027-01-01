@@ -300,7 +300,7 @@ def declarations(client,day,persist=True):
         t=raw.decode('utf8')
         check(F.page_ok(raw,True),'invalid transfer response')
         rs=M.parse_t56sb21(t)
-        check(rs or '\u67e5\u7121' in t or '\u7533\u5831\u65e5\u671f' in t,'no table')
+        check(rs or '\u67e5\u7121' in t or '\u7533\u5831\u65e5\u671f' in t or F.NO_TRANSFER in t,'no table')
         check(all(x['declared_on'][:6]==ym for x in rs),'wrong declaration month')
         markets[m]=rs
     check(complete(markets),'missing market')

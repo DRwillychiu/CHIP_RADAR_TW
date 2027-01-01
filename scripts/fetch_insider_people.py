@@ -129,10 +129,13 @@ def raw_path(raw, ym, code):
     return raw / f"{code}_{ym}.html"
 
 
+NO_TRANSFER = "無持股轉讓之情形"   # the transfer table of a month nobody has declared in yet (MOPS, 2027-01-02 00:28 for 202701)
+
+
 def page_ok(raw: bytes, t56=False) -> bool:
     t = raw.decode("utf-8", errors="replace")
     if t56:
-        return "申報日期" in t or "查無" in t
+        return "申報日期" in t or "查無" in t or NO_TRANSFER in t
     # an answer, not an error: the table, no data, or the company left (4130 202602: 不繼續公開發行);
     # an EMPTY company picker is MOPS's "nothing to show" for some foreign listings (674191 2026-03)
     if "請點選欲查詢之公司" in t and "<form" not in t.lower():
