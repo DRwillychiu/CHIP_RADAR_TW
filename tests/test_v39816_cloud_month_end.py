@@ -44,7 +44,7 @@ class MonthEnd(unittest.TestCase):
         self.assertEqual(asked, ["3333"])
         self.assertTrue(C.covered({"1111": 1, "2222": 0, "3333": 0}, db["monthly"]["people"]))
         self.assertEqual(db["monthly"]["ym"], "202611")
-        self.assertEqual(later, [("202612", "202611", 3)])
+        self.assertEqual(later, [("202612", "202611", 2)])      # the new month is asked first
 
     def test_a_stop_on_the_old_month_keeps_what_came_and_does_not_hold_up_the_new_one(self):
         db, later = {"monthly": dict(NOVEMBER)}, []
@@ -53,6 +53,37 @@ class MonthEnd(unittest.TestCase):
         self.assertEqual(later, ["202612"])
         self.assertIn("3333", db["monthly"]["people"])
         self.assertTrue(C.covered(db["monthly"]["queue"], db["monthly"]["people"]))  # the saved month stays whole
+
+    def test_a_bad_page_of_the_old_month_does_not_stop_the_new_month(self):
+        """new_month() for real (review 2027-01-01): an error stops the site for the run, as Client.ask does."""
+        table = {m + t: (["20270118"], []) if t == "IRB140" else ("20270118", {c: {"issued": 1}}) for m, c in (("sii", "1111"), ("otc", "2222"))
+                 for t in ("IRB110", "IRB140")}
+        db = {"monthly": dict(NOVEMBER), "pending": {"ym": "202612", "tables": table, "people": {}}}
+        stopped, asked = [], []
+
+        def request(client, form):
+            if stopped:
+                raise C.Halt("host stopped")
+            asked.append((form["co_id"], form["month"]))
+            if (form["co_id"], form["month"]) == ("3333", "11"):
+                stopped.append(1)
+                raise C.Halt("HTTP 503")
+            return form["co_id"].encode()
+        wanted = {"202611": {"1111": 1, "2222": 0, "3333": 0}, "202612": {"1111": 1, "2222": 1}}
+
+        with mock.patch.multiple(C, load=lambda n: db.get(n, {}), save=lambda n, o: db.__setitem__(n, dict(o)), expected=lambda q, m: wanted[m["ym"]],
+                                 person_request=request, identity=lambda *a: True), \
+             mock.patch.object(C.F, "picker_form", return_value=None), mock.patch.object(C.M, "parse_query6_1", return_value=ROW), \
+             mock.patch.object(C.F, "build_queue", return_value=[(1, "202612", "1111"), (1, "202612", "2222")]):
+            C.filings(Client(), dt.date(2027, 1, 20))
+        self.assertEqual(db["monthly"]["ym"], "202612")
+        self.assertEqual(asked, [("1111", "12"), ("2222", "12")])
+
+    def test_a_full_batch_whose_missing_companies_were_all_tried_is_an_error(self):
+        db, client = {"monthly": dict(NOVEMBER, attempts={"3333": 2})}, Client()
+        client.n = 540
+        with self.assertRaises(C.Halt):
+            self.go(db, {"1111": 1, "2222": 0, "3333": 0}, lambda: C.top_up(client))
 
     def test_a_bad_company_goes_to_the_end_of_the_next_run(self):
         db, wanted = {"monthly": dict(NOVEMBER)}, {"1111": 1, "2222": 0, "3333": 0, "4444": 0}

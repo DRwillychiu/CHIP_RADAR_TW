@@ -27,6 +27,7 @@ OUT=DATA/'cloud'
 CACHE=Path(os.environ.get('RUNNER_TEMP',tempfile.gettempdir()))/'radar_raw'
 TW=dt.timezone(dt.timedelta(hours=8))
 WRITTEN=set()
+STARTED=time.monotonic()  # both months share the 150 minutes of one run (the job ends at 175)
 ALLOWED={'monthly','declarations','branches','audit','pending','partial','history','input'}
 READER='20261225'  # the person-page reader the saved rows came from; a new one = see twice()
 class Halt(Exception): pass
@@ -164,7 +165,7 @@ def top_up(client):
         return
     attempts=dict(old.get('attempts') or {})
     limit=540 if os.getenv('GITHUB_EVENT_NAME')=='push' else 180
-    until=time.monotonic()+150*60
+    until=STARTED+150*60
     got,cut={},False
     try:
         for c in sorted(missing,key=lambda x:attempts.get(x,0)):
@@ -180,14 +181,14 @@ def top_up(client):
         if got or attempts!=(old.get('attempts') or {}):
             save('monthly',dict(old,queue=queue if done else old['queue'],people={**old['people'],**got},attempts={} if done else attempts,
                                 verified=now().isoformat(),reader=READER if done else old.get('reader')))
-    check(done or cut,'monthly incomplete')
+    check(done or (cut and any(c not in attempts for c in missing)),'monthly incomplete')
 
 def collect_people(client,state,month,queue):
     ym=month['ym']
     people=state['people']
     attempts=state.setdefault('attempts',{})
     limit=540 if os.getenv('GITHUB_EVENT_NAME')=='push' else 180
-    until=time.monotonic()+150*60
+    until=STARTED+150*60
     for c in sorted(queue,key=lambda x:attempts.get(x,0)):
         if people.get(c): continue
         if client.n>=limit or time.monotonic()>=until: break
@@ -209,13 +210,14 @@ def collect_people(client,state,month,queue):
 
 def filings(client,today):
     ym=previous(today)
-    late=None
-    try:
-        top_up(client)
-    except Exception as exc:  # the month before must not hold up the new one; it is reported at the end
-        late=exc
     old=load('monthly')
-    if old.get('ym')!=ym: new_month(client,today,ym,old)
+    late=None
+    # the new month first: an error stops the site for the whole run, so a bad page of the month before would hold up the new one
+    for step in ([lambda: new_month(client,today,ym,old)] if old.get('ym')!=ym else [])+[lambda: top_up(client)]:
+        try:
+            step()
+        except Exception as exc:  # both are tried, the first error is reported at the end
+            late=late or exc
     if late: raise late
 
 def new_month(client,today,ym,old):
