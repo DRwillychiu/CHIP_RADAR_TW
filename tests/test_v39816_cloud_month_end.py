@@ -3,6 +3,7 @@ and the evening check asks for the companies that joined at the same close befor
     python tests/test_v39816_cloud_month_end.py"""
 import datetime as dt
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -78,6 +79,17 @@ class MonthEnd(unittest.TestCase):
             C.filings(Client(), dt.date(2027, 1, 20))
         self.assertEqual(db["monthly"]["ym"], "202612")
         self.assertEqual(asked, [("1111", "12"), ("2222", "12")])
+
+    def test_a_refusal_on_the_tables_ends_the_run(self):
+        """the real Client and the real new_month(): the tables and the company pages are one site, one refusal = no more requests."""
+        db, answer = {"monthly": dict(NOVEMBER)}, mock.Mock(status_code=403, content=b"x")
+        with tempfile.TemporaryDirectory() as tmp, \
+             mock.patch.multiple(C, load=lambda n: db.get(n, {}), save=lambda n, o: db.__setitem__(n, dict(o)), CACHE=Path(tmp),
+                                 expected=lambda q, m: {"1111": 1, "2222": 0, "3333": 0}), \
+             mock.patch.object(C.time, "sleep"), mock.patch.object(C.requests, "request", return_value=answer) as sent, \
+             self.assertRaisesRegex(C.Halt, "HTTP 403"):
+            C.filings(C.Client(), dt.date(2027, 1, 20))
+        self.assertEqual(sent.call_count, 1)
 
     def test_a_full_batch_whose_missing_companies_were_all_tried_is_an_error(self):
         db, client = {"monthly": dict(NOVEMBER, attempts={"3333": 2})}, Client()

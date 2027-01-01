@@ -218,6 +218,7 @@ def filings(client,today):
             step()
         except Exception as exc:  # both are tried, the first error is reported at the end
             late=late or exc
+        if getattr(client,'blocked',None): break  # the tables and the company pages are one site: refused once = no more requests
     if late: raise late
 
 def new_month(client,today,ym,old):
