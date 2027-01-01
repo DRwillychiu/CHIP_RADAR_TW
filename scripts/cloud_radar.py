@@ -140,6 +140,48 @@ def person_request(client,form):
             time.sleep(45*(attempt+1))
             client.blocked.discard(urllib.parse.urlsplit(M.Q61_URL).hostname)
 
+def person_rows(client,c,ym):
+    raw=person_request(client,M.q61_form(c,ym))
+    picker=F.picker_form(raw,c)
+    if picker: raw=person_request(client,picker)
+    t=raw.decode('utf8')
+    if '\u67e5\u7121' in t: return []
+    check(identity(t,c,ym),'identity mismatch')
+    return M.parse_query6_1(t,c,ym)
+
+def top_up(client):
+    """2027-01-01: the list grows with every close (market value), the saved month did not grow after the calendar month changed,
+    so a company that came in on the last trading day stayed missing until the next month was complete. Asks only the missing ones;
+    every answer goes into the saved month, whose own list stays covered when a run stops half way."""
+    old=load('monthly')
+    if not old: return
+    ym=old['ym']
+    queue=expected(old['queue'],old['month'])
+    people=usable(old)
+    missing=[c for c in queue if not people.get(c)]
+    if not missing:
+        print('monthly verified',ym,len(queue))
+        return
+    attempts=dict(old.get('attempts') or {})
+    limit=540 if os.getenv('GITHUB_EVENT_NAME')=='push' else 180
+    until=time.monotonic()+150*60
+    got,cut={},False
+    try:
+        for c in sorted(missing,key=lambda x:attempts.get(x,0)):
+            if client.n>=limit or time.monotonic()>=until:
+                cut=True
+                break
+            attempts[c]=attempts.get(c,0)+1  # before the request: a company whose page is bad goes to the end of the next run
+            rs=person_rows(client,c,ym)
+            if rs: got[c]=rs
+    finally:
+        done=len(got)==len(missing)
+        print('monthly top-up',ym,len(got),len(missing))
+        if got or attempts!=(old.get('attempts') or {}):
+            save('monthly',dict(old,queue=queue if done else old['queue'],people={**old['people'],**got},attempts={} if done else attempts,
+                                verified=now().isoformat(),reader=READER if done else old.get('reader')))
+    check(done or cut,'monthly incomplete')
+
 def collect_people(client,state,month,queue):
     ym=month['ym']
     people=state['people']
@@ -150,13 +192,7 @@ def collect_people(client,state,month,queue):
         if people.get(c): continue
         if client.n>=limit or time.monotonic()>=until: break
         attempts[c]=attempts.get(c,0)+1
-        raw=person_request(client,M.q61_form(c,ym))
-        picker=F.picker_form(raw,c)
-        if picker: raw=person_request(client,picker)
-        t=raw.decode('utf8')
-        if '\u67e5\u7121' in t: continue
-        check(identity(t,c,ym),'identity mismatch')
-        rs=M.parse_query6_1(t,c,ym)
+        rs=person_rows(client,c,ym)
         if rs:
             people[c]=rs
             if len(people)%50==0:
@@ -173,23 +209,20 @@ def collect_people(client,state,month,queue):
 
 def filings(client,today):
     ym=previous(today)
+    late=None
+    try:
+        top_up(client)
+    except Exception as exc:  # the month before must not hold up the new one; it is reported at the end
+        late=exc
     old=load('monthly')
+    if old.get('ym')!=ym: new_month(client,today,ym,old)
+    if late: raise late
+
+def new_month(client,today,ym,old):
     state=load('pending')
     if state.get('ym')!=ym:
         state={'ym':ym,'tables':{},'people':{}}
     tables=state['tables']
-    if old.get('ym')==ym:
-        queue=expected(old['queue'],old['month'])
-        people=usable(old)
-        if covered(queue,people):
-            print('monthly verified',ym,len(queue))
-            return
-        state['people'].update(people)
-        try:
-            collect_people(client,state,old['month'],queue)
-        finally:
-            save('pending',state)
-        return
     try:
         for mkt in ('sii','otc'):
             for table,parser in [('IRB110',M.parse_irb110),('IRB140',M.parse_irb140)]:
@@ -449,7 +482,12 @@ def main():
         if load('declarations').get('day')!=day: declarations(client,day)
         branches(client,d)
         audit(day,False)
-    elif task=='audit': audit(day,True)
+    elif task=='audit':
+        try:
+            top_up(client)  # a company whose value passed the line at this close is on the list tonight
+        except Exception as e:
+            print('top-up stopped',str(e) if isinstance(e,Halt) else type(e).__name__)
+        audit(day,True)
     else: raise Halt('unknown task')
 
 if __name__=='__main__':

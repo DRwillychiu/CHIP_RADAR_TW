@@ -30,7 +30,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: cloud-radar-${{ ((github.event_name == 'push' && !contains(github.event.head_commit.message, '[collect-filings]')) || github.event_name == 'workflow_run' || github.event.schedule == '30 11 * * 1-5' || github.event.schedule == '30 14 * * 1-5' || inputs.task == 'branches') && 'branches' || (github.event.schedule == '50 15 * * 1-5' || github.event.schedule == '10 22 * * 1-5' || inputs.task == 'audit') && 'audit' || 'filings' }}
+  group: cloud-radar-${{ ((github.event_name == 'push' && !contains(github.event.head_commit.message, '[collect-filings]')) || github.event_name == 'workflow_run' || github.event.schedule == '30 11 * * 1-5' || github.event.schedule == '30 14 * * 1-5' || inputs.task == 'branches') && 'branches' || 'filings' }}
   cancel-in-progress: false
 jobs:
   run:
