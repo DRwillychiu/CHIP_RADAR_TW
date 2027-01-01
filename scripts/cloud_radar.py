@@ -27,6 +27,7 @@ OUT=DATA/'cloud'
 CACHE=Path(os.environ.get('RUNNER_TEMP',tempfile.gettempdir()))/'radar_raw'
 TW=dt.timezone(dt.timedelta(hours=8))
 WRITTEN=set()
+TABLE_DAY=15  # the monthly tables came out on the 17th at the earliest (47 months to 2026-11); before that the address answers 404
 STARTED=time.monotonic()  # both months share the 150 minutes of one run (the job ends at 175)
 ALLOWED={'monthly','declarations','branches','audit','pending','partial','history','input'}
 READER='20261225'  # the person-page reader the saved rows came from; a new one = see twice()
@@ -226,16 +227,23 @@ def new_month(client,today,ym,old):
     if state.get('ym')!=ym:
         state={'ym':ym,'tables':{},'people':{}}
     tables=state['tables']
+    if len(tables)!=4 and today.day<TABLE_DAY:
+        print('tables not due',ym)
+        return
     try:
-        for mkt in ('sii','otc'):
-            for table,parser in [('IRB110',M.parse_irb110),('IRB140',M.parse_irb140)]:
-                k=mkt+table
-                if k in tables: continue
+        for mkt,table,parser in [(m,t,p) for m in ('sii','otc') for t,p in (('IRB110',M.parse_irb110),('IRB140',M.parse_irb140))]:
+            k=mkt+table
+            if k in tables: continue
+            try:
                 text=M.decode(client.ask(M.url(table,mkt,ym)))
-                if '\u5c1a\u672a\u516c\u544a' in text: continue
-                got=parser(text)
-                check(got and got[0] and (table=='IRB140' or got[1]),'invalid monthly table')
-                tables[k]=got
+            except Halt as exc:
+                if str(exc)!='HTTP 404': raise
+                print('table not published',ym)  # no file yet: this run asks nothing more; overdue from the 22nd
+                break
+            if '\u5c1a\u672a\u516c\u544a' in text: continue
+            got=parser(text)
+            check(got and got[0] and (table=='IRB140' or got[1]),'invalid monthly table')
+            tables[k]=got
         print('tables',ym,len(tables))
         if len(tables)!=4:
             check(today.day<22,'publication overdue')
@@ -470,7 +478,7 @@ def main():
         return
     if task=='filings':
         filings(client,t.date())
-        archive(client)
+        if not client.blocked: archive(client)
         return
     if not is_scheduled_open(d):
         print('closed',day)

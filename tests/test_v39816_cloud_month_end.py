@@ -80,6 +80,45 @@ class MonthEnd(unittest.TestCase):
         self.assertEqual(db["monthly"]["ym"], "202612")
         self.assertEqual(asked, [("1111", "12"), ("2222", "12")])
 
+    def real(self, day, status):
+        """filings() with the real Client and the real new_month(): the table address answers `status`, a company page answers 200.
+        -> (what was asked, the saved files, the error)"""
+        db, asked, error = {"monthly": dict(NOVEMBER)}, [], None
+
+        def answer(method, url, data=None, **kw):
+            asked.append(data["co_id"] if data else "table")
+            return mock.Mock(status_code=200 if data else status, content=b"x")
+        with tempfile.TemporaryDirectory() as tmp, \
+             mock.patch.multiple(C, load=lambda n: db.get(n, {}), save=lambda n, o: db.__setitem__(n, dict(o)), CACHE=Path(tmp), identity=lambda *a: True,
+                                 expected=lambda q, m: {"1111": 1, "2222": 0, "3333": 0}), \
+             mock.patch.object(C.time, "sleep"), mock.patch.object(C.requests, "request", side_effect=answer), \
+             mock.patch.object(C.F, "picker_form", return_value=None), mock.patch.object(C.M, "parse_query6_1", return_value=ROW):
+            try:
+                C.filings(C.Client(), dt.date(2027, 1, day))
+            except C.Halt as exc:
+                error = str(exc)
+        return asked, db, error
+
+    def test_before_the_tables_are_due_only_the_newcomers_are_asked(self):
+        """GitHub run 2027-01-01 13:49: the table of December answered 404 on January 1 and ended the run before the newcomers."""
+        asked, db, error = self.real(1, 404)
+        self.assertEqual((asked, error), (["3333"], None))
+        self.assertIn("3333", db["monthly"]["people"])
+
+    def test_a_table_that_is_not_out_yet_is_one_request_and_no_error_until_it_is_overdue(self):
+        self.assertEqual(self.real(18, 404)[0::2], (["table"], None))
+        self.assertEqual(self.real(22, 404)[0::2], (["table"], "publication overdue"))
+        for status in (403, 429, 503):
+            self.assertEqual(self.real(18, status)[0::2], (["table"], f"HTTP {status}"))
+
+    def test_nothing_else_is_asked_after_a_stop(self):
+        for blocked, calls in ((set(), 1), ({"host"}, 0)):
+            client = mock.Mock(blocked=blocked)
+            with mock.patch.multiple(C, Client=lambda: client, filings=mock.Mock(), archive=mock.Mock(), now=lambda: dt.datetime(2027, 1, 18, 9, tzinfo=C.TW)), \
+                 mock.patch.dict(C.os.environ, {"TASK": "filings", "UPSTREAM": ""}), mock.patch.object(sys, "argv", ["cloud_radar.py"]):
+                C.main()
+                self.assertEqual(C.archive.call_count, calls)
+
     def test_a_refusal_on_the_tables_ends_the_run(self):
         """the real Client and the real new_month(): the tables and the company pages are one site, one refusal = no more requests."""
         db, answer = {"monthly": dict(NOVEMBER)}, mock.Mock(status_code=403, content=b"x")
