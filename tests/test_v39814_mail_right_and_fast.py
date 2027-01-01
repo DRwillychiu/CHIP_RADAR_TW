@@ -42,10 +42,15 @@ def check(name, ok, detail=""):
 DAY, NEXT = "20261230", "20261231"
 
 print("A. 官方名單")
-rows = {"上市處置": [{"Code": "5388", "Name": "中磊", "DispositionPeriod": "115/12/30～116/01/08"}, {"Code": "72533P", "Name": "權證", "DispositionPeriod": "壞的"}],
-        "上櫃處置": [{"SecuritiesCompanyCode": "5353", "CompanyName": "台林", "DispositionPeriod": "1151231~1160107"}],
-        "上市除權息": [{"Code": "6885", "Name": "全福生技", "Date": "1151231", "Exdividend": "權"}],
-        "上櫃除權息": [{"SecuritiesCompanyCode": "6763", "CompanyName": "綠界科技*", "ExRrightsExDividendDate": "1151231", "ExRrightsExDividend": "除息"}]}
+P_TWSE = ["編號", "公布日期", "證券代號", "證券名稱", "累計", "處置條件", "處置起迄時間"]
+P_TPEX = ["編號", "公布日期", "證券代號", "證券名稱", "累計", "處置起訖時間", "處置原因"]
+# one answer per address, in the shape each site really sends (12/31); the two addresses of 上櫃處置 hold the same list
+rows = {"上市處置": [{"stat": "OK", "fields": P_TWSE, "data": [[1, "115/12/29", "5388", "中磊", 1, "連續三次", "115/12/30～116/01/08"], [2, "115/12/28", "054455", "權證", 1, "x", "壞的"]]}],
+        "上櫃處置": [{"stat": "ok", "tables": [{"fields": P_TPEX, "data": [[1, "115/12/30", "5353", "台林(../../mainboard/listed/company-detail.html?code=5353)", 2, "115/12/31~116/01/07", "x"],
+                                                                 [1, "115/12/29", "53887", "中磊七", 1, "壞的", "x"]]}]},
+                 [{"SecuritiesCompanyCode": "5353", "CompanyName": "台林", "DispositionPeriod": "1151231~1160107"}]],
+        "上市除權息": [{"stat": "OK", "fields": ["除權除息日期", "股票代號", "名稱", "除權息"], "data": [["115年12月31日", "6885", "全福生技", "權"]]}],
+        "上櫃除權息": [[{"SecuritiesCompanyCode": "6763", "CompanyName": "綠界科技*", "ExRrightsExDividendDate": "1151231", "ExRrightsExDividend": "除息"}]]}
 
 
 class Ans:
@@ -56,22 +61,39 @@ class Ans:
         return self.body
 
 
+def whose(url):
+    """(source, which of its addresses) of a request; the dates in the address are filled in by collect()."""
+    return next((n, i) for n, urls in O.SOURCES for i, u in enumerate(urls) if url.split("?")[0] == u.split("?")[0])
+
+
 def site(bad=()):
-    byurl = {u: n for n, u in O.SOURCES}
-    return lambda url: Ans(410 if byurl[url] in bad else 200, rows[byurl[url]])
+    return lambda url: Ans(410 if whose(url)[0] in bad else 200, rows[whose(url)[0]][whose(url)[1]])
 
 
 waits = []
 doc = O.collect(site(), waits.append)
 check("四份名單都讀得到，民國日期換成西元，跨年正確", [(r["code"], r["start"], r["end"]) for r in doc["disposal"]] == [("5388", "20261230", "20270108"), ("5353", "20261231", "20270107")]
+      and [r["name"] for r in doc["disposal"]] == ["中磊", "台林"]
       and [(r["code"], r["date"]) for r in doc["ex"]] == [("6885", NEXT), ("6763", NEXT)] and not doc["errors"], doc)
 check("同一個網站兩次請求隔 6 秒左右", len(waits) == 2 and all(5.5 < w <= 6 for w in waits), waits)
 doc2 = O.collect(site({"上櫃處置"}), lambda s: None)
 check("被拒絕的來源寫進 errors，不當成沒有", list(doc2["errors"]) == ["上櫃處置"] and "410" in doc2["errors"]["上櫃處置"])
 bad = copy.deepcopy(rows)
-rows["上市處置"][0]["DispositionPeriod"] = "看不懂"
+rows["上市處置"][0]["data"][0][6] = "看不懂"
 check("看不懂的日期不會默默少一檔", "上市處置" in O.collect(site(), lambda s: None)["errors"])
+rows["上市處置"][0].update(data=[], stat="OK")
+check("空的表不當成「沒有人被處置」", "上市處置" in O.collect(site(), lambda s: None)["errors"])
+rows["上市處置"][0].update(bad["上市處置"][0], stat="很抱歉，沒有符合條件的資料!")
+check("網站回的不是 OK 就算沒抓到", "上市處置" in O.collect(site(), lambda s: None)["errors"])
 rows.update(bad)
+check("兩個網址的名單讀出來一樣", [[(r["code"], r["name"], r["start"], r["end"]) for r in O.parse("上櫃處置", d)] for d in rows["上櫃處置"]] == [[("5353", "台林", NEXT, "20270107")]] * 2)
+u = [x for n, urls in O.SOURCES if n == "上市處置" for x in urls]
+check("12/31 重現：證交所開放資料慢一天，當天公告的 6541 不在裡面，所以只用官網、不拿它當備援", len(u) == 1 and "www.twse.com.tw" in u[0] and "openapi.twse" not in str(O.SOURCES))
+addr = []
+O.collect(lambda x: (addr.append(x), site()(x))[1], lambda s: None)
+span = [x for x in addr if "punish" in x][0]
+today = O.dt.datetime.now(O.TW)
+check("問的期間從今天到三週後，還沒開始的處置也在內", f"startDate={today:%Y%m%d}" in span and f"endDate={today + O.dt.timedelta(days=21):%Y%m%d}" in span and not any("{" in x for x in addr), addr)
 
 
 def flaky(name, times, err=O.requests.ReadTimeout):
@@ -79,20 +101,21 @@ def flaky(name, times, err=O.requests.ReadTimeout):
     ok, left = site(), [times]
 
     def get(url):
-        n = {u: x for x, u in O.SOURCES}[url]
+        n, i = whose(url)
         get.asked.append(n)
+        get.address.append(i)
         if n == name and left[0] > 0:
             left[0] -= 1
             raise err("no answer")
         return ok(url)
-    get.asked = []
+    get.asked, get.address = [], []
     return get
 
 
 g = flaky("上櫃處置", 1)
 got = O.collect(g, lambda s: None)
-check("12/31 21:28 重現：櫃買處置逾時一次，再問一次就有，其他三份不重抓", not got["errors"] and not got["unanswered"] and sorted(r["code"] for r in got["disposal"]) == ["5353", "5388"]
-      and g.asked.count("上櫃處置") == 2 and len(g.asked) == 5, (g.asked, got["errors"]))
+check("12/31 21:28 重現：櫃買處置逾時一次，換第二個網址就有，其他三份不重抓", not got["errors"] and not got["unanswered"] and sorted(r["code"] for r in got["disposal"]) == ["5353", "5388"]
+      and [i for n, i in zip(g.asked, g.address) if n == "上櫃處置"] == [0, 1] and len(g.asked) == 5, (g.asked, got["errors"]))
 g = flaky("上櫃處置", 99)
 got = O.collect(g, lambda s: None)
 check("一直不回：問三次就停，寫進 errors，記成「沒回」", g.asked.count("上櫃處置") == 3 and list(got["errors"]) == ["上櫃處置"] and got["unanswered"] == ["上櫃處置"], g.asked)
@@ -109,7 +132,7 @@ O.refresh(box, get=flaky("上櫃處置", 99), sleep=lambda s: None)
 g = flaky("上櫃處置", 0)
 O.complete(box, get=g, sleep=lambda s: None)
 late = json.loads((box / O.FILE).read_text(encoding="utf-8"))
-check("寫信前補問：只問缺的那一份，補進同一個檔", g.asked == ["上櫃處置"] and not late["errors"] and sorted(r["code"] for r in late["disposal"]) == ["5353", "5388"] and len(late["ex"]) == 2, g.asked)
+check("寫信前補問：只問缺的那一份，接著換另一個網址，補進同一個檔", g.asked == ["上櫃處置"] and g.address == [1] and not late["errors"] and sorted(r["code"] for r in late["disposal"]) == ["5353", "5388"] and len(late["ex"]) == 2, g.asked)
 g = flaky("上櫃處置", 0)
 O.complete(box, get=g, sleep=lambda s: None)
 check("沒有缺就一次都不問", g.asked == [])
